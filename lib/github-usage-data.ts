@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-11-30 08:00:24 北京时间",
+  "publishedAtIso": "2026-11-30T00:00:24Z",
+  "growthWindow": "OpenGithubs 最新可用周榜区间为 2026.11.18—2026.11.23；本期新候选参考 2026.11.30 GitHub Trending 的 Rust、C++、Go 日榜。未取得可靠明确周增口径，weeklyGain 全部为 null，不将日增冒充周增。",
+  "risingSource": "https://github.com/trending",
+  "rising": [
+    {
+      "name": "t8y2/dbx",
+      "url": "https://github.com/t8y2/dbx",
+      "stars": 31838,
+      "weeklyGain": null,
+      "functionZh": "统一管理多种数据库的客户端，提供桌面、Docker、CLI，以及 SQL 编辑、AI 助手和 MCP 接口。",
+      "reasonZh": "入选 Rust 日榜，适合减少在多种数据库工具间切换；11 月 29 日仍修正 MCP 工具定义并发布测试版。AI 生成的 SQL 需人工复核，生产连接应限制权限，测试版不宜直接替换稳定环境。",
+      "audience": "数据库开发者、数据分析人员和运维人员"
+    },
+    {
+      "name": "incoai/splash",
+      "url": "https://github.com/incoai/splash",
+      "stars": 3056,
+      "weeklyGain": null,
+      "functionZh": "面向 Apple silicon 的本地模型推理引擎，提供聊天页面以及兼容 OpenAI、Anthropic 的接口，可连接支持的编程代理。",
+      "reasonZh": "入选 C++ 日榜，适合在一台 Mac 上复用本地模型服务；11 月 28 日发布了 1.7.4。README 要求 M3 或更新芯片、macOS 26.4 或更新系统，模型还需足够内存和存储；性能随模型与设备变化。",
+      "audience": "具备兼容 Mac 的本地 AI 用户、应用开发者"
+    },
+    {
+      "name": "Tencent/LoopForge",
+      "url": "https://github.com/Tencent/LoopForge",
+      "stars": 6177,
+      "weeklyGain": null,
+      "functionZh": "可自托管的编程代理工作区，以 Docker 沙箱、可复用工作流、脚本和人工审批节点组织需求到 PR 的交付过程。",
+      "reasonZh": "入选 Go 日榜，可把团队的交付步骤与审批过程保存下来复用；11 月 29 日仍修正交付界面，近期发布了 0.4.3。需配置运行环境、模型服务与仓库授权，自动生成代码仍需审查和测试。",
+      "audience": "使用编程代理的软件团队、自托管工作流维护者"
+    },
+    {
+      "name": "k2-fsa/sherpa-onnx",
+      "url": "https://github.com/k2-fsa/sherpa-onnx",
+      "stars": 16322,
+      "weeklyGain": null,
+      "functionZh": "提供语音识别、语音合成、说话人分离、语音活动检测等能力，支持多种桌面、移动与嵌入式平台及语言接口。",
+      "reasonZh": "入选 C++ 日榜，适合在端侧构建字幕、语音交互与音频处理功能；11 月 29 日仍接入新的语音模型，近期发布了 2.0.3。需另行选择并下载适合语言和设备的模型，准确率与实时性应以实际音频测试。",
+      "audience": "语音应用开发者、字幕工具作者、嵌入式开发者"
+    },
+    {
+      "name": "janhq/jan",
+      "url": "https://github.com/janhq/jan",
+      "stars": 46285,
+      "weeklyGain": null,
+      "functionZh": "桌面 AI 助手，可下载运行本地大语言模型，也能连接云端模型服务，并向其他应用提供兼容 OpenAI 的本地接口。",
+      "reasonZh": "入选 Rust 日榜，便于用图形界面管理本地模型和助手；11 月仍有桌面通知功能提交和问题讨论。本地模式需先下载模型并满足硬件需求，连接云端服务时应另行核对数据去向和费用。",
+      "audience": "希望尝试本地 AI 的个人用户、需要可视化模型管理的开发者"
+    }
+  ],
+  "established": [
+    {
+      "name": "cryptomator/cryptomator",
+      "url": "https://github.com/cryptomator/cryptomator",
+      "stars": 16624,
+      "weeklyGain": null,
+      "functionZh": "为同步到网盘的本地目录提供客户端加密，通过虚拟盘使用文件，并加密文件名、隐藏目录结构。",
+      "reasonZh": "可在同步前保护文件内容，适合配合常用网盘使用；11 月发布了 1.19.7 并更新 Windows 挂载组件。加密不能代替备份，密码与恢复资料应妥善保存，多端同步冲突仍需留意。",
+      "audience": "保存私人文档的网盘用户、跨设备办公人员"
+    },
+    {
+      "name": "geany/geany",
+      "url": "https://github.com/geany/geany",
+      "stars": 3766,
+      "weeklyGain": null,
+      "functionZh": "轻量桌面代码编辑与开发环境，提供语法高亮、补全、符号列表、折叠和插件扩展。",
+      "reasonZh": "适合编辑脚本、配置和小型程序；11 月 28 日仍补充 Go 语言类型识别。运行依赖 GTK，语言与调试体验取决于插件和外部工具，复杂工程应先核对所需能力。",
+      "audience": "脚本用户、编程初学者、偏好轻量工具的开发者"
+    },
+    {
+      "name": "Gnucash/gnucash",
+      "url": "https://github.com/Gnucash/gnucash",
+      "stars": 4430,
+      "weeklyGain": null,
+      "functionZh": "面向个人和小型企业的复式记账软件，可管理账户文件并导入 QIF 格式数据，提供多语言界面。",
+      "reasonZh": "适合把收支与账户关系记录得更清楚；11 月 28 日仍修正 Windows 启动兼容问题。复式记账需要学习，导入数据应核对账户映射并备份，软件本身不替代专业财税判断。",
+      "audience": "个人记账用户、小型企业经营者、会计学习者"
+    },
+    {
+      "name": "gpodder/gpodder",
+      "url": "https://github.com/gpodder/gpodder",
+      "stars": 1460,
+      "weeklyGain": null,
+      "functionZh": "播客订阅与媒体下载管理客户端，提供 GTK 图形界面和命令行入口，可配置下载目录并扩展设备同步能力。",
+      "reasonZh": "适合集中管理节目并预先下载离线收听；11 月 22 日仍修正同步数据库处理，近期继续讨论依赖与设备支持。最新正式版发布时间较早，不同平台和播放器同步功能需核对依赖及兼容性。",
+      "audience": "播客听众、语言学习者、使用独立音频播放器的用户"
+    },
+    {
+      "name": "mozilla/pdf.js",
+      "url": "https://github.com/mozilla/pdf.js",
+      "stars": 54205,
+      "weeklyGain": null,
+      "functionZh": "使用 Web 技术解析和渲染 PDF，提供浏览器查看器、在线演示，以及可集成到网页中的组件。",
+      "reasonZh": "适合在浏览器查看文件或为网站加入 PDF 阅读能力；11 月 29 日仍修正跨页面拖动编辑元素的问题。现代与旧版浏览器构建需区分，复杂 PDF 的显示与交互应按实际文件验证。",
+      "audience": "网页开发者、文档平台维护者、浏览器阅读用户"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-11-27 08:03:23 北京时间",
   "publishedAtIso": "2026-11-27T00:03:23Z",
   "growthWindow": "2026.11.18—2026.11.23（OpenGithubs 周榜统计区间）；2026.11.27 GitHub Trending 日榜仅作热度参考，迁址或无可靠周口径者填 null",
