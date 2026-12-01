@@ -21,6 +21,108 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-02 07:58:13 北京时间",
+  "publishedAtIso": "2026-12-01T23:58:13Z",
+  "growthWindow": "GitHub Trending weekly 页面快照：2026-12-01 06:59 UTC，GitHub 的滚动近 7 日窗口（不是固定自然周）；OpenGithubs 最新可用周榜 2026.11.24—2026.11.29 作为交叉参考。weeklyGain 取前述 weekly snapshot。",
+  "risingSource": "https://githubtrending.today/weekly/",
+  "rising": [
+    {
+      "name": "n8n-io/nod",
+      "url": "https://github.com/n8n-io/nod",
+      "stars": 5985,
+      "weeklyGain": 2264,
+      "functionZh": "开源桌面个人智能体，可在本机选择模型并操作电脑处理网页任务，例如整理发票、准备会议或取消试用，关键操作可请求用户确认。",
+      "reasonZh": "12 月 1 日发布 nod-v0.10.6，仓库当天仍有更新，当前 API 记录 173 个开放 issues。能操作真实网页，部署前应核对权限、确认步骤和系统兼容性，避免自动化误操作。",
+      "audience": "希望在桌面自动处理网页任务的个人用户、自动化探索者"
+    },
+    {
+      "name": "alibaba/open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "stars": 57699,
+      "weeklyGain": 1889,
+      "functionZh": "结合确定性规则与 LLM 的代码审查工具，提供多语言规则、逐行意见及兼容 OpenAI、Anthropic 的模型接口。",
+      "reasonZh": "12 月 1 日发布 v1.14.6，仓库当天持续更新，当前 API 记录 352 个开放 issues。审查意见可能误报或漏报，仍需测试和人工复核；使用模型时留意代码隐私。",
+      "audience": "开发者、代码审查和持续集成团队"
+    },
+    {
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "stars": 60087,
+      "weeklyGain": 1006,
+      "functionZh": "以 MCP 服务或 CLI 方式让编程智能体控制、检查正在运行的 Chrome，可采集性能追踪、网络请求、控制台信息和截图等。",
+      "reasonZh": "11 月 24 日发布 v1.14.0，12 月 1 日仍有更新，当前 API 记录 87 个开放 issues。浏览器自动化可能访问账户数据或执行操作，建议使用独立测试配置和受限账号。",
+      "audience": "前端开发者、浏览器自动化和 QA 工程师"
+    },
+    {
+      "name": "tradermonty/claude-trading-skills",
+      "url": "https://github.com/tradermonty/claude-trading-skills",
+      "stars": 9377,
+      "weeklyGain": 1300,
+      "functionZh": "为 Claude Code 提供投资研究工作流技能，涵盖市场分析、技术图表、经济日历、筛选器、策略制定和交易复盘。",
+      "reasonZh": "12 月 1 日仍有仓库更新，当前 API 记录 57 个开放 issues，未发现最新 Release。README 明确不提供买卖信号或盈利承诺；数据源和输出应自行核验，不能代替投资判断。",
+      "audience": "希望结构化市场研究、交易计划和复盘流程的个人投资者"
+    },
+    {
+      "name": "kajisho5/ffmpeg-skill",
+      "url": "https://github.com/kajisho5/ffmpeg-skill",
+      "stars": 13373,
+      "weeklyGain": 2904,
+      "functionZh": "提供 42 个可按机器可读契约调用的 FFmpeg 本地视频编辑工具和 MCP 服务，支持剪切、字幕、画面重构、响度处理及平台导出。",
+      "reasonZh": "12 月 1 日发布 v4.39.0，仓库当天持续更新，当前 API 记录 17 个开放 issues；README 表明本地执行、不需云端或 API Key。代理会处理本地媒体文件，操作前备份并检查输出。",
+      "audience": "视频创作者、剪辑工作者和希望通过智能体操作 FFmpeg 的用户"
+    }
+  ],
+  "established": [
+    {
+      "name": "zotero/zotero",
+      "url": "https://github.com/zotero/zotero",
+      "stars": 16104,
+      "weeklyGain": null,
+      "functionZh": "管理研究资料的桌面工具，可收集、整理、标注、引用和分享论文、书籍及其他文献来源。",
+      "reasonZh": "README 明确覆盖资料收集、整理与引用；仓库 11 月 30 日仍有更新，当前 API 记录 1,616 个开放 issues。未取得 GitHub latest-release 记录，版本与许可细节应从官方文档核对。",
+      "audience": "研究者、学生、论文和文献管理用户"
+    },
+    {
+      "name": "duckdb/duckdb",
+      "url": "https://github.com/duckdb/duckdb",
+      "stars": 43587,
+      "weeklyGain": null,
+      "functionZh": "高性能嵌入式分析数据库，适合在应用或分析脚本中直接执行 SQL 数据查询，不必先部署独立数据库服务器。",
+      "reasonZh": "11 月 20 日发布 v2.0.1，12 月 1 日仍有更新，当前 API 记录 1,363 个开放 issues。可用于本地分析与数据处理，但实际文件格式、查询规模和内存占用需按数据验证。",
+      "audience": "数据分析人员、SQL 用户、Python/R 应用开发者"
+    },
+    {
+      "name": "zed-industries/zed",
+      "url": "https://github.com/zed-industries/zed",
+      "stars": 96153,
+      "weeklyGain": null,
+      "functionZh": "高性能代码编辑器，提供多人协作能力和跨平台安装，支持 macOS、Linux 与 Windows。",
+      "reasonZh": "11 月 25 日发布 v1.30.2，12 月 1 日仍有更新，当前 API 记录 3,032 个开放 issues。仓库许可元数据未明确识别，商业或团队使用前应核对许可与功能边界。",
+      "audience": "程序开发者、需要协作编辑的工程团队"
+    },
+    {
+      "name": "bitwarden/clients",
+      "url": "https://github.com/bitwarden/clients",
+      "stars": 14360,
+      "weeklyGain": null,
+      "functionZh": "Bitwarden 密码管理器的客户端代码，覆盖网页、浏览器扩展、桌面应用及 CLI 等客户端。",
+      "reasonZh": "11 月 24 日发布 CLI 版本 cli-v2026.11.1，12 月 1 日仍有更新，当前 API 记录 1,560 个开放 issues。此仓库是客户端集合，不是完整服务器；使用密码库时仍需设置强主密码、双重验证和可靠恢复方式。",
+      "audience": "希望跨浏览器、桌面和命令行管理密码的用户"
+    },
+    {
+      "name": "caddyserver/caddy",
+      "url": "https://github.com/caddyserver/caddy",
+      "stars": 79824,
+      "weeklyGain": null,
+      "functionZh": "可扩展的 HTTP 服务器与反向代理，默认采用 TLS，并可自动管理 HTTPS 证书。",
+      "reasonZh": "11 月 5 日发布 v2.11.9，11 月 24 日仍有仓库更新，当前 API 记录 328 个开放 issues。自动 HTTPS 仍需正确配置 DNS、端口和访问控制，部署时应审查暴露面。",
+      "audience": "网站维护者、服务器管理员、DevOps 工程师"
+    }
+  ]
+},
+
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-11-30 08:00:24 北京时间",
   "publishedAtIso": "2026-11-30T00:00:24Z",
   "growthWindow": "OpenGithubs 最新可用周榜区间为 2026.11.18—2026.11.23；本期新候选参考 2026.11.30 GitHub Trending 的 Rust、C++、Go 日榜。未取得可靠明确周增口径，weeklyGain 全部为 null，不将日增冒充周增。",
