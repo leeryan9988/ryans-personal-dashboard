@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-09 00:25:36 北京时间",
+  "publishedAtIso": "2026-12-08T16:25:36Z",
+  "growthWindow": "2026.12.01—2026.12.06（OpenGithubs 周榜实际统计区间）；另参考发布前可访问的 GitHub Trending 日榜，日榜候选无可靠周增口径时填 null。",
+  "risingSource": "https://github.com/OpenGithubs/github-weekly-rank/blob/8ac163eaac3d64e49653a18341655d612ee52c4f/README.md",
+  "rising": [
+    {
+      "name": "tailscale/tailcat",
+      "url": "https://github.com/tailscale/tailcat",
+      "stars": 12319,
+      "weeklyGain": 1939,
+      "functionZh": "类似 netcat 的命令行工具和 Go 库，通过 WireGuard 加密连接两台设备，支持 NAT 穿透及必要时的 DERP 中继。",
+      "reasonZh": "适合临时传输文本、文件或连接自己的设备；12 月初仍有维护提交。无需 Tailscale 账号，但连接地址需通过可信渠道交换；公共中继有限速，浏览器演示目前只经中继传输。",
+      "audience": "跨设备用户、运维与网络工具开发者"
+    },
+    {
+      "name": "ahujasid/mcp-for-blender",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "stars": 37892,
+      "weeklyGain": 1622,
+      "functionZh": "以 MCP 把 AI 客户端连接到 Blender，辅助建模、创建和修改三维场景。",
+      "reasonZh": "适合用自然语言试作场景，再在 Blender 中精修；12 月 8 日仍维护外部模型服务接口。属于第三方集成，非 Blender 官方产品；自动操作应先保存工程，外部生成服务可能另收费。",
+      "audience": "三维设计学习者、独立创作者、Blender 用户"
+    },
+    {
+      "name": "nexu-io/opengame",
+      "url": "https://github.com/nexu-io/opengame",
+      "stars": 6229,
+      "weeklyGain": 3428,
+      "functionZh": "为编程代理提供游戏工作室、可编辑模板及游戏制作与测试流程，支持从模板改造可玩原型。",
+      "reasonZh": "适合快速试验玩法与美术方向；12 月 8 日仍把模板更新为可编辑源码。需 Node.js、代理及相关模型配置，素材和平台发布条件需逐项核对；README 的收益口号不代表收入保证。",
+      "audience": "独立游戏开发者、游戏原型设计者、编程代理用户"
+    },
+    {
+      "name": "ChromeDevTools/chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "stars": 62097,
+      "weeklyGain": null,
+      "functionZh": "让编程代理通过 MCP 或 CLI 检查与控制 Chrome，读取网络和控制台信息、截图，并记录性能轨迹。",
+      "reasonZh": "入选本次查看的 Trending 日榜，适合把网页故障定位与性能分析接入代理；12 月仍有维护提交。会向客户端暴露浏览器内容，默认启用独立使用统计，可关闭；需使用兼容 Chrome 并谨慎处理私人页面。",
+      "audience": "网页开发者、测试人员、需要浏览器调试的代理用户"
+    },
+    {
+      "name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "stars": 12720,
+      "weeklyGain": null,
+      "functionZh": "把支持的本地模型分布到 GPU、内存和 SSD，提供桌面、CLI 及兼容 OpenAI 的接口以连接现有代理。",
+      "reasonZh": "入选本次查看的 Trending 日榜，适合探索现有电脑能运行的模型；12 月 8 日仍有发布与提交。性能取决于模型、内存和 SSD，近期仍有 Windows 启动与 AMD 加载问题反馈，不保证所有设备开箱可用。",
+      "audience": "本地 AI 爱好者、希望评估现有硬件的开发者"
+    }
+  ],
+  "established": [
+    {
+      "name": "xournalpp/xournalpp",
+      "url": "https://github.com/xournalpp/xournalpp",
+      "stars": 15784,
+      "weeklyGain": null,
+      "functionZh": "支持压感笔的手写笔记软件，可在 PDF 上批注、添加文字和图形，并导出 PDF、SVG 或 PNG。",
+      "reasonZh": "适合读资料、做课堂笔记和手写推导；12 月 8 日仍有提交与多标签功能讨论。LaTeX 需要额外安装，手写体验取决于设备驱动；长期资料应保留原稿并备份。",
+      "audience": "学生、教师、使用数位笔批注文档的用户"
+    },
+    {
+      "name": "gramps-project/gramps",
+      "url": "https://github.com/gramps-project/gramps",
+      "stars": 3226,
+      "weeklyGain": null,
+      "functionZh": "家谱研究软件，面向爱好者与研究者整理家庭历史，并可通过可选组件生成图表及地理视图。",
+      "reasonZh": "适合逐步记录家族资料和研究线索；当前默认分支最新提交为 10 月 27 日，12 月仍有翻译及姓名比较问题活动。地图和部分图表依赖额外组件，公开家谱前应核对在世成员的隐私授权。",
+      "audience": "家谱爱好者、家庭历史整理者、谱系研究者"
+    },
+    {
+      "name": "wger-project/wger",
+      "url": "https://github.com/wger-project/wger",
+      "stars": 7377,
+      "weeklyGain": null,
+      "functionZh": "可自托管的健身管理工具，记录训练计划、体重、饮食和进度照片，并提供动作资料与 API。",
+      "reasonZh": "适合集中维护长期训练记录；11 月底仍有代码提交，12 月继续讨论 API 改进。自托管需要维护服务和备份，营养数据与训练计划需自行核对，不能替代个体化专业指导。",
+      "audience": "健身记录用户、教练、愿意自托管的个人或小型团队"
+    },
+    {
+      "name": "f4exb/sdrangel",
+      "url": "https://github.com/f4exb/sdrangel",
+      "stars": 4215,
+      "weeklyGain": null,
+      "functionZh": "基于 Qt 与 OpenGL 的软件无线电及信号分析前端，可连接支持的 SDR 硬件，并有配套远程控制工具。",
+      "reasonZh": "适合学习信号处理并观察自己的接收设备；12 月 7 日发布了 8.3.0，之后仍有维护提交。需要兼容硬件和驱动，使用前应核对设备支持与当地无线电使用要求。",
+      "audience": "无线电爱好者、信号处理学习者、SDR 实验用户"
+    },
+    {
+      "name": "KiCad/kicad-source-mirror",
+      "url": "https://github.com/KiCad/kicad-source-mirror",
+      "stars": 3235,
+      "weeklyGain": null,
+      "functionZh": "KiCad 的 GitHub 源码镜像，包含原理图、PCB 编辑、Gerber 查看及三维查看等电子设计工具。",
+      "reasonZh": "适合设计和检查自制电路板；镜像在 12 月 8 日仍同步提交，近期版本为 10.0.8。主开发与协作入口在 GitLab，普通用户宜从官网获取安装包；设计仍需电气和制造规则检查。",
+      "audience": "电子爱好者、硬件工程师、电路设计学习者"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-11-30 08:00:24 北京时间",
   "publishedAtIso": "2026-11-30T00:00:24Z",
   "growthWindow": "OpenGithubs 最新可用周榜区间为 2026.11.18—2026.11.23；本期新候选参考 2026.11.30 GitHub Trending 的 Rust、C++、Go 日榜。未取得可靠明确周增口径，weeklyGain 全部为 null，不将日增冒充周增。",
