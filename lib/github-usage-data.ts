@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-11 08:05:54 北京时间",
+  "publishedAtIso": "2026-12-11T00:05:54Z",
+  "growthWindow": "OpenGithubs 最新可用周榜统计区间为 2026.12.01—2026.12.06；本期新热度候选参考 2026.12.11 GitHub Trending 日榜。未取得可靠明确周增口径，weeklyGain 全部为 null，不把日增当作周增。",
+  "risingSource": "https://github.com/trending",
+  "rising": [
+    {
+      "name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "stars": 21725,
+      "weeklyGain": null,
+      "functionZh": "把 AI 助手接入聊天平台，结合知识库、可视化工作流和插件处理群内问答、团队文档检索及常见请求。",
+      "reasonZh": "适合在既有聊天入口提供资料查询；12 月 10 日仍修正插件运行时协调问题。不同平台需分别配置账号和权限，模型服务可能收费；自动回复需人工抽查，敏感聊天资料应控制访问。",
+      "audience": "社群运营、客服团队、企业内部知识库维护者"
+    },
+    {
+      "name": "hindsightai/hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "stars": 69639,
+      "weeklyGain": null,
+      "functionZh": "为代理提供长期记忆服务，通过 retain、recall、reflect 保存资料、检索相关记忆并基于记忆生成分析，可经 SDK、API 或 MCP 接入。",
+      "reasonZh": "适合需要跨会话保留线索的助手；近期发布了 1.3.2。记忆抽取和推理依赖模型，仍可能误记或误检索；上线前应设计访问、删除与备份策略，并评估模型和存储费用。",
+      "audience": "代理应用开发者、长期知识助手与客服系统维护者"
+    },
+    {
+      "name": "zed-industries/gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "stars": 4509,
+      "weeklyGain": null,
+      "functionZh": "使用 Rust 构建 GPU 加速界面的框架，提供布局、样式、状态与事件处理，支持桌面及 WebAssembly。",
+      "reasonZh": "适合试作原生界面或研究 Zed 的界面技术；12 月 10 日仍维护平台渲染行为。目前未到 1.0，API 可能不兼容更新，Rust 版本跟随最新稳定版；不应直接把设计帧率当作所有设备的实测保证。",
+      "audience": "Rust 开发者、桌面应用作者、界面框架学习者"
+    },
+    {
+      "name": "koala73/worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "stars": 92265,
+      "weeklyGain": null,
+      "functionZh": "把新闻、地缘事件和基础设施等信息汇聚到地图与看板，提供网页、桌面、终端及 API 接入方式。",
+      "reasonZh": "适合建立跨地区事件的观察入口；12 月 10 日仍维护摘要与提醒功能。聚合结果和 AI 摘要需回到原始来源核实，数据可能延迟；部分数据源需要凭据，自托管还需遵守 AGPL 条款。",
+      "audience": "国际新闻读者、跨境业务研究人员、地图与数据看板爱好者"
+    },
+    {
+      "name": "MiniMax-AI/minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "stars": 2982,
+      "weeklyGain": null,
+      "functionZh": "提供终端编程代理、无界面 CLI、TypeScript/Python SDK 与 ACP 接口，可连接 MiniMax 账号或兼容模型 API。",
+      "reasonZh": "适合把编程代理接入终端、编辑器和自动化流程；近期版本为 0.8.5，12 月仍有维护提交。Bunny 协调器仍属预览；模型需要额度或 API 配置，代码变更仍应测试审查，不能照搬项目自述的性能结论。",
+      "audience": "编程代理用户、开发工具作者、需要 CLI 自动化的软件团队"
+    }
+  ],
+  "established": [
+    {
+      "name": "doublecmd/doublecmd",
+      "url": "https://github.com/doublecmd/doublecmd",
+      "stars": 4922,
+      "weeklyGain": null,
+      "functionZh": "跨平台双栏文件管理器，可并排或上下显示两个目录，方便在目录间浏览与整理文件。",
+      "reasonZh": "适合需要频繁对照目录、复制和移动文件的用户；12 月 10 日仍维护主线程文件操作。平台支持和插件兼容性需先核对，批量移动或删除前应确认目标并备份重要资料。",
+      "audience": "多目录办公用户、资料整理人员、偏好双栏操作的用户"
+    },
+    {
+      "name": "metabrainz/picard",
+      "url": "https://github.com/metabrainz/picard",
+      "stars": 5439,
+      "weeklyGain": null,
+      "functionZh": "MusicBrainz 官方音乐标签工具，通过专辑资料和音频指纹识别文件，整理标签、封面及文件命名。",
+      "reasonZh": "适合修整本地音乐库的缺失或混乱信息；12 月发布了 3.0.6，之后仍有翻译维护。社区资料和自动匹配并非总正确，保存前应核对版本、曲序和专辑，先保留原文件备份。",
+      "audience": "本地音乐收藏者、需要整理音频元数据的用户"
+    },
+    {
+      "name": "strawberrymusicplayer/strawberry",
+      "url": "https://github.com/strawberrymusicplayer/strawberry",
+      "stars": 4135,
+      "weeklyGain": null,
+      "functionZh": "桌面音乐播放器与曲库管理器，支持多种音频格式、播放列表和本地音乐整理。",
+      "reasonZh": "适合专注管理自己的音乐收藏；12 月 10 日仍修正桌面提示显示。源码为 GPL 自由软件，但官方 Windows 和 macOS 新版安装包当前仅向赞助者提供；Flatpak 并非项目自行维护，选择安装渠道前需核对。",
+      "audience": "本地音乐用户、音频收藏者、Linux 桌面用户"
+    },
+    {
+      "name": "pbek/QOwnNotes",
+      "url": "https://github.com/pbek/QOwnNotes",
+      "stars": 5995,
+      "weeklyGain": null,
+      "functionZh": "使用纯文本 Markdown 保存笔记和待办，提供桌面编辑与搜索，并可配合 Nextcloud、ownCloud 或其他文件同步工具。",
+      "reasonZh": "适合希望笔记长期可读、便于迁移的用户；12 月 10 日发布了 26.12.7，并继续完善笔记嵌入。跨设备同步需另行配置服务，冲突与资料备份仍需自行管理。",
+      "audience": "个人知识整理者、Markdown 用户、使用自托管笔记的团队"
+    },
+    {
+      "name": "OpenRCT2/OpenRCT2",
+      "url": "https://github.com/OpenRCT2/OpenRCT2",
+      "stars": 16676,
+      "weeklyGain": null,
+      "functionZh": "对《过山车大亨 2》的开源重新实现，支持游乐园建设经营、情景挑战、沙盒及合作多人游戏。",
+      "reasonZh": "适合在现代电脑重温经营模拟并共同设计乐园；12 月发布了 0.5.8，之后仍有维护提交。游玩需要合法取得原版 RCT2 数据文件，开源引擎不附送原游戏素材；稳定版与开发版应区分。",
+      "audience": "经营模拟玩家、游乐园设计爱好者、经典游戏社区"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-09 00:25:36 北京时间",
   "publishedAtIso": "2026-12-08T16:25:36Z",
   "growthWindow": "2026.12.01—2026.12.06（OpenGithubs 周榜实际统计区间）；另参考发布前可访问的 GitHub Trending 日榜，日榜候选无可靠周增口径时填 null。",
