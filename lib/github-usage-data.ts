@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-14 08:01:11 北京时间",
+  "publishedAtIso": "2026-12-14T00:01:11Z",
+  "growthWindow": "OpenGithubs 最新可用周榜统计区间为 2026.12.01—2026.12.06；本期新热度候选参考 2026.12.14 GitHub Trending 日榜。无可靠明确周增口径，weeklyGain 全部为 null，不把日增当作周增。",
+  "risingSource": "https://github.com/trending",
+  "rising": [
+    {
+      "name": "DietrichGebert/ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "stars": 211913,
+      "weeklyGain": null,
+      "functionZh": "为编程代理提供偏向简化实现、复用现有能力的技能，以及代码审查、全仓审计和任务到 PR 的工作流。",
+      "reasonZh": "适合减少代理生成的不必要代码；12 月发布了 5.4.0，之后仍维护工作记录界面。项目自述的节省比例来自特定基准，不保证你的任务同样受益；启用技能后仍需检查实现和测试。",
+      "audience": "编程代理用户、代码审查者、希望控制项目复杂度的开发者"
+    },
+    {
+      "name": "AlexsJones/llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "stars": 40172,
+      "weeklyGain": null,
+      "functionZh": "检测 CPU、内存、GPU 和显存，估算不同本地模型与量化方案的适配情况，提供终端、网页和 API 界面。",
+      "reasonZh": "适合升级硬件或下载大模型前先评估现有设备；12 月 13 日发布了 1.1.24。显存占用和速度估计不等于实测保证，应结合上下文长度与运行后端测试；也提供本机基准功能。",
+      "audience": "本地 AI 入门用户、准备选购硬件的人、模型部署人员"
+    },
+    {
+      "name": "NousResearch/hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "stars": 271649,
+      "weeklyGain": null,
+      "functionZh": "提供终端、聊天平台入口、会话检索、记忆及技能管理的 AI 代理，可在本机或服务器运行，并支持定时工作。",
+      "reasonZh": "适合试验跨会话助手与自托管工作流；12 月仍有桌面维护，最新发布列表含 canary 预览版。需配置模型和工具权限，模型与服务器可能收费；记忆和自动生成技能应定期检查，预览版与稳定版需区分。",
+      "audience": "自托管爱好者、代理应用开发者、多端助手用户"
+    },
+    {
+      "name": "MervinPraison/PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "stars": 10277,
+      "weeklyGain": null,
+      "functionZh": "Python 代理框架及配套 Bot、Code、MCP、Train 组件，用于组织工具、记忆、团队和工作流，可连接本地或云端模型。",
+      "reasonZh": "适合从单个助手逐步搭建工作流；12 月 13 日仍增加网关审批命令。离线运行需要预先准备本地模型和依赖，部分 Private AI 功能仍在早期访问阶段；不能把框架宣传当作合规或质量保证。",
+      "audience": "Python 开发者、自托管助手作者、代理工作流学习者"
+    },
+    {
+      "name": "abhinavxd/libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "stars": 4174,
+      "weeklyGain": null,
+      "functionZh": "可自托管的客服工作台，将邮件、网页即时聊天和 WhatsApp 会话放入共享收件箱，提供分派、知识库与统计。",
+      "reasonZh": "适合团队集中处理客户请求；12 月 13 日仍修正发信格式及客户字段转义。单二进制不代表没有依赖，部署仍需数据库等服务；邮件、WhatsApp 和 AI 功能要另配账号、权限与可能的费用。",
+      "audience": "小型客服团队、跨境业务运营、自托管服务维护者"
+    }
+  ],
+  "established": [
+    {
+      "name": "sandboxie-plus/Sandboxie",
+      "url": "https://github.com/sandboxie-plus/Sandboxie",
+      "stars": 20287,
+      "weeklyGain": null,
+      "functionZh": "Windows 应用沙箱，通过隔离运行环境限制程序对文件、注册表等资源的直接影响，可创建多个独立沙箱。",
+      "reasonZh": "适合在独立环境中试用软件；12 月 13 日仍维护套接字路径处理。沙箱不能保证拦住所有威胁，也不替代备份；Plus 与 Classic 的许可和功能条件不同，使用前需核对系统及条款。",
+      "audience": "Windows 进阶用户、软件测试人员、希望隔离应用环境的人"
+    },
+    {
+      "name": "bleachbit/bleachbit",
+      "url": "https://github.com/bleachbit/bleachbit",
+      "stars": 7772,
+      "weeklyGain": null,
+      "functionZh": "清理可选择的文件以释放磁盘空间并减少残留资料，提供预览和命令行入口。",
+      "reasonZh": "适合先查看可清理内容再决定删除；12 月仍修正 Windows 证书验证，发布列表含 6.0.7 预览版。清理可能移除登录状态或应用数据，应先预览并保留重要资料，普通用户宜区分稳定版与预览版。",
+      "audience": "磁盘空间紧张的用户、需要清理应用残留的维护人员"
+    },
+    {
+      "name": "schollz/croc",
+      "url": "https://github.com/schollz/croc",
+      "stars": 41151,
+      "weeklyGain": null,
+      "functionZh": "用短代码在两台设备间传输文件或文件夹，提供端到端加密、断点续传及直连和中继回退方式。",
+      "reasonZh": "适合跨平台临时传文件，不必自行开放端口；12 月 13 日仍修正 IPv6 地址处理。应通过可信渠道交换传输代码并核对接收对象，网络和中继可用性仍会影响速度。",
+      "audience": "跨设备办公用户、远程协作人员、命令行用户"
+    },
+    {
+      "name": "mifi/lossless-cut",
+      "url": "https://github.com/mifi/lossless-cut",
+      "stars": 47044,
+      "weeklyGain": null,
+      "functionZh": "基于 FFmpeg 的跨平台音视频工具，主要通过不重新编码的方式裁切、拼接兼容片段、抽取轨道和更换封装。",
+      "reasonZh": "适合快速粗剪相机、无人机或录屏素材；12 月仍有依赖维护，发布列表含 3.70.3 预览版。无损裁切受编码关键帧等条件限制，不是所有素材都能任意帧精确切割；导出后需检查声画与边界。",
+      "audience": "视频创作者、摄影用户、需要快速整理大体积素材的人"
+    },
+    {
+      "name": "wwmm/easyeffects",
+      "url": "https://github.com/wwmm/easyeffects",
+      "stars": 10609,
+      "weeklyGain": null,
+      "functionZh": "面向 PipeWire 音频环境的效果处理工具，提供均衡、压缩、降噪、回声消除等可排序的效果链。",
+      "reasonZh": "适合调整 Linux 的播放或麦克风声音；12 月 13 日仍更新翻译，近期有音频流停止后崩溃反馈。效果依赖插件和系统配置，先低音量测试；README 明确提示 easyeffects.org 并非维护者网站，应从仓库列出的渠道获取。",
+      "audience": "Linux 桌面用户、语音通话用户、音频效果爱好者"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-11 08:05:54 北京时间",
   "publishedAtIso": "2026-12-11T00:05:54Z",
   "growthWindow": "OpenGithubs 最新可用周榜统计区间为 2026.12.01—2026.12.06；本期新热度候选参考 2026.12.11 GitHub Trending 日榜。未取得可靠明确周增口径，weeklyGain 全部为 null，不把日增当作周增。",
