@@ -51,7 +51,9 @@ function searchable(value: string) {
   return value.trim().normalize('NFKC').toLocaleLowerCase();
 }
 
-export function WechatArticleCollections({ userId, table = 'wechat_article_collections', label = '情感文章', emptyMessage }: { userId: string | null; table?: CollectionTable; label?: string; emptyMessage?: string }) {
+const dongjianPrefix = '洞见·';
+
+export function WechatArticleCollections({ userId, dongjian = false, table = 'wechat_article_collections', label = '情感文章', emptyMessage }: { userId: string | null; table?: CollectionTable; dongjian?: boolean; label?: string; emptyMessage?: string }) {
   const isBenchmark = table === 'benchmark_article_collections';
   const [entries, setEntries] = useState<Entry[]>([]);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
@@ -73,7 +75,7 @@ export function WechatArticleCollections({ userId, table = 'wechat_article_colle
   const epoch = useRef(0);
   const pending = useRef(new Map<string, Promise<Content>>());
   const savingIds = useRef(new Set<string>());
-  useEffect(() => { setFilter('unused'); setSearch(''); setSearchCollapsed({}); }, [userId, table]);
+  useEffect(() => { setFilter('unused'); setSearch(''); setSearchCollapsed({}); }, [userId, table, dongjian]);
   useEffect(() => {
     const current = ++epoch.current;
     setEntries([]); setContents({}); setSelected({}); setExpanded({}); setError(''); setLoading({}); setSaving({}); setDrafts({}); setEditing({}); setCopied(null); setNotice(''); setLastChange(null); pending.current.clear(); savingIds.current.clear();
@@ -88,6 +90,10 @@ export function WechatArticleCollections({ userId, table = 'wechat_article_colle
           .select(`${summaryColumns},group_name,position,original_title`)
           .eq('user_id', userId)
           .order('position');
+        if (isBenchmark) {
+          if (dongjian) collection.like('group_name', dongjianPrefix + '%');
+          else collection.not('group_name', 'like', dongjianPrefix + '%');
+        }
         const [collectionResult, weeklyResult, topicResult] = await Promise.all([
           collection,
           isBenchmark ? null : client.from('wechat_articles')
@@ -132,7 +138,7 @@ export function WechatArticleCollections({ userId, table = 'wechat_article_colle
       finally { if (epoch.current === current) setListLoading(false); }
     })();
     return () => { epoch.current++; };
-  }, [userId, table, isBenchmark, refresh]);
+  }, [userId, table, isBenchmark, dongjian, refresh]);
   const groups = useMemo(() => {
     const byGroup = new Map<string, ArticleGroup>();
     let latestWeek: string | undefined;
@@ -150,7 +156,8 @@ export function WechatArticleCollections({ userId, table = 'wechat_article_colle
         groupLabel = key === latestWeek ? '最新一周' : '往期';
       }
       if (entry.source === 'wechat_topic_samples') groupLabel = '选题库';
-      byGroup.set(key, { key, name: entry.group_name, label: groupLabel, articles: [entry] });
+      const name = dongjian ? entry.group_name.slice(dongjianPrefix.length) : entry.group_name;
+      byGroup.set(key, { key, name, label: groupLabel, articles: [entry] });
     }
 
     const created = (items: Entry[]) => Math.min(...items.map(item => Date.parse(item.created_at)));
@@ -176,7 +183,7 @@ export function WechatArticleCollections({ userId, table = 'wechat_article_colle
       return created(right.articles) - created(left.articles)
         || right.name.localeCompare(left.name, 'zh-CN', { numeric: true });
     });
-  }, [entries, isBenchmark, label]);
+  }, [entries, isBenchmark, dongjian, label]);
 
   const query = searchable(search);
   const counts = tally(entries);
