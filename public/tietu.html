@@ -8,14 +8,21 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #222; padding: 16px; max-width: 720px; margin: 0 auto; }
   h1 { font-size: 22px; margin: 8px 0 4px; }
-  .sub { color: #888; font-size: 13px; margin-bottom: 16px; }
-  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .sub { color: #888; font-size: 13px; margin-bottom: 16px; line-height: 1.6; }
+  details.day { margin-bottom: 14px; }
+  details.day > summary { list-style: none; cursor: pointer; background: #07c160; color: #fff; font-size: 16px; font-weight: 700; padding: 13px 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; -webkit-tap-highlight-color: transparent; }
+  details.day > summary::-webkit-details-marker { display: none; }
+  details.day > summary .arrow { transition: transform .2s; font-size: 13px; }
+  details.day[open] > summary { border-radius: 12px 12px 0 0; }
+  details.day[open] > summary .arrow { transform: rotate(180deg); }
+  .day-body { padding-top: 12px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
   .meta { font-size: 13px; color: #07c160; font-weight: 600; margin-bottom: 10px; }
   .imgs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
   .imgs a { flex: 0 0 auto; display: block; }
   .imgs img { height: 180px; width: auto; border-radius: 8px; display: block; background: #eee; }
   .title { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
-  .text { font-size: 15px; line-height: 1.7; margin-bottom: 8px; }
+  .text { font-size: 15px; line-height: 1.7; margin-bottom: 8px; white-space: pre-wrap; }
   .tags { font-size: 14px; color: #576b95; line-height: 1.6; margin-bottom: 14px; }
   .btns { display: flex; gap: 10px; }
   button { flex: 1; border: none; border-radius: 8px; padding: 12px 0; font-size: 15px; cursor: pointer; }
@@ -24,116 +31,116 @@
   .dl { background: #f0f0f0; color: #333; }
   .dl:active { background: #e0e0e0; }
   .hint { font-size: 12px; color: #aaa; margin-top: 10px; }
-  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(0,0,0,.8); color: #fff; padding: 10px 22px; border-radius: 20px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 99; }
+  .error { background: #fff3f3; color: #c0392b; border-radius: 12px; padding: 16px; font-size: 15px; line-height: 1.7; }
+  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(0,0,0,.8); color: #fff; padding: 10px 22px; border-radius: 20px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 99; white-space: nowrap; }
   #toast.show { opacity: 1; }
 </style>
 </head>
 <body>
 <h1>微信贴图待发</h1>
-<p class="sub">点「一键复制文案」粘贴到公众号助手，点图片或「下载全部图片」存图后按顺序上传。</p>
-
-<div class="card">
-  <div class="meta">第1条 · 日常老物件：暖水瓶</div>
-  <div class="imgs">
-    <a href="tietu/batch1/daily-1.jpg" download><img src="tietu/batch1/daily-1.jpg" alt="暖水瓶1"></a>
-    <a href="tietu/batch1/daily-2.jpg" download><img src="tietu/batch1/daily-2.jpg" alt="暖水瓶2"></a>
-    <a href="tietu/batch1/daily-3.jpg" download><img src="tietu/batch1/daily-3.jpg" alt="暖水瓶3"></a>
-  </div>
-  <div class="title">这种暖水瓶，家家都有过，你家那只是什么花色？</div>
-  <div class="text">以前家里来客人，第一件事就是拎起暖水瓶倒水。瓶身上印着牡丹、迎客松，瓶胆碎了就去供销社换一个，瓶身能用十几年。冬天灌满热水，第二天早上还烫手。那时候没有电水壶，一壶热水就是一家人一天的讲究。你家那只暖水瓶是什么花色的？还在吗？</div>
-  <div class="tags">#怀旧 #老物件 #80后 #童年回忆 #暖水瓶</div>
-  <div class="btns">
-    <button class="copy" onclick="copyCard(this)">一键复制文案</button>
-    <button class="dl" onclick="downloadAll(this)">下载全部图片</button>
-  </div>
-  <p class="hint">共3张图，按从左到右顺序上传。</p>
-</div>
-
-<div class="card">
-  <div class="meta">第2条 · 老事件：1949年撤退台湾</div>
-  <div class="imgs">
-    <a href="tietu/batch1/history-1.jpg" download><img src="tietu/batch1/history-1.jpg" alt="1949撤退台湾1"></a>
-    <a href="tietu/batch1/history-2.jpg" download><img src="tietu/batch1/history-2.jpg" alt="1949撤退台湾2"></a>
-    <a href="tietu/batch1/history-3.jpg" download><img src="tietu/batch1/history-3.jpg" alt="1949撤退台湾3"></a>
-    <a href="tietu/batch1/history-4.jpg" download><img src="tietu/batch1/history-4.jpg" alt="1949撤退台湾4"></a>
-  </div>
-  <div class="title">1949年，码头上挤满了登船的人，这一去就是几十年</div>
-  <div class="text">1949年，国民党军队从上海、青岛等地码头登船，撤往台湾。照片里船上船下挤满了士兵和家眷，行李堆成山。很多人以为只是暂时离开，没想到这一别就是几十年，直到1987年两岸才开放探亲。一张照片，装着一代人的离别。你家长辈里，有经历过那个年代的人吗？</div>
-  <div class="tags">#怀旧 #老照片 #1949 #历史照片 #黑白照片</div>
-  <div class="btns">
-    <button class="copy" onclick="copyCard(this)">一键复制文案</button>
-    <button class="dl" onclick="downloadAll(this)">下载全部图片</button>
-  </div>
-  <p class="hint">共4张图，按从左到右顺序上传。</p>
-</div>
-
-<div class="card">
-  <div class="meta">第3条 · 老人物：年轻时的钱学森</div>
-  <div class="imgs">
-    <a href="tietu/batch1/person-1.jpg" download><img src="tietu/batch1/person-1.jpg" alt="钱学森1"></a>
-    <a href="tietu/batch1/person-2.jpg" download><img src="tietu/batch1/person-2.jpg" alt="钱学森2"></a>
-    <a href="tietu/batch1/person-3.jpg" download><img src="tietu/batch1/person-3.jpg" alt="钱学森3"></a>
-  </div>
-  <div class="title">能认出这是谁吗？年轻时帅成这样，后来成了“两弹一星”元勋</div>
-  <div class="text">照片里的年轻人西装笔挺，意气风发。他在美国是顶尖的火箭专家，1955年冲破阻挠回到祖国，后来主持研制出中国第一枚导弹、第一颗人造卫星，被誉为“中国航天之父”。他就是钱学森。你第一眼认出来了吗？</div>
-  <div class="tags">#怀旧 #老照片 #钱学森 #老人物 #黑白照片</div>
-  <div class="btns">
-    <button class="copy" onclick="copyCard(this)">一键复制文案</button>
-    <button class="dl" onclick="downloadAll(this)">下载全部图片</button>
-  </div>
-  <p class="hint">共3张图，按从左到右顺序上传。</p>
-</div>
-
-<div id="toast">已复制</div>
+<p class="sub">每晚备好第二天的贴图，按日期折叠，最新一天默认展开。点「一键复制文案」粘贴到公众号助手，点图片下载原图。</p>
+<div id="app"><p class="sub">加载中…</p></div>
+<div id="toast"></div>
 <script>
-function showToast(msg) {
+function toast(msg) {
   var t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   setTimeout(function () { t.classList.remove('show'); }, 1800);
 }
-function fallbackCopy(text) {
-  var ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.focus();
-  ta.select();
-  var ok = false;
-  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-  document.body.removeChild(ta);
-  showToast(ok ? '已复制' : '复制失败，请长按文案手动复制');
-}
-function copyCard(btn) {
-  var card = btn.closest('.card');
-  var title = card.querySelector('.title').textContent.trim();
-  var text = card.querySelector('.text').textContent.trim();
-  var tags = card.querySelector('.tags').textContent.trim();
-  var full = title + '\n\n' + text + '\n\n' + tags;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(full).then(function () {
-      showToast('已复制');
-    }).catch(function () { fallbackCopy(full); });
-  } else {
-    fallbackCopy(full);
+function copyText(text) {
+  function fallback() {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); toast('已复制，去公众号助手粘贴吧'); }
+    catch (e) { toast('复制失败，请长按文案手动复制'); }
+    document.body.removeChild(ta);
   }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast('已复制，去公众号助手粘贴吧'); }, fallback);
+  } else { fallback(); }
 }
-function downloadAll(btn) {
-  var card = btn.closest('.card');
-  var links = card.querySelectorAll('.imgs a');
-  links.forEach(function (a, i) {
+function downloadAll(images) {
+  images.forEach(function (src, i) {
     setTimeout(function () {
-      var tmp = document.createElement('a');
-      tmp.href = a.getAttribute('href');
-      tmp.download = a.getAttribute('href').split('/').pop();
-      document.body.appendChild(tmp);
-      tmp.click();
-      document.body.removeChild(tmp);
+      var a = document.createElement('a');
+      a.href = src;
+      a.download = src.split('/').pop();
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }, i * 400);
   });
-  showToast('开始下载 ' + links.length + ' 张图');
+  toast('正在下载 ' + images.length + ' 张图片');
 }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function dayLabel(dateStr, count) {
+  var p = String(dateStr).split('-');
+  if (p.length === 3) return parseInt(p[1], 10) + '月' + parseInt(p[2], 10) + '日 · ' + count + '条待发';
+  return dateStr + ' · ' + count + '条待发';
+}
+fetch('tietu-data.json?t=' + Date.now())
+  .then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  })
+  .then(function (data) {
+    var days = (data && data.days ? data.days.slice() : []).sort(function (a, b) {
+      return String(b.date).localeCompare(String(a.date));
+    });
+    var app = document.getElementById('app');
+    if (!days.length) {
+      app.innerHTML = '<div class="error">暂无待发贴图，今晚备货后会出现在这里。</div>';
+      return;
+    }
+    app.innerHTML = '';
+    days.forEach(function (day, dayIdx) {
+      var details = document.createElement('details');
+      details.className = 'day';
+      if (dayIdx === 0) details.open = true;
+      var summary = document.createElement('summary');
+      summary.innerHTML = '<span>' + esc(dayLabel(day.date, (day.items || []).length)) + '</span><span class="arrow">▼</span>';
+      details.appendChild(summary);
+      var body = document.createElement('div');
+      body.className = 'day-body';
+      (day.items || []).forEach(function (item, idx) {
+        var card = document.createElement('div');
+        card.className = 'card';
+        var imgsHtml = (item.images || []).map(function (src) {
+          return '<a href="' + esc(src) + '" download><img src="' + esc(src) + '" alt="" loading="lazy"></a>';
+        }).join('');
+        card.innerHTML =
+          '<div class="meta">第' + (idx + 1) + '条 · ' + esc(item.column || '') + '</div>' +
+          '<div class="imgs">' + imgsHtml + '</div>' +
+          '<div class="title">' + esc(item.title) + '</div>' +
+          '<div class="text">' + esc(item.text) + '</div>' +
+          '<div class="tags">' + esc(item.tags) + '</div>' +
+          '<div class="btns"><button class="copy">一键复制文案</button><button class="dl">下载全部图片</button></div>' +
+          '<p class="hint">点图片可单独下载原图</p>';
+        card.querySelector('.copy').addEventListener('click', function () {
+          copyText(item.title + '\n\n' + item.text + '\n\n' + item.tags);
+        });
+        card.querySelector('.dl').addEventListener('click', function () {
+          downloadAll(item.images || []);
+        });
+        body.appendChild(card);
+      });
+      details.appendChild(body);
+      app.appendChild(details);
+    });
+  })
+  .catch(function (err) {
+    document.getElementById('app').innerHTML =
+      '<div class="error">贴图数据加载失败（' + esc(err && err.message ? err.message : err) + '）。请下拉刷新重试；若一直失败，告诉发财检查 tietu-data.json。</div>';
+  });
 </script>
 </body>
 </html>
