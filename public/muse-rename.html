@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"/><title>分组改名</title>
+<style>body{font-family:sans-serif;background:#071633;color:#fff;padding:32px}button{background:#0891b2;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:17px}pre{white-space:pre-wrap;background:#04102a;padding:16px;border-radius:12px}</style></head>
+<body><h1>分组改名</h1><p>把「公众号7天计划」改名为「Muse正式版1号」。</p><button id="btn">开始改名</button><pre id="log">等待开始…</pre>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const logEl=document.getElementById('log');const btn=document.getElementById('btn');
+btn.addEventListener('click',async()=>{btn.disabled=true;logEl.textContent='开始改名…';
+try{const client = window.supabase.createClient('https://logkdsuqbachhueraqjm.supabase.co', 'sb_publishable_DxDoKrfMEg44KVTAKX9Q6Q_zbx9aXhz');
+const {data:sd,error:se}=await client.auth.getSession();if(se)throw se;
+const session=sd&&sd.session;if(!session){logEl.textContent='未登录';btn.disabled=false;return;}
+const res=await client.from('benchmark_article_collections').update({group_name:'洞见·Muse正式版1号'}).eq('user_id',session.user.id).eq('group_name','洞见·公众号7天计划').select('id,position,title');
+if(res.error)throw res.error;
+logEl.textContent='改名成功 '+res.data.length+' 篇\n'+res.data.sort((a,b)=>a.position-b.position).map(r=>r.position+' '+r.title).join('\n');
+}catch(e){logEl.textContent='失败：'+(e.message||JSON.stringify(e));btn.disabled=false;}});
+</script></body></html>
