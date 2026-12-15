@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Muse 试验版一号 · 文章导入</title>
+<style>
+  body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#071633;color:#fff;margin:0;padding:32px 20px;}
+  .card{max-width:720px;margin:0 auto;background:#0b1d40;border:1px solid #155e75;border-radius:20px;padding:28px;}
+  h1{font-size:24px;margin:0 0 8px;} p{color:#bae6fd;line-height:1.7;}
+  button{background:#0891b2;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:17px;cursor:pointer;}
+  button:disabled{opacity:.5;cursor:default;}
+  pre{white-space:pre-wrap;word-break:break-all;background:#04102a;border-radius:12px;padding:16px;color:#a5f3fc;line-height:1.7;font-size:14px;}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Muse 试验版一号 · 文章导入</h1>
+  <p>把10篇文章（第002–011篇）导入看板「洞见」板块，分组「Muse 试验版一号」。已存在的篇目会自动跳过，不会重复导入。</p>
+  <button id="btn">开始导入</button>
+  <pre id="log">等待开始…</pre>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const logEl = document.getElementById('log');
+const btn = document.getElementById('btn');
+function log(msg){ logEl.textContent += '\n' + msg; }
+btn.addEventListener('click', async () => {
+  btn.disabled = true;
+  logEl.textContent = '开始导入…';
+  try {
+    const client = window.supabase.createClient('https://logkdsuqbachhueraqjm.supabase.co', 'sb_publishable_DxDoKrfMEg44KVTAKX9Q6Q_zbx9aXhz');
+    const { data: sessionData, error: sessionError } = await client.auth.getSession();
+    if (sessionError) throw sessionError;
+    const session = sessionData && sessionData.session;
+    if (!session) { log('未登录：请先打开看板登录，再回到本页导入。'); btn.disabled = false; return; }
+    const userId = session.user.id;
+    log('已登录，正在读取文章数据…');
+    const resp = await fetch('./muse-import-rows.json', { cache: 'no-store' });
+    if (!resp.ok) throw new Error('读取文章数据失败 HTTP ' + resp.status);
+    const rows = await resp.json();
+    log('共 ' + rows.length + ' 篇，正在检查是否已导入…');
+    const { data: existing, error: existError } = await client
+      .from('benchmark_article_collections')
+      .select('id,position,title')
+      .eq('user_id', userId)
+      .eq('group_name', rows[0].group_name);
+    if (existError) throw existError;
+    const have = new Set((existing || []).map(r => r.position));
+    log('该分组已有 ' + have.size + ' 篇。');
+    const todo = rows.filter(r => !have.has(r.position)).map(r => ({ ...r, user_id: userId }));
+    if (!todo.length) { log('10篇已全部在看板里，无需重复导入。'); return; }
+    log('正在写入 ' + todo.length + ' 篇…');
+    const { data: inserted, error: insertError } = await client
+      .from('benchmark_article_collections')
+      .insert(todo)
+      .select('id,position,title');
+    if (insertError) throw insertError;
+    log('写入成功 ' + (inserted ? inserted.length : todo.length) + ' 篇：');
+    (inserted || todo).slice().sort((a,b)=>a.position-b.position)
+      .forEach(r => log(String(r.position).padStart(2,'0') + ' ' + r.title));
+    log('导入完成。回到看板「洞见」刷新即可看到「Muse 试验版一号」。');
+  } catch (e) {
+    log('导入失败：' + (e && e.message ? e.message : JSON.stringify(e)));
+    if (e && e.code) log('错误代码：' + e.code);
+    if (e && e.details) log('详情：' + e.details);
+    if (e && e.hint) log('提示：' + e.hint);
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
