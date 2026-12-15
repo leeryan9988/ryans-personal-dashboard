@@ -175,10 +175,17 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'we
       if (leftSource !== rightSource) return sourceOrder[leftSource] - sourceOrder[rightSource];
       if (leftSource === 'wechat_articles') return right.name.localeCompare(left.name);
       if (isBenchmark) {
-        const leftNumber = /^正式版(\d+)号$/.exec(left.name);
-        const rightNumber = /^正式版(\d+)号$/.exec(right.name);
-        if (leftNumber && rightNumber) return Number(rightNumber[1]) - Number(leftNumber[1]);
-        if (leftNumber || rightNumber) return leftNumber ? -1 : 1;
+        const rank = (name: string) => {
+          const muse = /^Muse\s*正式版(\d+)号$/.exec(name);
+          if (muse) return [0, -Number(muse[1])] as const;
+          const formal = /^正式版(\d+)号$/.exec(name);
+          if (formal) return [1, -Number(formal[1])] as const;
+          return [2, 0] as const;
+        };
+        const [leftTier, leftOrder] = rank(left.name);
+        const [rightTier, rightOrder] = rank(right.name);
+        if (leftTier !== rightTier) return leftTier - rightTier;
+        if (leftOrder !== rightOrder) return leftOrder - rightOrder;
       }
       return created(right.articles) - created(left.articles)
         || right.name.localeCompare(left.name, 'zh-CN', { numeric: true });
