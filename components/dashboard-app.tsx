@@ -91,6 +91,7 @@ type Area =
   | 'github使用'
   | '洞见'
   | '微信公众号'
+  | '微信贴图'
   | '对标洞见/涂磊';
 type RecordKind =
   | '工作产品'
@@ -252,6 +253,7 @@ const navigation: { label: Area; icon: typeof LayoutDashboard }[] = [
   { label: '待办清单', icon: CheckCircle2 },
   { label: 'github使用', icon: FolderOpen },
   { label: '微信公众号', icon: FileText },
+  { label: '微信贴图', icon: FileText },
 ];
 
 const defaultNavigationOrder = navigation.map((item) => item.label);
@@ -588,6 +590,10 @@ export default function DashboardApp() {
     if (!savedOrder.includes('洞见')) {
       order.splice(order.indexOf('洞见'), 1);
       order.splice(order.indexOf('对标洞见/涂磊') + 1, 0, '洞见');
+    }
+    if (!savedOrder.includes('微信贴图')) {
+      order.splice(order.indexOf('微信贴图'), 1);
+      order.splice(order.indexOf('微信公众号') + 1, 0, '微信贴图');
     }
     setNavigationOrder(order);
     const paths = nextNotes.flatMap((note) => note.imagePaths);
@@ -989,9 +995,21 @@ export default function DashboardApp() {
           {active === '个人网盘' && <CloudDriveView session={session} searchQuery={query} onSearchChange={setQuery} />}
           {active === 'github使用' && <GithubUsageView searchQuery={query} />}
           {active === '微信公众号' && <WechatArticlesView userId={session?.user.id ?? null} />}
+          {active === '微信贴图' && (
+            <section className="w-full overflow-hidden rounded-3xl bg-white shadow-xl">
+              <header className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#102a59] to-[#244b98] px-6 py-5 sm:px-8">
+                <div>
+                  <div className="text-xs font-bold tracking-widest text-cyan-200">微信贴图</div>
+                  <h1 className="mt-1 text-2xl font-bold text-white">贴图待发</h1>
+                </div>
+                <a href="/ryans-personal-dashboard/tietu.html" target="_blank" rel="noreferrer" className="shrink-0 rounded-full bg-white/15 px-4 py-2 text-sm font-medium text-white hover:bg-white/25">在新窗口打开</a>
+              </header>
+              <iframe title="微信贴图待发" src="/ryans-personal-dashboard/tietu.html" className="h-[calc(100vh-180px)] w-full border-0 bg-white" />
+            </section>
+          )}
           {(active === '对标洞见/涂磊' || active === '洞见') && <section className="w-full overflow-hidden rounded-3xl bg-[#071633] text-white shadow-xl"><header className="bg-gradient-to-r from-[#102a59] to-[#244b98] px-6 py-7 sm:px-8"><div className="text-xs font-bold tracking-widest text-cyan-200">{active === '洞见' ? '洞见' : '对标洞见 / 涂磊'}</div><h1 className="mt-2 text-3xl font-bold">文章库</h1><p className="mt-2 text-sm text-sky-100">按分组查看文章，点击标题预览，点击旁边按钮复制图文。</p></header><div className="p-4 sm:p-6"><WechatArticleCollections key={active} dongjian={active === '洞见'} userId={session?.user.id ?? null} table="benchmark_article_collections" label={active === '洞见' ? '洞见' : '对标文章'} emptyMessage={active === '洞见' ? '暂无洞见文章，推送后会按分组显示。' : '暂无对标文章，推送后会按分组显示。'} /></div></section>}
           {session && <StickyNotesBoard key={session.user.id} userId={session.user.id} active={active === '待办清单'} searchQuery={queries['待办清单'] ?? ''} onSearchChange={(value) => setQueries((current) => ({ ...current, 待办清单: value }))} />}
-          {active !== '个人网盘' && active !== '待办清单' && active !== 'github使用' && active !== '洞见' && active !== '微信公众号' && active !== '对标洞见/涂磊' && (
+          {active !== '个人网盘' && active !== '待办清单' && active !== 'github使用' && active !== '洞见' && active !== '微信公众号' && active !== '微信贴图' && active !== '对标洞见/涂磊' && (
             <WeeklyReflectionPanel
               area={active}
               records={reflections.filter((item) => item.area === active)}
@@ -1085,7 +1103,7 @@ function Header({
           placeholder={`搜索${active}内容`}
         />
         {query && <button type="button" aria-label="清空搜索" onClick={() => { setQuery(''); setSearchOpen(false); }} className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#71879c] hover:bg-[#edf3f9]"><X className="size-4" /></button>}
-        {searchOpen && query.trim() && active !== '个人网盘' && active !== '待办清单' && active !== '洞见' && active !== '微信公众号' && active !== '对标洞见/涂磊' && (
+        {searchOpen && query.trim() && active !== '个人网盘' && active !== '待办清单' && active !== '洞见' && active !== '微信公众号' && active !== '微信贴图' && active !== '对标洞见/涂磊' && (
           <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-80 overflow-y-auto rounded-xl border border-[#cbdff2] bg-white p-2 shadow-xl">
             <p className="px-2 py-1 text-xs text-[#607184]" role="status" aria-live="polite">找到 {results.length} 条匹配结果</p>
             {results.slice(0, 15).map((result) => (
