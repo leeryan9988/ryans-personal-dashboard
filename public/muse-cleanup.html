@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>删除误建分组 · 公众号7天计划</title>
+<style>body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background:#071633;color:#fff;margin:0;padding:32px 20px;}.card{max-width:720px;margin:0 auto;background:#0b1d40;border:1px solid #155e75;border-radius:20px;padding:28px;}h1{font-size:24px;margin:0 0 8px;}p{color:#bae6fd;line-height:1.7;}button{background:#dc2626;color:#fff;border:0;border-radius:12px;padding:14px 28px;font-size:17px;cursor:pointer;}button:disabled{opacity:.5;}pre{white-space:pre-wrap;word-break:break-all;background:#04102a;border-radius:12px;padding:16px;color:#a5f3fc;line-height:1.7;font-size:14px;}</style>
+</head><body><div class="card">
+<h1>删除误建分组</h1>
+<p>只删除洞见分组「公众号7天计划」（group_name=洞见·公众号7天计划）的文章，不动其他分组。</p>
+<button id="btn">开始删除</button>
+<pre id="log">等待开始…</pre></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const logEl=document.getElementById('log');const btn=document.getElementById('btn');
+function log(m){logEl.textContent+='\n'+m;}
+btn.addEventListener('click',async()=>{
+ btn.disabled=true;logEl.textContent='开始删除…';
+ try{
+  const client=window.supabase.createClient('https://logkdsuqbachhueraqjm.supabase.co','sb_publishable_DxDoKrfMEg44KVTAKX9Q6Q_zbx9aXhz');
+  const {data:sd,error:se}=await client.auth.getSession();
+  if(se)throw se;
+  const session=sd&&sd.session;
+  if(!session){log('未登录：请先打开看板登录，再回到本页。');btn.disabled=false;return;}
+  const userId=session.user.id;const group='洞见·公众号7天计划';
+  log('已登录，正在查询该分组…');
+  const before=await client.from('benchmark_article_collections').select('id,position,title').eq('user_id',userId).eq('group_name',group);
+  if(before.error)throw before.error;
+  log('删除前该分组有 '+(before.data||[]).length+' 篇。');
+  (before.data||[]).forEach(r=>log(String(r.position).padStart(2,'0')+' '+r.title));
+  if(!(before.data||[]).length){log('该分组已经没有文章，无需删除。');return;}
+  const del=await client.from('benchmark_article_collections').delete().eq('user_id',userId).eq('group_name',group).select('id,position,title');
+  if(del.error)throw del.error;
+  log('删除返回 '+(del.data||[]).length+' 篇。');
+  const after=await client.from('benchmark_article_collections').select('id').eq('user_id',userId).eq('group_name',group);
+  if(after.error)throw after.error;
+  log('删除后该分组有 '+(after.data||[]).length+' 篇。');
+  log((after.data||[]).length===0?'删除完成。回到看板「洞见」刷新确认。':'删除未完全生效，请报告日志。');
+ }catch(e){
+  log('删除失败：'+(e&&e.message?e.message:JSON.stringify(e)));
+  if(e&&e.code)log('错误代码：'+e.code);
+  if(e&&e.details)log('详情：'+e.details);
+  if(e&&e.hint)log('提示：'+e.hint);
+  btn.disabled=false;
+ }
+});
+</script></body></html>
