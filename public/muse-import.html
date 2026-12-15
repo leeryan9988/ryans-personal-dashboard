@@ -46,18 +46,30 @@ btn.addEventListener('click', async () => {
       .eq('user_id', userId)
       .eq('group_name', rows[0].group_name);
     if (existError) throw existError;
-    const have = new Set((existing || []).map(r => r.position));
+    const have = new Map((existing || []).map(r => [r.position, r]));
     log('该分组已有 ' + have.size + ' 篇。');
     const todo = rows.filter(r => !have.has(r.position)).map(r => ({ ...r, user_id: userId }));
-    if (!todo.length) { log('10篇已全部在看板里，无需重复导入。'); return; }
-    log('正在写入 ' + todo.length + ' 篇…');
-    const { data: inserted, error: insertError } = await client
-      .from('benchmark_article_collections')
-      .insert(todo)
-      .select('id,position,title');
-    if (insertError) throw insertError;
-    log('写入成功 ' + (inserted ? inserted.length : todo.length) + ' 篇：');
-    (inserted || todo).slice().sort((a,b)=>a.position-b.position)
+    let inserted = [];
+    if (todo.length) {
+      log('正在写入 ' + todo.length + ' 篇…');
+      const res = await client.from('benchmark_article_collections').insert(todo).select('id,position,title');
+      if (res.error) throw res.error;
+      inserted = res.data || todo;
+      log('写入成功 ' + inserted.length + ' 篇。');
+    }
+    const toFix = rows.filter(r => have.has(r.position));
+    if (toFix.length) {
+      log('正在更新已存在的 ' + toFix.length + ' 篇内容…');
+      for (const r of toFix) {
+        const res = await client.from('benchmark_article_collections')
+          .update({ title: r.title, original_title: r.original_title, markdown: r.markdown, html: r.html })
+          .eq('id', have.get(r.position).id).eq('user_id', userId).select('id,position,title');
+        if (res.error) throw res.error;
+        if (!res.data || !res.data.length) throw new Error('更新第' + r.position + '篇未生效（可能没有更新权限）');
+      }
+      log('更新成功 ' + toFix.length + ' 篇。');
+    }
+    rows.slice().sort((a,b)=>a.position-b.position)
       .forEach(r => log(String(r.position).padStart(2,'0') + ' ' + r.title));
     log('导入完成。回到看板「洞见」刷新即可看到「Muse 试验版一号」。');
   } catch (e) {
