@@ -214,20 +214,22 @@ async function importHandoffKey(encoded: string) {
   ]);
 }
 
-async function encryptSession(session: Session, encodedKey: string) {
+type HandoffPayload = {
+  v?: number;
+  token_hash?: string;
+  access_token?: string;
+  refresh_token?: string;
+};
+
+async function encryptHandoffPayload(payload: HandoffPayload, encodedKey: string) {
   const key = await importHandoffKey(encodedKey);
   const iv = crypto.getRandomValues(new Uint8Array(12));
-  const plain = new TextEncoder().encode(
-    JSON.stringify({
-      access_token: session.access_token,
-      refresh_token: session.refresh_token,
-    }),
-  );
+  const plain = new TextEncoder().encode(JSON.stringify(payload));
   const encrypted = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain);
   return `${encodeBytes(iv)}.${encodeBytes(new Uint8Array(encrypted))}`;
 }
 
-async function decryptSession(value: string, encodedKey: string) {
+async function decryptHandoffPayload(value: string, encodedKey: string) {
   const [encodedIv, encodedPayload] = value.split('.');
   if (!encodedIv || !encodedPayload) throw new Error('Invalid handoff payload');
   const key = await importHandoffKey(encodedKey);
@@ -236,10 +238,7 @@ async function decryptSession(value: string, encodedKey: string) {
     key,
     decodeBytes(encodedPayload),
   );
-  return JSON.parse(new TextDecoder().decode(decrypted)) as {
-    access_token: string;
-    refresh_token: string;
-  };
+  return JSON.parse(new TextDecoder().decode(decrypted)) as HandoffPayload;
 }
 
 const navigation: { label: Area; icon: typeof LayoutDashboard }[] = [
@@ -422,6 +421,7 @@ export default function DashboardApp() {
   const [authReady, setAuthReady] = useState(!isCloudConfigured);
   const [email, setEmail] = useState('');
   const [handoffPending, setHandoffPending] = useState(false);
+  const publishedHandoffRef = useRef<string | null>(null);
   const [authMessage, setAuthMessage] = useState('');
   const [syncMessage, setSyncMessage] = useState('');
 
@@ -632,22 +632,33 @@ export default function DashboardApp() {
     setHandoffPending(true);
     setAuthMessage('等待手机验证。点击手机邮件中的登录链接后，电脑会自动登录。');
     let stopped = false;
+    let checking = false;
     const check = async () => {
-      const { data } = await client
-        .from('session_handoffs')
-        .select('encrypted_session')
-        .eq('id', handoff.id)
-        .maybeSingle();
-      if (stopped || !data?.encrypted_session) return;
+      if (checking) return;
+      checking = true;
       try {
-        const transferred = await decryptSession(data.encrypted_session, handoff.key);
-        const { error } = await client.auth.setSession(transferred);
+        const { data } = await client
+          .from('session_handoffs')
+          .select('encrypted_session')
+          .eq('id', handoff.id)
+          .maybeSingle();
+        if (stopped || !data?.encrypted_session) return;
+        const payload = await decryptHandoffPayload(data.encrypted_session, handoff.key);
+        // v2：用一次性凭证建立电脑自己的独立 session，不与手机共享 refresh token。
+        const { error } = payload.token_hash
+          ? await client.auth.verifyOtp({ type: 'magiclink', token_hash: payload.token_hash })
+          : await client.auth.setSession({
+              access_token: payload.access_token ?? '',
+              refresh_token: payload.refresh_token ?? '',
+            });
         if (error) throw error;
         window.localStorage.removeItem('ryan-login-handoff');
         setAuthMessage('手机验证成功，电脑已登录。');
         await client.from('session_handoffs').delete().eq('id', handoff.id);
       } catch {
-        setAuthMessage('跨设备登录信息无效，请重新发送登录链接。');
+        if (!stopped) setAuthMessage('跨设备登录信息无效，请重新发送登录链接。');
+      } finally {
+        checking = false;
       }
     };
     void check();
@@ -664,10 +675,20 @@ export default function DashboardApp() {
     const params = new URLSearchParams(window.location.search);
     const id = params.get('handoff');
     const key = params.get('handoff_key');
-    if (!id || !key) return;
+    if (!id || !key || publishedHandoffRef.current === id) return;
+    publishedHandoffRef.current = id;
     const publish = async () => {
       try {
-        const encrypted = await encryptSession(session, key);
+        // 优先让后台为电脑单独签发一次性凭证；函数未部署或失败时回退旧的共享 session 逻辑。
+        const { data: handoffData, error: handoffError } = await client.functions.invoke(
+          'session-handoff',
+          { body: { handoff_id: id } },
+        );
+        const payload: HandoffPayload =
+          !handoffError && handoffData?.token_hash
+            ? { v: 2, token_hash: handoffData.token_hash as string }
+            : { access_token: session.access_token, refresh_token: session.refresh_token };
+        const encrypted = await encryptHandoffPayload(payload, key);
         const { error } = await client
           .from('session_handoffs')
           .update({ encrypted_session: encrypted, approved_at: new Date().toISOString() })
@@ -679,6 +700,7 @@ export default function DashboardApp() {
         cleanUrl.searchParams.delete('handoff_key');
         window.history.replaceState({}, '', cleanUrl.toString());
       } catch {
+        publishedHandoffRef.current = null;
         setAuthMessage('手机验证成功，但同步到电脑失败，请重新尝试。');
       }
     };
@@ -1203,7 +1225,7 @@ function Sidebar({
       </nav>
       <CountdownManager countdowns={countdowns} onAdd={onAddCountdown} onUpdate={onUpdateCountdown} onSetCompleted={onSetCountdownCompleted} variant="sidebar" />
       <button
-        onClick={() => getSupabase()?.auth.signOut()}
+        onClick={() => getSupabase()?.auth.signOut({ scope: 'local' })}
         disabled={!session}
         className="m-3 flex items-center gap-3 px-3 py-2 text-sm text-white/50 disabled:opacity-30"
       >
