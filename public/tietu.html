@@ -69,6 +69,11 @@
   .record-empty { color:#7d9bb8; font-size:14px; padding:14px 0; text-align:center; }
   .record-close { margin-top:14px; width:100%; border:0; border-radius:9px; padding:10px; background:#2f7fd1; color:#fff; font-size:14px; cursor:pointer; }
   .empty { text-align:center; color:#7d9bb8; padding:34px 0; font-size:14px; }
+  .board-filters { display:flex; flex-wrap:wrap; gap:8px; padding:0 14px 12px; }
+  .board-filters button { border:1px solid #bcd8f2; background:#f2f8fe; color:#2a639e; border-radius:999px; padding:6px 14px; font-size:13px; cursor:pointer; }
+  .board-filters button.active { background:#2f7fd1; border-color:#2f7fd1; color:#fff; font-weight:600; }
+  .board-empty { text-align:center; color:#7d9bb8; padding:18px 0 26px; font-size:14px; }
+  details.subgroup .subgroups { padding:2px 12px 12px; }
   #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#14508c; color:#fff; padding:10px 20px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:60; }
   #toast.show { opacity:1; transform:translateX(-50%); }
   #lightbox { position:fixed; inset:0; background:rgba(8,24,42,.92); z-index:50; display:none; align-items:center; justify-content:center; }
@@ -108,7 +113,8 @@
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
 let data = { days:[], reserve:[], history:[] };
-let filter = 'unused';
+const boardFilters = { reserve:'unused', history:'unused', weekly:'unused' };
+const openState = {};
 let keyword = '';
 const storeKey = 'tietu-status-v1';
 let saved = {};
@@ -151,8 +157,9 @@ function allItems(){
   (data.history||[]).forEach(i => out.push(i));
   return out;
 }
-function match(item){
-  if (filter !== 'all' && statusOf(item) !== filter) return false;
+function match(item, board){
+  const f = boardFilters[board] || 'all';
+  if (f !== 'all' && statusOf(item) !== f) return false;
   if (keyword && !(item.title||'').toLowerCase().includes(keyword)) return false;
   return true;
 }
@@ -270,9 +277,12 @@ function summaryHTML(icon, title, allInGroup){
     '<div class="gcounts">未使用 <span class="u">' + c.unused + '</span>&nbsp;&nbsp;待发布 <span class="p">' + c.pending + '</span>&nbsp;&nbsp;已使用 <span class="s">' + c.used + '</span></div></span>' +
     '<span class="arrow">⌄</span>';
 }
-function groupEl(cls, icon, title, allInGroup, open){
+function groupEl(cls, icon, title, allInGroup, open, key){
   const d = document.createElement('details');
-  d.className = cls; if (open) d.open = true;
+  d.className = cls;
+  if (key && key in openState) open = openState[key];
+  if (open) d.open = true;
+  if (key) d.addEventListener('toggle', () => { openState[key] = d.open; });
   const sum = document.createElement('summary');
   sum.innerHTML = summaryHTML(icon, title, allInGroup);
   d.appendChild(sum);
@@ -299,6 +309,54 @@ function weekKey(ds){
   d.setDate(d.getDate() - offset);
   return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
 }
+function boardFilterBar(board, allInBoard){
+  const c = countsOf(allInBoard);
+  const counts = { unused:c.unused, pending:c.pending, used:c.used, all:allInBoard.length };
+  const bar = document.createElement('div');
+  bar.className = 'board-filters';
+  [['unused','未使用'],['pending','待发布'],['used','已使用'],['all','全部']].forEach(([k,label]) => {
+    const b = document.createElement('button');
+    b.textContent = label + ' ' + counts[k];
+    if (boardFilters[board] === k) b.className = 'active';
+    b.onclick = () => { boardFilters[board] = k; openState['board-'+board] = true; render(); };
+    bar.appendChild(b);
+  });
+  return bar;
+}
+function columnGroups(all){
+  const cols = ['日常老物件','老人物','国内重大事件','国际重大事件','年代生活照'];
+  const byCol = cols.map(col => all.filter(i => i.column === col));
+  const n = Math.max(0, ...byCol.map(g => g.length));
+  const groups = [];
+  for (let i = 0; i < n; i++) {
+    const g = byCol.map(list => list[i]).filter(Boolean);
+    if (g.length) groups.push(g);
+  }
+  const other = all.filter(i => !cols.includes(i.column));
+  if (other.length) groups.push(other);
+  return groups;
+}
+function boardWithColumnGroups(board, icon, title, all, subTitle){
+  const el = groupEl('group', icon, title, all, true, 'board-'+board);
+  el.appendChild(boardFilterBar(board, all));
+  const groups = columnGroups(all);
+  const subs = document.createElement('div'); subs.className = 'subgroups';
+  let shown = 0;
+  groups.forEach((g, gi) => {
+    const list = g.filter(i => match(i, board));
+    if (!list.length) return;
+    shown += list.length;
+    const sub = groupEl('subgroup', icon, subTitle(gi), g, !!keyword, board+'-sub-'+gi);
+    sub.appendChild(cardsWrap(g, list));
+    subs.appendChild(sub);
+  });
+  if (!shown) {
+    const e = document.createElement('div'); e.className = 'board-empty';
+    e.textContent = '这个板块里没有符合条件的内容';
+    el.appendChild(e);
+  } else el.appendChild(subs);
+  return el;
+}
 function render(){
   const items = allItems();
   const counts = { unused:0, pending:0, used:0, all:items.length };
@@ -308,15 +366,19 @@ function render(){
   [['unused','未使用'],['pending','待发布'],['used','已使用'],['all','全部']].forEach(([k,label]) => {
     const b = document.createElement('button');
     b.textContent = label + ' ' + counts[k];
-    if (filter === k) b.className = 'active';
-    b.onclick = () => { filter = k; render(); };
+    if (Object.values(boardFilters).every(v => v === k)) b.className = 'active';
+    b.onclick = () => { Object.keys(boardFilters).forEach(board => boardFilters[board] = k); render(); };
     f.appendChild(b);
   });
   const c = document.getElementById('content');
   c.innerHTML = '';
-  let shown = 0;
-  const searching = !!keyword || filter !== 'unused';
-  // 按周分组：周大组 > 每天小组 > 5个主题
+  // 三大板块顺序：备用 / 历史使用版本 / 每周。条目始终留在所属板块，只按该板块状态筛选显示。
+  c.appendChild(boardWithColumnGroups('reserve', '备用', '备用', data.reserve||[], gi => '备用' + (gi+1) + '组'));
+  c.appendChild(boardWithColumnGroups('history', '历史', '历史使用版本', data.history||[], gi => '第' + (gi+1) + '组'));
+  // 每周板块：周小组 > 每天小组 > 5个主题
+  const weeklyAll = (data.days||[]).flatMap(d => d.items||[]);
+  const weeklyEl = groupEl('group', '每周', '每周', weeklyAll, true, 'board-weekly');
+  weeklyEl.appendChild(boardFilterBar('weekly', weeklyAll));
   const weeks = new Map();
   (data.days||[]).slice().sort((a,b)=>a.date<b.date?-1:1).forEach(day => {
     const k = weekKey(day.date);
@@ -324,73 +386,33 @@ function render(){
     weeks.get(k).push(day);
   });
   const now = new Date(); const todayKey = weekKey(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));
+  const weekSubs = document.createElement('div'); weekSubs.className = 'subgroups';
+  let weeklyShown = 0;
   weeks.forEach((days, k) => {
     const weekAll = days.flatMap(d => d.items||[]);
-    const weekShown = days.map(d => (d.items||[]).filter(match));
-    if (!weekShown.some(l => l.length)) return;
-    shown += weekShown.reduce((n,l)=>n+l.length,0);
+    const dayShown = days.map(d => (d.items||[]).filter(i => match(i, 'weekly')));
+    if (!dayShown.some(l => l.length)) return;
+    weeklyShown += dayShown.reduce((n,l)=>n+l.length,0);
     const first = parseDate(days[0].date), last = parseDate(days[days.length-1].date);
-    const range = fmtMD(first) + '–' + fmtMD(last);
-    const title = (k === todayKey ? '本周 ' : '当周 ') + range;
-    const weekEl = groupEl('group', '按周', title, weekAll, searching || k === todayKey);
-    const subs = document.createElement('div');
-    subs.className = 'subgroups';
+    const title = (k === todayKey ? '本周 ' : '当周 ') + fmtMD(first) + '–' + fmtMD(last);
+    const weekEl = groupEl('subgroup', '按周', title, weekAll, !!keyword || k === todayKey, 'week-'+k);
+    const daySubs = document.createElement('div'); daySubs.className = 'subgroups';
     days.forEach((day, di) => {
-      const list = weekShown[di];
+      const list = dayShown[di];
       if (!list.length) return;
-      const dayEl = groupEl('subgroup', '每天', fmtDate(day.date), day.items||[], searching);
+      const dayEl = groupEl('subgroup', '每天', fmtDate(day.date), day.items||[], !!keyword, 'day-'+day.date);
       dayEl.appendChild(cardsWrap(day.items||[], list));
-      subs.appendChild(dayEl);
+      daySubs.appendChild(dayEl);
     });
-    weekEl.appendChild(subs);
-    c.appendChild(weekEl);
+    weekEl.appendChild(daySubs);
+    weekSubs.appendChild(weekEl);
   });
-  // 备用大组 > 20个小组（每组五栏目各1条，像一天的量）
-  const cols = ['日常老物件','老人物','国内重大事件','国际重大事件','年代生活照'];
-  const reserveAll = data.reserve||[];
-  const byCol = cols.map(col => reserveAll.filter(i => i.column === col));
-  const groupCount = Math.max(0, ...byCol.map(g => g.length));
-  const reserveGroups = [];
-  for (let n = 0; n < groupCount; n++) {
-    const g = byCol.map(list => list[n]).filter(Boolean);
-    if (g.length) reserveGroups.push(g);
-  }
-  const other = reserveAll.filter(i => !cols.includes(i.column));
-  if (other.length) reserveGroups.push(other);
-  const reserveShown = reserveGroups.map(g => g.filter(match));
-  if (reserveShown.some(l => l.length)) {
-    shown += reserveShown.reduce((n,l)=>n+l.length,0);
-    const reserveEl = groupEl('group', '备用', '备用', reserveAll, searching);
-    const subs = document.createElement('div');
-    subs.className = 'subgroups';
-    reserveGroups.forEach((g, gi) => {
-      const list = reserveShown[gi];
-      if (!list.length) return;
-      const sub = groupEl('subgroup', '备用', '备用' + (gi+1) + '组', g, searching);
-      sub.appendChild(cardsWrap(g, list));
-      subs.appendChild(sub);
-    });
-    reserveEl.appendChild(subs);
-    c.appendChild(reserveEl);
-  }
-  const historyAll = data.history||[];
-  const hByCol = cols.map(col => historyAll.filter(i => i.column === col));
-  const hGroupCount = Math.max(0, ...hByCol.map(g => g.length));
-  const historyGroups = [];
-  for (let n = 0; n < hGroupCount; n++) { const g = hByCol.map(list => list[n]).filter(Boolean); if (g.length) historyGroups.push(g); }
-  const hOther = historyAll.filter(i => !cols.includes(i.column));
-  if (hOther.length) historyGroups.push(hOther);
-  const historyShown = historyGroups.map(g => g.filter(match));
-  if (historyShown.some(l => l.length)) {
-    shown += historyShown.reduce((n,l)=>n+l.length,0);
-    const historyEl = groupEl('group', '历史', '历史使用版本', historyAll, searching);
-    const subs = document.createElement('div'); subs.className = 'subgroups';
-    historyGroups.forEach((g, gi) => { const list = historyShown[gi]; if (!list.length) return;
-      const sub = groupEl('subgroup', '历史', '第' + (gi+1) + '组', g, searching);
-      sub.appendChild(cardsWrap(g, list)); subs.appendChild(sub); });
-    historyEl.appendChild(subs); c.appendChild(historyEl);
-  }
-  if (!shown) c.innerHTML = '<div class="empty">没有符合条件的内容</div>';
+  if (!weeklyShown) {
+    const e = document.createElement('div'); e.className = 'board-empty';
+    e.textContent = '这个板块里没有符合条件的内容';
+    weeklyEl.appendChild(e);
+  } else weeklyEl.appendChild(weekSubs);
+  c.appendChild(weeklyEl);
 }
 document.getElementById('search').addEventListener('input', e => {
   keyword = e.target.value.trim().toLowerCase();
