@@ -1,5 +1,4 @@
 import type {
-  Book,
   FinanceLog,
   Goal,
   HealthLog,
@@ -32,7 +31,6 @@ export function searchDashboardData(
     profits: ProfitLog[];
     health: HealthLog[];
     finance: FinanceLog[];
-    books: Book[];
     reflections: WeeklyReflection[];
     planNotes: PlanNote[];
     countdowns: { id: string; title: string; note: string; targetDate: string }[];
@@ -50,7 +48,6 @@ export function searchDashboardData(
   data.profits.forEach((item) => add('副业', item.id, `${item.project} · ${item.platform}`, item.week, item.note));
   data.health.forEach((item) => add('身体', item.id, `体重 ${item.weight} kg`, item.date, item.bodyFat));
   data.finance.forEach((item) => add('个人财务', item.id, `${item.type} · ${item.category}`, item.date, item.amount, item.note));
-  data.books.forEach((item) => add('读书清单', item.id, item.title, item.author, item.category, item.status, item.notes));
   data.reflections.forEach((item) => add(item.area, item.id, '每周复盘', item.weekStart, item.review, item.insight));
   data.planNotes.forEach((item) => add('计划和感悟', item.id, item.title || '未命名记录', `${item.noteDate} · ${item.category} · ${item.content.slice(0, 80)}`, item.content));
   data.countdowns.forEach((item) => add('总目标', item.id, item.title, `倒计时 · ${item.targetDate}`, item.note));

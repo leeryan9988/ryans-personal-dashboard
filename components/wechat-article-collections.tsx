@@ -5,12 +5,10 @@ import { getSupabase } from '@/lib/supabase';
 
 type UsageStatus = 'unused' | 'pending' | 'used';
 type Usage = { usage_status: UsageStatus; used_on: string | null; publish_account: string; publish_url: string; usage_note: string; usage_version: number; usage_updated_at: string | null };
-type CollectionTable = 'wechat_article_collections' | 'benchmark_article_collections';
-type ArticleTable = CollectionTable | 'wechat_articles' | 'wechat_topic_samples';
+type CollectionTable = 'benchmark_article_collections';
+type ArticleTable = CollectionTable;
 type ArticleSummary = { id: string; title: string; created_at: string } & Usage;
 type CollectionSummary = ArticleSummary & { group_name: string; position: number; original_title?: string };
-type WeeklySummary = ArticleSummary & { article_date: string };
-type TopicSummary = ArticleSummary & { topic_no: number };
 type Entry = CollectionSummary & {
   source: ArticleTable;
   key: string;
@@ -28,23 +26,8 @@ function beijingToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'A
 function draftOf(entry: Entry): UsageDraft { return { usage_status: entry.usage_status, used_on: entry.used_on, publish_account: entry.publish_account, publish_url: entry.publish_url, usage_note: entry.usage_note }; }
 function tally(items: Entry[]) { return items.reduce((counts, entry) => { counts[entry.usage_status]++; return counts; }, { unused: 0, pending: 0, used: 0 }); }
 
-const topicNames = [
-  '夫妻相处', '中年婚姻危机', '晚年爱情与再婚', '父母与成年子女', '父亲的情感', '母亲与女儿',
-  '父亲与儿子', '婆媳与岳婿', '兄弟姐妹', '祖孙关系', '带娃与家庭分工', '孩子成长',
-  '金钱与亲情', '疾病与照顾', '丧失与告别', '友情与同学情', '邻里与熟人社会',
-  '退休与自我价值', '独居与自由', '家庭秘密与反转', '家庭喜事与仪式', '重新选择人生',
-];
-
 function articleKey(source: ArticleTable, id: string) {
   return `${source}:${id}`;
-}
-
-function weekOf(date: string) {
-  const monday = new Date(`${date}T00:00:00Z`);
-  monday.setUTCDate(monday.getUTCDate() - (monday.getUTCDay() + 6) % 7);
-  const sunday = new Date(monday);
-  sunday.setUTCDate(monday.getUTCDate() + 6);
-  return `${monday.toISOString().slice(0, 10)} — ${sunday.toISOString().slice(0, 10)}`;
 }
 
 function searchable(value: string) {
@@ -53,8 +36,7 @@ function searchable(value: string) {
 
 const dongjianPrefix = '洞见·';
 
-export function WechatArticleCollections({ userId, dongjian = false, table = 'wechat_article_collections', label = '情感文章', emptyMessage }: { userId: string | null; table?: CollectionTable; dongjian?: boolean; label?: string; emptyMessage?: string }) {
-  const isBenchmark = table === 'benchmark_article_collections';
+export function WechatArticleCollections({ userId, dongjian = false, table = 'benchmark_article_collections', label = '对标文章', emptyMessage }: { userId: string | null; table?: CollectionTable; dongjian?: boolean; label?: string; emptyMessage?: string }) {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [searchCollapsed, setSearchCollapsed] = useState<Record<string, boolean>>({});
@@ -90,58 +72,23 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'we
           .select(`${summaryColumns},group_name,position,original_title`)
           .eq('user_id', userId)
           .order('position');
-        if (isBenchmark) {
-          if (dongjian) collection.like('group_name', dongjianPrefix + '%');
-          else collection.not('group_name', 'like', dongjianPrefix + '%');
-        }
-        const [collectionResult, weeklyResult, topicResult] = await Promise.all([
-          collection,
-          isBenchmark ? null : client.from('wechat_articles')
-            .select(`${summaryColumns},article_date`)
-            .eq('user_id', userId)
-            .order('article_date', { ascending: false })
-            .order('created_at', { ascending: false })
-            .order('id'),
-          isBenchmark ? null : client.from('wechat_topic_samples')
-            .select(`${summaryColumns},topic_no`)
-            .eq('user_id', userId)
-            .order('topic_no'),
-        ]);
+        if (dongjian) collection.like('group_name', dongjianPrefix + '%');
+        else collection.not('group_name', 'like', dongjianPrefix + '%');
+        const collectionResult = await collection;
         if (epoch.current !== current) return;
-        if (collectionResult.error || weeklyResult?.error || topicResult?.error) {
+        if (collectionResult.error) {
           throw new Error('读取文章列表失败');
         }
 
         const grouped = (collectionResult.data ?? []) as unknown as CollectionSummary[];
-        const weekly = (weeklyResult?.data ?? []) as unknown as WeeklySummary[];
-        const topics = (topicResult?.data ?? []) as unknown as TopicSummary[];
-        const weekPositions = new Map<string, number>();
-        const weeklyEntries: Entry[] = weekly.map(article => {
-          const groupName = weekOf(article.article_date);
-          const position = (weekPositions.get(groupName) ?? 0) + 1;
-          weekPositions.set(groupName, position);
-          return { ...article, position, group_name: groupName, source: 'wechat_articles', key: articleKey('wechat_articles', article.id) };
-        });
-        setEntries([
-          ...grouped.map(article => ({ ...article, source: table, key: articleKey(table, article.id) })),
-          ...weeklyEntries,
-          ...topics.map(article => ({
-            ...article,
-            group_name: `${topics.length} 个情感选题，每题 1 篇试稿`,
-            position: article.topic_no,
-            category: topicNames[article.topic_no - 1],
-            source: 'wechat_topic_samples' as const,
-            key: articleKey('wechat_topic_samples', article.id),
-          })),
-        ]);
+        setEntries(grouped.map(article => ({ ...article, source: table, key: articleKey(table, article.id) })));
       } catch { if (epoch.current === current) setError('文章分组暂时无法读取，请刷新重试。'); }
       finally { if (epoch.current === current) setListLoading(false); }
     })();
     return () => { epoch.current++; };
-  }, [userId, table, isBenchmark, dongjian, refresh]);
+  }, [userId, table, dongjian, refresh]);
   const groups = useMemo(() => {
     const byGroup = new Map<string, ArticleGroup>();
-    let latestWeek: string | undefined;
     for (const entry of entries) {
       const key = `${entry.source}:${entry.group_name}`;
       const existing = byGroup.get(key);
@@ -150,31 +97,16 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'we
         continue;
       }
 
-      let groupLabel = label;
-      if (entry.source === 'wechat_articles') {
-        latestWeek ??= key;
-        groupLabel = key === latestWeek ? '最新一周' : '往期';
-      }
-      if (entry.source === 'wechat_topic_samples') groupLabel = '选题库';
+      const groupLabel = label;
       const name = dongjian ? entry.group_name.slice(dongjianPrefix.length) : entry.group_name;
       byGroup.set(key, { key, name, label: groupLabel, articles: [entry] });
     }
 
     const created = (items: Entry[]) => Math.min(...items.map(item => Date.parse(item.created_at)));
-    const sourceOrder: Record<ArticleTable, number> = {
-      wechat_article_collections: 0,
-      benchmark_article_collections: 0,
-      wechat_articles: 1,
-      wechat_topic_samples: 2,
-    };
     const grouped = [...byGroup.values()];
     for (const { articles } of grouped) articles.sort((a, b) => a.position - b.position);
     return grouped.sort((left, right) => {
-      const leftSource = left.articles[0].source;
-      const rightSource = right.articles[0].source;
-      if (leftSource !== rightSource) return sourceOrder[leftSource] - sourceOrder[rightSource];
-      if (leftSource === 'wechat_articles') return right.name.localeCompare(left.name);
-      if (isBenchmark) {
+      {
         const rank = (name: string) => {
           const muse = /^Muse\s*正式版(\d+)号$/.exec(name);
           if (muse) return [0, -Number(muse[1])] as const;
@@ -190,7 +122,7 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'we
       return created(right.articles) - created(left.articles)
         || right.name.localeCompare(left.name, 'zh-CN', { numeric: true });
     });
-  }, [entries, isBenchmark, dongjian, label]);
+  }, [entries, dongjian, label]);
 
   const query = searchable(search);
   const counts = tally(entries);
@@ -199,7 +131,7 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'we
     visible: group.articles.filter(entry => (
       (filter === 'all' || entry.usage_status === filter)
       && (!query || searchable(entry.title).includes(query) || (
-        !isBenchmark && searchable(entry.original_title ?? '').includes(query)
+        searchable(entry.original_title ?? '').includes(query)
       ))
     )),
   })).filter(group => group.visible.length > 0);

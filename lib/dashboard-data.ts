@@ -37,7 +37,7 @@ export type HealthLog = {
 export type Goal = {
   id: string;
   createdAt: string;
-  area: '工作' | '副业' | '身体' | '个人财务' | '读书清单';
+  area: '工作' | '副业' | '身体' | '个人财务';
   title: string;
   metric: string;
   initial: number | null;
@@ -53,7 +53,7 @@ export type Goal = {
 export type WeeklyReflection = {
   id: string;
   createdAt: string;
-  area: '总目标' | '工作' | '副业' | '身体' | '个人财务' | '读书清单' | '计划和感悟';
+  area: '总目标' | '工作' | '副业' | '身体' | '个人财务' | '计划和感悟';
   weekStart: string;
   review: string;
   insight: string;
@@ -80,25 +80,8 @@ export type FinanceLog = {
   note: string;
 };
 
-export type Book = {
-  id: string;
-  createdAt: string;
-  title: string;
-  author: string;
-  category: string;
-  status: '想读' | '在读' | '已读';
-  progress: number;
-  startDate: string;
-  plannedEndDate: string;
-  plannedHours: number;
-  dailyMinutes: number;
-  notes: string;
-  finishedAt?: string;
-};
-
 export const initialGoals: Goal[] = [];
 export const initialProducts: WorkProduct[] = [];
 export const initialProfits: ProfitLog[] = [];
 export const initialHealth: HealthLog[] = [];
 export const initialFinance: FinanceLog[] = [];
-export const initialBooks: Book[] = [];

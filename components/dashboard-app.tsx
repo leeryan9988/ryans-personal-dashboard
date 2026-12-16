@@ -15,7 +15,6 @@ import {
   FileClock,
   FileText,
   File as FileIcon,
-  BookOpen,
   CalendarDays,
   CalendarClock,
   Download,
@@ -56,13 +55,11 @@ import {
   YAxis,
 } from 'recharts';
 import {
-  initialBooks,
   initialFinance,
   initialHealth,
   initialProducts,
   initialProfits,
   initialGoals,
-  type Book,
   type FinanceLog,
   type Goal,
   type HealthLog,
@@ -74,7 +71,6 @@ import {
 import { getSupabase, isCloudConfigured } from '@/lib/supabase';
 import { StickyNotesBoard } from './sticky-notes-board';
 import { GithubUsageView } from './github-usage';
-import { WechatArticlesView } from './wechat-articles';
 import { WechatArticleCollections } from './wechat-article-collections';
 import { matchesDashboardSearch, searchDashboardData, type DashboardSearchResult } from '@/lib/dashboard-search';
 
@@ -84,13 +80,11 @@ type Area =
   | '副业'
   | '身体'
   | '个人财务'
-  | '读书清单'
   | '个人网盘'
   | '待办清单'
   | '计划和感悟'
   | 'github使用'
   | '洞见'
-  | '微信公众号'
   | '微信贴图'
   | '对标洞见/涂磊';
 type RecordKind =
@@ -99,7 +93,6 @@ type RecordKind =
   | '修改副业收入'
   | '身体数据'
   | '财务流水'
-  | '读书记录'
   | '新目标'
   | '更新目标';
 
@@ -146,48 +139,6 @@ function decodeGoalResult(raw: string | null | undefined) {
 function encodeGoalResult(initial: number | null, result?: string) {
   const marker = initial == null ? '' : `[[initial_value:${initial}]]\n`;
   return `${marker}${result ?? ''}`.trim() || null;
-}
-
-type StoredBookPlan = Pick<Book, 'category' | 'startDate' | 'plannedEndDate' | 'plannedHours' | 'dailyMinutes' | 'notes'> & {
-  version: 1;
-};
-
-function decodeBookPlan(raw: string | null | undefined) {
-  const fallback: Omit<StoredBookPlan, 'version'> = {
-    category: '其他',
-    startDate: '',
-    plannedEndDate: '',
-    plannedHours: 0,
-    dailyMinutes: 0,
-    notes: raw ?? '',
-  };
-  if (!raw) return fallback;
-  try {
-    const value = JSON.parse(raw) as Partial<StoredBookPlan>;
-    if (value.version !== 1) return fallback;
-    return {
-      category: value.category ?? '其他',
-      startDate: value.startDate ?? '',
-      plannedEndDate: value.plannedEndDate ?? '',
-      plannedHours: Number(value.plannedHours ?? 0),
-      dailyMinutes: Number(value.dailyMinutes ?? 0),
-      notes: value.notes ?? '',
-    };
-  } catch {
-    return fallback;
-  }
-}
-
-function encodeBookPlan(book: Book) {
-  return JSON.stringify({
-    version: 1,
-    category: book.category,
-    startDate: book.startDate,
-    plannedEndDate: book.plannedEndDate,
-    plannedHours: book.plannedHours,
-    dailyMinutes: book.dailyMinutes,
-    notes: book.notes,
-  } satisfies StoredBookPlan);
 }
 
 function encodeBytes(bytes: Uint8Array) {
@@ -246,12 +197,10 @@ const navigation: { label: Area; icon: typeof LayoutDashboard }[] = [
   { label: '对标洞见/涂磊', icon: FileText },
   { label: '洞见', icon: FileText },
   { label: '身体', icon: Dumbbell },
-  { label: '读书清单', icon: BookOpen },
   { label: '个人网盘', icon: HardDrive },
   { label: '计划和感悟', icon: NotebookPen },
   { label: '待办清单', icon: CheckCircle2 },
   { label: 'github使用', icon: FolderOpen },
-  { label: '微信公众号', icon: FileText },
   { label: '微信贴图', icon: FileText },
 ];
 
@@ -407,7 +356,6 @@ export default function DashboardApp() {
   const [profits, setProfits] = useState<ProfitLog[]>(initialProfits);
   const [health, setHealth] = useState<HealthLog[]>(initialHealth);
   const [finance, setFinance] = useState<FinanceLog[]>(initialFinance);
-  const [books, setBooks] = useState<Book[]>(initialBooks);
   const [goals, setGoals] = useState<Goal[]>(initialGoals);
   const [reflections, setReflections] = useState<WeeklyReflection[]>([]);
   const [planNotes, setPlanNotes] = useState<PlanNote[]>([]);
@@ -436,13 +384,12 @@ export default function DashboardApp() {
   const loadCloudData = useCallback(async () => {
     const client = getSupabase();
     if (!client) return;
-    const [p, r, h, g, f, b, w, n, c, d] = await Promise.all([
+    const [p, r, h, g, f, w, n, c, d] = await Promise.all([
       client.from('work_products').select('*').order('created_at'),
       client.from('profit_logs').select('*').order('week_start'),
       client.from('health_logs').select('*').order('logged_at').order('created_at'),
       client.from('goals').select('*').order('started_at'),
       client.from('finance_logs').select('*').order('occurred_at'),
-      client.from('books').select('*').order('created_at'),
       client.from('weekly_reflections').select('*').order('week_start', { ascending: false }),
       client.from('plan_notes').select('*').order('note_date', { ascending: false }).order('created_at', { ascending: false }),
       client.from('target_countdowns').select('*').order('target_date'),
@@ -520,26 +467,6 @@ export default function DashboardApp() {
           note: x.note,
         })),
       );
-    setBooks(
-        (b.data ?? []).map((x) => {
-          const plan = decodeBookPlan(x.notes);
-          return {
-          id: x.id,
-          createdAt: x.created_at,
-          title: x.title,
-          author: x.author,
-          category: plan.category,
-          status: x.status,
-          progress: Number(x.progress),
-          startDate: plan.startDate || x.created_at?.slice(0, 10) || '',
-          plannedEndDate: plan.plannedEndDate,
-          plannedHours: plan.plannedHours,
-          dailyMinutes: plan.dailyMinutes,
-          notes: plan.notes,
-          finishedAt: x.finished_at,
-          };
-        }),
-      );
     setReflections((w.data ?? []).map((x) => ({
       id: x.id,
       createdAt: x.created_at,
@@ -593,7 +520,7 @@ export default function DashboardApp() {
     }
     if (!savedOrder.includes('微信贴图')) {
       order.splice(order.indexOf('微信贴图'), 1);
-      order.splice(order.indexOf('微信公众号') + 1, 0, '微信贴图');
+      order.splice(order.indexOf('github使用') + 1, 0, '微信贴图');
     }
     setNavigationOrder(order);
     const paths = nextNotes.flatMap((note) => note.imagePaths);
@@ -754,16 +681,6 @@ export default function DashboardApp() {
           event: '*',
           schema: 'public',
           table: 'finance_logs',
-          filter: `user_id=eq.${session.user.id}`,
-        },
-        loadCloudData,
-      )
-      .on(
-        'postgres_changes',
-        {
-          event: '*',
-          schema: 'public',
-          table: 'books',
           filter: `user_id=eq.${session.user.id}`,
         },
         loadCloudData,
@@ -934,7 +851,7 @@ export default function DashboardApp() {
   const currentGoals = goals.filter((goal) => goal.status === '进行中');
   const archivedGoals = goals.filter((goal) => goal.status !== '进行中');
   const searchResults = searchDashboardData(query, {
-    products, goals, profits, health, finance, books, reflections, planNotes, countdowns,
+    products, goals, profits, health, finance, reflections, planNotes, countdowns,
   }, active);
   const matchedIds = new Set(searchResults.map((result) => result.id));
   const matchingRecords = <T extends { id: string }>(records: T[]) =>
@@ -996,15 +913,6 @@ export default function DashboardApp() {
               onEditGoal={(goal) => { setEditingGoal(goal); setRecordKind('更新目标'); }}
             />
           )}
-          {active === '读书清单' && (
-            <ReadingView
-              books={matchingRecords(books)}
-              goals={matchingRecords(currentGoals.filter((goal) => goal.area === '读书清单'))}
-              history={matchingRecords(archivedGoals.filter((goal) => goal.area === '读书清单'))}
-              openRecord={setRecordKind}
-              onEditGoal={(goal) => { setEditingGoal(goal); setRecordKind('更新目标'); }}
-            />
-          )}
           {active === '计划和感悟' && (
             <PlanAndReflectionView
               notes={planNotes}
@@ -1016,7 +924,6 @@ export default function DashboardApp() {
           )}
           {active === '个人网盘' && <CloudDriveView session={session} searchQuery={query} onSearchChange={setQuery} />}
           {active === 'github使用' && <GithubUsageView searchQuery={query} />}
-          {active === '微信公众号' && <WechatArticlesView userId={session?.user.id ?? null} />}
           {active === '微信贴图' && (
             <section className="w-full overflow-hidden rounded-3xl bg-white shadow-xl">
               <header className="flex items-center justify-between gap-3 bg-gradient-to-r from-[#102a59] to-[#244b98] px-6 py-5 sm:px-8">
@@ -1031,7 +938,7 @@ export default function DashboardApp() {
           )}
           {(active === '对标洞见/涂磊' || active === '洞见') && <section className="w-full overflow-hidden rounded-3xl bg-[#071633] text-white shadow-xl"><header className="bg-gradient-to-r from-[#102a59] to-[#244b98] px-6 py-7 sm:px-8"><div className="text-xs font-bold tracking-widest text-cyan-200">{active === '洞见' ? '洞见' : '对标洞见 / 涂磊'}</div><h1 className="mt-2 text-3xl font-bold">文章库</h1><p className="mt-2 text-sm text-sky-100">按分组查看文章，点击标题预览，点击旁边按钮复制图文。</p></header><div className="p-4 sm:p-6"><WechatArticleCollections key={active} dongjian={active === '洞见'} userId={session?.user.id ?? null} table="benchmark_article_collections" label={active === '洞见' ? '洞见' : '对标文章'} emptyMessage={active === '洞见' ? '暂无洞见文章，推送后会按分组显示。' : '暂无对标文章，推送后会按分组显示。'} /></div></section>}
           {session && <StickyNotesBoard key={session.user.id} userId={session.user.id} active={active === '待办清单'} searchQuery={queries['待办清单'] ?? ''} onSearchChange={(value) => setQueries((current) => ({ ...current, 待办清单: value }))} />}
-          {active !== '个人网盘' && active !== '待办清单' && active !== 'github使用' && active !== '洞见' && active !== '微信公众号' && active !== '微信贴图' && active !== '对标洞见/涂磊' && (
+          {active !== '个人网盘' && active !== '待办清单' && active !== 'github使用' && active !== '洞见' && active !== '微信贴图' && active !== '对标洞见/涂磊' && (
             <WeeklyReflectionPanel
               area={active}
               records={reflections.filter((item) => item.area === active)}
@@ -1062,8 +969,6 @@ export default function DashboardApp() {
           setHealth={setHealth}
           finance={finance}
           setFinance={setFinance}
-          books={books}
-          setBooks={setBooks}
           goals={goals}
           setGoals={setGoals}
           session={session}
@@ -1125,7 +1030,7 @@ function Header({
           placeholder={`搜索${active}内容`}
         />
         {query && <button type="button" aria-label="清空搜索" onClick={() => { setQuery(''); setSearchOpen(false); }} className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-[#71879c] hover:bg-[#edf3f9]"><X className="size-4" /></button>}
-        {searchOpen && query.trim() && active !== '个人网盘' && active !== '待办清单' && active !== '洞见' && active !== '微信公众号' && active !== '微信贴图' && active !== '对标洞见/涂磊' && (
+        {searchOpen && query.trim() && active !== '个人网盘' && active !== '待办清单' && active !== '洞见' && active !== '微信贴图' && active !== '对标洞见/涂磊' && (
           <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 max-h-80 overflow-y-auto rounded-xl border border-[#cbdff2] bg-white p-2 shadow-xl">
             <p className="px-2 py-1 text-xs text-[#607184]" role="status" aria-live="polite">找到 {results.length} 条匹配结果</p>
             {results.slice(0, 15).map((result) => (
@@ -1348,7 +1253,7 @@ function CloudSetupBanner() {
   );
 }
 
-const goalAreas: Goal['area'][] = ['工作', '副业', '身体', '个人财务', '读书清单'];
+const goalAreas: Goal['area'][] = ['工作', '副业', '身体', '个人财务'];
 const chartColors = ['#4672a8', '#c8753b', '#7d65a7', '#d6a63f', '#5d7fa3'];
 
 function TotalGoalsView({
@@ -1356,7 +1261,6 @@ function TotalGoalsView({
   profits,
   health,
   finance,
-  books,
   goals,
   openRecord,
   onEditGoal,
@@ -1366,7 +1270,6 @@ function TotalGoalsView({
   profits: ProfitLog[];
   health: HealthLog[];
   finance: FinanceLog[];
-  books: Book[];
   goals: Goal[];
   openRecord: (k: RecordKind) => void;
   onEditGoal: (goal: Goal) => void;
@@ -1395,9 +1298,6 @@ function TotalGoalsView({
   const visibleFinance = finance.filter((item) => isInTimeRange(item.occurredAt || item.date, chartRange));
   const financeIncome = visibleFinance.filter((item) => item.type === '收入').reduce((sum, item) => sum + item.amount, 0);
   const financeExpense = visibleFinance.filter((item) => item.type === '支出').reduce((sum, item) => sum + item.amount, 0);
-  const visibleBooks = books.filter((item) => isInTimeRange(item.startDate || item.createdAt, chartRange));
-  const readingBooks = visibleBooks.filter((item) => item.status === '在读').length;
-  const finishedBooks = visibleBooks.filter((item) => item.status === '已读').length;
   const areaData = goalAreas.map((area) => {
     const rows = visibleGoals.filter((goal) => goal.area === area);
     const progress = rows.length
@@ -1426,8 +1326,8 @@ function TotalGoalsView({
         <TimeRangeFilter range={chartRange} />
       </section>
       <section className="mb-5">
-        <div className="mb-3"><h2 className="font-semibold">五大板块关键数据</h2><p className="text-xs text-[#71869b]">各板块最重要的信息集中展示，并跟随上方日期范围变化</p></div>
-        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-5">
+        <div className="mb-3"><h2 className="font-semibold">四大板块关键数据</h2><p className="text-xs text-[#71869b]">各板块最重要的信息集中展示，并跟随上方日期范围变化</p></div>
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           <article className="flex min-h-[250px] flex-col rounded-2xl border border-[#d7e3ef] bg-white p-4">
             <div className="flex items-center gap-2 text-sm font-semibold"><BriefcaseBusiness className="size-4 text-[#4672a8]" />工作</div>
             <p className="mt-5 text-3xl font-semibold">{visibleProducts.length}<small className="ml-1 text-sm font-normal text-[#71869b]">个产品</small></p>
@@ -1454,13 +1354,6 @@ function TotalGoalsView({
             <p className="mt-2 text-sm text-[#536477]">筛选范围净结余</p>
             <div className="mt-3 space-y-1 text-xs text-[#71869b]"><p>收入 {formatMoney(financeIncome)}</p><p>支出 {formatMoney(financeExpense)}</p></div>
             <button type="button" onClick={() => setActive('个人财务')} className="mt-auto pt-4 text-left text-xs font-medium text-[#174578]">查看财务板块 →</button>
-          </article>
-          <article className="flex min-h-[250px] flex-col rounded-2xl border border-[#d7e3ef] bg-white p-4">
-            <div className="flex items-center gap-2 text-sm font-semibold"><BookOpen className="size-4 text-[#7d65a7]" />读书清单</div>
-            <p className="mt-5 text-3xl font-semibold">{readingBooks}<small className="ml-1 text-sm font-normal text-[#71869b]">本在读</small></p>
-            <p className="mt-2 text-sm text-[#536477]">已读 {finishedBooks} 本</p>
-            <p className="mt-2 text-xs leading-5 text-[#71869b]">{visibleBooks.length ? `共安排 ${visibleBooks.length} 本书` : '还没有读书计划'}</p>
-            <button type="button" onClick={() => setActive('读书清单')} className="mt-auto pt-4 text-left text-xs font-medium text-[#174578]">查看读书板块 →</button>
           </article>
         </div>
       </section>
@@ -2213,118 +2106,6 @@ function FinanceView({
         </div>
       </section>
       <AreaGoalSection area="个人财务" goals={goals} history={history} openRecord={openRecord} onEditGoal={onEditGoal} />
-    </>
-  );
-}
-
-function ReadingView({
-  books,
-  goals,
-  history,
-  openRecord,
-  onEditGoal,
-}: {
-  books: Book[];
-  goals: Goal[];
-  history: Goal[];
-  openRecord: (k: RecordKind) => void;
-  onEditGoal: (goal: Goal) => void;
-}) {
-  const chartRange = useTimeRange();
-  const chartBooks = books.filter((book) => isInTimeRange(book.startDate || book.createdAt, chartRange));
-  const reading = books.filter((book) => book.status === '在读');
-  const finished = books.filter((book) => book.status === '已读');
-  const today = localDateString();
-  const unfinished = books.filter((book) => book.status !== '已读');
-  const plannedHours = unfinished.reduce((sum, book) => sum + book.plannedHours, 0);
-  const overdue = unfinished.filter((book) => book.plannedEndDate && book.plannedEndDate < today);
-  const readingPlan = chartBooks
-    .filter((book) => book.plannedHours > 0)
-    .map((book) => ({ title: book.title, hours: book.plannedHours }));
-  return (
-    <>
-      <PageIntro
-        eyebrow="读书清单"
-        title="阅读计划与时间安排"
-        detail="按开始日期、预计结束时间和阅读时长安排书单，随时查看进度、分类与完成情况。"
-        action="添加一本书"
-        onAction={() => openRecord('读书记录')}
-      />
-      <section className="mb-5 grid gap-4 sm:grid-cols-3">
-        <Metric
-          label="在读"
-          value={`${reading.length} 本`}
-          note="建议同时在读不超过 3 本"
-        />
-        <Metric
-          label="已读"
-          value={`${finished.length} 本`}
-          note="完成后进入永久历史"
-        />
-        <Metric
-          label="待完成计划时长"
-          value={`${formatDecimal(plannedHours)} 小时`}
-          note={overdue.length ? `${overdue.length} 本已超过预计结束时间` : '当前没有逾期书目'}
-        />
-      </section>
-      <section className="mb-5">
-        <ChartCard title="各书计划阅读时长" detail="按阅读开始日期筛选" timeRange={chartRange}>
-          {readingPlan.length ? (
-            <ResponsiveContainer width="100%" height={240}>
-              <ReBarChart data={readingPlan}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e9ede9" />
-                <XAxis dataKey="title" tick={{ fontSize: 11 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
-                <Tooltip formatter={(value) => [`${formatDecimal(Number(value))} 小时`, '计划时长']} />
-                <Bar dataKey="hours" name="计划时长" fill="#2563eb" radius={[8, 8, 0, 0]} maxBarSize={52} />
-              </ReBarChart>
-            </ResponsiveContainer>
-          ) : <ChartEmpty label="添加书籍和计划阅读时长后显示图表" />}
-        </ChartCard>
-      </section>
-      <section className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {books.map((book) => (
-          <article
-            key={book.id}
-            className="flex min-h-64 flex-col rounded-2xl border border-[#dfe5df] bg-white p-5"
-          >
-            <div className="mb-5 flex items-start justify-between">
-              <div className="grid size-11 place-items-center rounded-xl bg-[#eee9f7] text-[#694aa0]">
-                <BookOpen className="size-5" />
-              </div>
-              <span
-                className={`rounded-full px-2.5 py-1 text-xs ${book.status === '已读' ? 'bg-[#eaf3fb] text-[#174578]' : book.status === '在读' ? 'bg-[#fff4db] text-[#80651f]' : 'bg-[#eef2f5] text-[#607184]'}`}
-              >
-                {book.status}
-              </span>
-            </div>
-            <h2 className="text-lg font-semibold">{book.title}</h2>
-            <p className="mt-1 text-sm text-[#7b887f]">{book.author || '作者未填写'} · {book.category}</p>
-            <p className="mt-1 text-xs text-[#8797a7]">记录于 {beijingDateTimeString(book.createdAt)}</p>
-            <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-[#657169]">
-              <div className="rounded-xl bg-[#f4f8fc] p-3"><span className="block text-[#8797a7]">开始日期</span><b className="mt-1 block text-[#29445f]">{book.startDate || '待安排'}</b></div>
-              <div className="rounded-xl bg-[#f4f8fc] p-3"><span className="block text-[#8797a7]">预计结束</span><b className="mt-1 block text-[#29445f]">{book.plannedEndDate || '待安排'}</b></div>
-            </div>
-            <div className="mt-5">
-              <div className="mb-1.5 flex justify-between text-xs">
-                <span>阅读进度</span>
-                <span>{formatDecimal(book.progress)}%</span>
-              </div>
-              <div className="h-2 rounded-full bg-[#edf0ec]">
-                <div
-                  className="h-full rounded-full bg-[#8063ad]"
-                  style={{ width: `${book.progress}%` }}
-                />
-              </div>
-            </div>
-            <p className="mt-4 flex-1 text-sm leading-6 text-[#657169]">{book.notes || '暂未填写阅读安排或备注'}</p>
-            <div className="mt-4 border-t border-[#edf0ec] pt-3 text-xs text-[#7b887f]">
-              计划 {book.plannedHours || 0} 小时 · 每日 {book.dailyMinutes || 0} 分钟
-            </div>
-          </article>
-        ))}
-      </section>
-      <AreaGoalSection area="读书清单" goals={goals} history={history} openRecord={openRecord} onEditGoal={onEditGoal} />
     </>
   );
 }
@@ -3477,8 +3258,6 @@ function RecordDialog({
   setHealth,
   finance,
   setFinance,
-  books,
-  setBooks,
   goals,
   setGoals,
   session,
@@ -3495,8 +3274,6 @@ function RecordDialog({
   setHealth: (v: HealthLog[]) => void;
   finance: FinanceLog[];
   setFinance: (v: FinanceLog[]) => void;
-  books: Book[];
-  setBooks: (v: Book[]) => void;
   goals: Goal[];
   setGoals: (v: Goal[]) => void;
   session: Session | null;
@@ -3651,36 +3428,6 @@ function RecordDialog({
       if (error) throw error;
       setFinance([...finance, row]);
     }
-    if (selected === '读书记录') {
-      const status = formText(data, 'status') as Book['status'];
-      const row: Book = {
-        id,
-        createdAt: new Date().toISOString(),
-        title: formText(data, 'title'),
-        author: formText(data, 'author'),
-        category: formText(data, 'category'),
-        status,
-        progress: status === '已读' ? 100 : 0,
-        startDate: '',
-        plannedEndDate: '',
-        plannedHours: 0,
-        dailyMinutes: 0,
-        notes: formText(data, 'notes'),
-        finishedAt: status === '已读' ? localDateString() : undefined,
-      };
-      const { error } = await client.from('books').insert({
-          user_id: session.user.id,
-          title: row.title,
-          author: row.author,
-          status: row.status,
-          progress: row.progress,
-          rating: null,
-          notes: encodeBookPlan(row),
-          finished_at: row.finishedAt,
-        });
-      if (error) throw error;
-      setBooks([...books, row]);
-    }
     if (selected === '新目标') {
       const target = data.get('target') ? Number(data.get('target')) : null;
       const row: Goal = {
@@ -3768,7 +3515,6 @@ function RecordDialog({
               '副业利润',
               '身体数据',
               '财务流水',
-              '读书记录',
               '新目标',
             ]) as RecordKind[]
           ).map((item) => (
@@ -3877,25 +3623,12 @@ function RecordDialog({
               <Field name="note" label="说明" />
             </>
           )}
-          {selected === '读书记录' && (
-            <>
-              <Field name="title" label="书名" required />
-              <Field name="author" label="作者（选填）" />
-              <SelectField
-                name="category"
-                label="分类"
-                options={['历史', '人文', '商业', '投资', '文学', '传记', '科技', '其他']}
-              />
-              <SelectField name="status" label="阅读状态" options={['想读', '在读', '已读']} />
-              <Field name="notes" label="阅读安排 / 备注（选填）" />
-            </>
-          )}
           {selected === '新目标' && (
             <>
               <SelectField
                 name="area"
                 label="所属板块"
-                options={['工作', '副业', '身体', '个人财务', '读书清单']}
+                options={['工作', '副业', '身体', '个人财务']}
               />
               <Field name="title" label="目标名称" required />
               <Field name="metric" label="衡量指标" required />
