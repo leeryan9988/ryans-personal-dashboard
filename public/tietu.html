@@ -48,6 +48,20 @@
   .actions button.primary { background:#2f7fd1; color:#fff; font-weight:600; }
   .actions button.warn { background:#fff3d6; color:#9a6a00; }
   .actions button.good { background:#e2f4ee; color:#0b7a66; }
+  .actions button.outline-warn { background:#fff; border:1px solid #e8a13a; color:#c47b12; }
+  .actions button.ghost { background:#fff; border:1px solid #bcd8f2; color:#5a7f9e; }
+  .num { font-size:13px; font-weight:700; color:#9db9d2; margin-right:8px; }
+  .card h3 .num { vertical-align:1px; }
+  #record-modal { position:fixed; inset:0; background:rgba(8,24,42,.5); z-index:55; display:none; align-items:center; justify-content:center; padding:16px; }
+  #record-modal.open { display:flex; }
+  .record-box { background:#fff; border-radius:16px; max-width:420px; width:100%; padding:18px; max-height:80vh; overflow:auto; }
+  .record-box h4 { margin:0 0 4px; font-size:16px; color:#14508c; }
+  .record-box .rtitle { font-size:13px; color:#7d9bb8; margin:0 0 12px; }
+  .record-list { margin:0; padding:0; list-style:none; }
+  .record-list li { padding:9px 0; border-bottom:1px solid #e6f1fb; font-size:14px; color:#33506e; display:flex; justify-content:space-between; gap:10px; }
+  .record-list time { color:#7d9bb8; font-size:12px; white-space:nowrap; }
+  .record-empty { color:#7d9bb8; font-size:14px; padding:14px 0; text-align:center; }
+  .record-close { margin-top:14px; width:100%; border:0; border-radius:9px; padding:10px; background:#2f7fd1; color:#fff; font-size:14px; cursor:pointer; }
   .empty { text-align:center; color:#7d9bb8; padding:34px 0; font-size:14px; }
   #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#14508c; color:#fff; padding:10px 20px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:60; }
   #toast.show { opacity:1; transform:translateX(-50%); }
@@ -83,6 +97,7 @@
   <button class="lb-btn" id="lb-next" aria-label="下一张">›</button>
   <div id="lb-count"></div>
 </div>
+<div id="record-modal"><div class="record-box"><h4>使用记录</h4><p class="rtitle" id="record-title"></p><div id="record-body"></div><button class="record-close" id="record-close">关闭</button></div></div>
 <div id="toast"></div>
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
@@ -94,9 +109,32 @@ let saved = {};
 try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) { saved = {}; }
 
 function statusOf(item){ return saved[item.id] || item.status || 'unused'; }
+const logKey = 'tietu-log-v1';
+let logs = {};
+try { logs = JSON.parse(localStorage.getItem(logKey) || '{}'); } catch(e) { logs = {}; }
+function addLog(id, s){
+  if (!logs[id]) logs[id] = [];
+  logs[id].unshift({ status:s, at:new Date().toISOString() });
+  try { localStorage.setItem(logKey, JSON.stringify(logs)); } catch(e){}
+}
+function showRecord(item){
+  document.getElementById('record-title').textContent = item.title;
+  const list = logs[item.id] || [];
+  const body = document.getElementById('record-body');
+  if (!list.length) body.innerHTML = '<div class="record-empty">暂无记录</div>';
+  else body.innerHTML = '<ul class="record-list">' + list.map(r => {
+    const d = new Date(r.at);
+    const t = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + ' ' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
+    return '<li><span>标记为' + STATUS[r.status] + '</span><time>' + t + '</time></li>';
+  }).join('') + '</ul>';
+  document.getElementById('record-modal').classList.add('open');
+}
+document.getElementById('record-close').onclick = () => document.getElementById('record-modal').classList.remove('open');
+document.getElementById('record-modal').addEventListener('click', e => { if (e.target.id === 'record-modal') e.target.classList.remove('open'); });
 function setStatus(id, s){
   saved[id] = s;
   try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+  addLog(id, s);
   render();
   toast('已标记为' + STATUS[s]);
 }
@@ -181,29 +219,31 @@ lb.addEventListener('touchend', e => {
   touchX = null;
 }, {passive:true});
 
-function card(item){
+function card(item, idx){
   const s = statusOf(item);
   const el = document.createElement('article');
   el.className = 'card';
   el.innerHTML =
     '<div class="top"><span class="col">' + esc(item.column) + '</span>' +
     '<span class="badge ' + s + '">' + STATUS[s] + '</span></div>' +
-    '<h3>' + esc(item.title) + '</h3>' +
+    '<h3><span class="num">' + String((idx||0)+1).padStart(2,'0') + '</span>' + esc(item.title) + '</h3>' +
     '<div class="imgs">' + (item.images||[]).map(u =>
       '<img loading="lazy" src="' + esc(u) + '" alt="点击预览">').join('') + '</div>' +
     '<p class="text">' + esc(item.text) + '</p>' +
     '<p class="tags">' + esc(item.tags) + '</p>' +
     '<div class="actions">' +
-      '<button class="primary" data-act="copy">一键复制文案</button>' +
+      '<button class="primary" data-act="copy">⧉ 复制文案</button>' +
       '<button data-act="dl">下载全部图片</button>' +
-      (s !== 'pending' ? '<button class="warn" data-act="pending">标记待发布</button>' : '') +
       (s !== 'used' ? '<button class="good" data-act="used">标记已使用</button>' : '') +
+      (s !== 'pending' ? '<button class="outline-warn" data-act="pending">设为待发布</button>' : '') +
       (s !== 'unused' ? '<button data-act="unused">恢复未使用</button>' : '') +
+      '<button class="ghost" data-act="record">使用记录</button>' +
     '</div>';
   el.querySelectorAll('.imgs img').forEach((img, idx) => {
     img.onclick = () => openPreview(item.images || [], idx);
   });
   el.querySelector('[data-act=copy]').onclick = () => copyText(item);
+  el.querySelector('[data-act=record]').onclick = () => showRecord(item);
   el.querySelector('[data-act=dl]').onclick = () => downloadAll(item);
   el.querySelectorAll('[data-act=pending],[data-act=used],[data-act=unused]').forEach(b => {
     b.onclick = () => setStatus(item.id, b.dataset.act);
@@ -225,7 +265,7 @@ function section(icon, title, allInGroup, shownItems, open){
   d.appendChild(sum);
   const wrap = document.createElement('div');
   wrap.className = 'cards';
-  shownItems.forEach(i => wrap.appendChild(card(i)));
+  shownItems.forEach(i => wrap.appendChild(card(i, allInGroup.indexOf(i))));
   d.appendChild(wrap);
   return d;
 }
