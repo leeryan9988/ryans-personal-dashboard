@@ -3,63 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>微信贴图待发</title>
+<title>微信贴图 · 贴图库</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#f4f6f8; color:#1c2733; }
-  header { background:linear-gradient(135deg,#0a2a5e,#1d4fa1); color:#fff; padding:22px 18px; }
-  header h1 { margin:0 0 6px; font-size:24px; }
-  header p { margin:0; font-size:13px; color:#cfe2ff; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#eaf3fc; color:#16324f; }
+  header { background:linear-gradient(135deg,#2f7fd1,#6db3ec); color:#fff; padding:26px 20px 22px; }
+  header .kicker { font-size:12px; letter-spacing:2px; color:#d6ebff; margin:0 0 4px; }
+  header h1 { margin:0 0 6px; font-size:26px; }
+  header p { margin:0; font-size:13px; color:#e3f1fe; }
   main { max-width:860px; margin:0 auto; padding:16px 12px 60px; }
-  .manager { background:#fff; border-radius:16px; padding:16px; box-shadow:0 2px 10px rgba(10,40,90,.08); margin-bottom:16px; }
-  .manager h2 { margin:0 0 4px; font-size:17px; }
-  .manager .hint { margin:0 0 12px; font-size:12px; color:#7a8794; }
+  .manager { background:#fff; border:1px solid #cfe4f7; border-radius:16px; padding:16px; box-shadow:0 2px 10px rgba(47,127,209,.10); margin-bottom:14px; }
+  .manager h2 { margin:0 0 4px; font-size:17px; color:#14508c; }
+  .manager .hint { margin:0 0 12px; font-size:12px; color:#7d9bb8; }
   .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
-  .filters button { border:1px solid #d5dde6; background:#fff; color:#33506e; border-radius:999px; padding:7px 16px; font-size:14px; cursor:pointer; }
-  .filters button.active { background:#0e9f8a; border-color:#0e9f8a; color:#fff; font-weight:600; }
-  .search { width:100%; border:1px solid #d5dde6; border-radius:10px; padding:11px 14px; font-size:15px; outline:none; }
-  .search:focus { border-color:#1d4fa1; }
-  details.day { background:#fff; border-radius:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(10,40,90,.08); overflow:hidden; }
-  details.day > summary { list-style:none; cursor:pointer; padding:16px; font-size:17px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
-  details.day > summary::-webkit-details-marker { display:none; }
-  details.day > summary .meta { font-size:12px; font-weight:400; color:#7a8794; }
-  .cards { padding:0 14px 14px; display:grid; gap:14px; }
-  .card { border:1px solid #e3e9f0; border-radius:14px; padding:14px; }
+  .filters button { border:1px solid #bcd8f2; background:#f2f8fe; color:#2a639e; border-radius:999px; padding:7px 16px; font-size:14px; cursor:pointer; }
+  .filters button.active { background:#2f7fd1; border-color:#2f7fd1; color:#fff; font-weight:600; }
+  .search { width:100%; border:1px solid #bcd8f2; border-radius:999px; padding:11px 16px; font-size:15px; outline:none; background:#f7fbff; color:#16324f; }
+  .search:focus { border-color:#2f7fd1; background:#fff; }
+  details.group { background:#fff; border:1px solid #cfe4f7; border-radius:16px; margin-bottom:12px; box-shadow:0 2px 10px rgba(47,127,209,.08); overflow:hidden; }
+  details.group > summary { list-style:none; cursor:pointer; padding:15px 16px; display:flex; align-items:center; gap:10px; }
+  details.group > summary::-webkit-details-marker { display:none; }
+  .gicon { flex:0 0 auto; font-size:11px; font-weight:700; color:#14508c; background:#dcefff; border-radius:999px; padding:3px 9px; }
+  .gmain { flex:1; min-width:0; }
+  .gtitle { font-size:16px; font-weight:700; color:#16324f; }
+  .gtitle .n { font-size:12px; font-weight:400; color:#7d9bb8; margin-left:6px; }
+  .gcounts { font-size:12px; color:#7d9bb8; margin-top:3px; }
+  .gcounts .u { color:#2f7fd1; } .gcounts .p { color:#c98a00; } .gcounts .s { color:#0e9f8a; }
+  .arrow { flex:0 0 auto; color:#7d9bb8; font-size:14px; transition:transform .2s; }
+  details.group[open] > summary .arrow { transform:rotate(180deg); }
+  .cards { padding:2px 14px 14px; display:grid; gap:14px; }
+  .card { border:1px solid #dcebf8; border-radius:14px; padding:14px; background:#fbfdff; }
   .card .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
-  .col { font-size:12px; color:#0e9f8a; font-weight:700; }
-  .badge { font-size:11px; padding:2px 9px; border-radius:999px; background:#eef3f8; color:#5a6b7a; white-space:nowrap; }
+  .col { font-size:12px; color:#2f7fd1; font-weight:700; }
+  .badge { font-size:11px; padding:2px 9px; border-radius:999px; background:#e6f1fb; color:#5a7f9e; white-space:nowrap; }
   .badge.pending { background:#fff3d6; color:#9a6a00; }
   .badge.used { background:#e2f4ee; color:#0b7a66; }
   .card h3 { margin:0 0 8px; font-size:17px; line-height:1.4; }
   .imgs { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; }
-  .imgs a { flex:0 0 auto; }
-  .imgs img { height:180px; width:135px; object-fit:cover; border-radius:10px; display:block; background:#e8edf2; }
-  .text { font-size:14px; line-height:1.75; color:#33424f; white-space:pre-wrap; margin:8px 0 4px; }
-  .tags { font-size:13px; color:#1d4fa1; margin:0 0 12px; }
+  .imgs img { height:180px; width:135px; object-fit:cover; border-radius:10px; display:block; background:#dcebf8; cursor:zoom-in; flex:0 0 auto; }
+  .text { font-size:14px; line-height:1.75; color:#33506e; white-space:pre-wrap; margin:8px 0 4px; }
+  .tags { font-size:13px; color:#2f7fd1; margin:0 0 12px; }
   .actions { display:flex; flex-wrap:wrap; gap:8px; }
-  .actions button { border:0; border-radius:9px; padding:9px 14px; font-size:13px; cursor:pointer; background:#eef3f8; color:#33506e; }
-  .actions button.primary { background:#1d4fa1; color:#fff; font-weight:600; }
+  .actions button { border:0; border-radius:9px; padding:9px 14px; font-size:13px; cursor:pointer; background:#e6f1fb; color:#2a639e; }
+  .actions button.primary { background:#2f7fd1; color:#fff; font-weight:600; }
   .actions button.warn { background:#fff3d6; color:#9a6a00; }
   .actions button.good { background:#e2f4ee; color:#0b7a66; }
-  .empty { text-align:center; color:#7a8794; padding:34px 0; font-size:14px; }
-  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#12283f; color:#fff; padding:10px 20px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:9; }
+  .empty { text-align:center; color:#7d9bb8; padding:34px 0; font-size:14px; }
+  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#14508c; color:#fff; padding:10px 20px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:60; }
   #toast.show { opacity:1; transform:translateX(-50%); }
+  #lightbox { position:fixed; inset:0; background:rgba(8,24,42,.92); z-index:50; display:none; align-items:center; justify-content:center; }
+  #lightbox.open { display:flex; }
+  #lb-img { max-width:94vw; max-height:88vh; border-radius:8px; box-shadow:0 8px 40px rgba(0,0,0,.5); touch-action:pan-y; }
+  .lb-btn { position:absolute; top:50%; transform:translateY(-50%); width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.16); color:#fff; font-size:24px; cursor:pointer; line-height:1; }
+  .lb-btn:hover { background:rgba(255,255,255,.3); }
+  #lb-prev { left:12px; } #lb-next { right:12px; }
+  #lb-close { position:absolute; top:14px; right:14px; width:40px; height:40px; border-radius:50%; border:0; background:rgba(255,255,255,.16); color:#fff; font-size:20px; cursor:pointer; }
+  #lb-count { position:absolute; bottom:18px; left:50%; transform:translateX(-50%); color:#cfe6fb; font-size:14px; background:rgba(255,255,255,.12); padding:4px 14px; border-radius:999px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>微信贴图待发</h1>
-  <p>一键复制文案、下载图片；状态标记保存在本机浏览器</p>
+  <p class="kicker">微信贴图</p>
+  <h1>贴图库</h1>
+  <p>按分组查看贴图，点击图片预览大图，点按钮一键复制文案。</p>
 </header>
 <main>
   <section class="manager">
-    <h2>使用管理</h2>
-    <p class="hint">按状态找内容，已使用的仍可随时查阅</p>
+    <h2>贴图使用管理</h2>
+    <p class="hint">按状态找贴图，已使用的仍可随时查阅。</p>
     <div class="filters" id="filters"></div>
     <input class="search" id="search" type="search" placeholder="搜索标题，查看这个选题是否用过">
   </section>
   <div id="content"><div class="empty">加载中…</div></div>
 </main>
+<div id="lightbox" role="dialog" aria-label="图片预览">
+  <button id="lb-close" aria-label="关闭">✕</button>
+  <button class="lb-btn" id="lb-prev" aria-label="上一张">‹</button>
+  <img id="lb-img" alt="">
+  <button class="lb-btn" id="lb-next" aria-label="下一张">›</button>
+  <div id="lb-count"></div>
+</div>
 <div id="toast"></div>
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
@@ -115,6 +138,49 @@ function downloadAll(item){
   });
   toast('开始下载图片');
 }
+/* lightbox */
+let lbImages = [], lbIndex = 0;
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lb-img');
+const lbCount = document.getElementById('lb-count');
+function lbShow(){
+  lbImg.src = lbImages[lbIndex];
+  lbCount.textContent = (lbIndex+1) + ' / ' + lbImages.length;
+  document.getElementById('lb-prev').style.display = lbImages.length > 1 ? '' : 'none';
+  document.getElementById('lb-next').style.display = lbImages.length > 1 ? '' : 'none';
+}
+function openPreview(images, idx){
+  lbImages = images; lbIndex = idx;
+  lb.classList.add('open'); lbShow();
+  document.body.style.overflow = 'hidden';
+}
+function closePreview(){
+  lb.classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lbStep(d){
+  lbIndex = (lbIndex + d + lbImages.length) % lbImages.length;
+  lbShow();
+}
+document.getElementById('lb-close').onclick = closePreview;
+document.getElementById('lb-prev').onclick = e => { e.stopPropagation(); lbStep(-1); };
+document.getElementById('lb-next').onclick = e => { e.stopPropagation(); lbStep(1); };
+lb.addEventListener('click', e => { if (e.target === lb) closePreview(); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closePreview();
+  if (e.key === 'ArrowLeft') lbStep(-1);
+  if (e.key === 'ArrowRight') lbStep(1);
+});
+let touchX = null;
+lb.addEventListener('touchstart', e => { touchX = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', e => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  if (Math.abs(dx) > 40) lbStep(dx < 0 ? 1 : -1);
+  touchX = null;
+}, {passive:true});
+
 function card(item){
   const s = statusOf(item);
   const el = document.createElement('article');
@@ -124,7 +190,7 @@ function card(item){
     '<span class="badge ' + s + '">' + STATUS[s] + '</span></div>' +
     '<h3>' + esc(item.title) + '</h3>' +
     '<div class="imgs">' + (item.images||[]).map(u =>
-      '<a href="' + esc(u) + '" download><img loading="lazy" src="' + esc(u) + '" alt=""></a>').join('') + '</div>' +
+      '<img loading="lazy" src="' + esc(u) + '" alt="点击预览">').join('') + '</div>' +
     '<p class="text">' + esc(item.text) + '</p>' +
     '<p class="tags">' + esc(item.tags) + '</p>' +
     '<div class="actions">' +
@@ -134,6 +200,9 @@ function card(item){
       (s !== 'used' ? '<button class="good" data-act="used">标记已使用</button>' : '') +
       (s !== 'unused' ? '<button data-act="unused">恢复未使用</button>' : '') +
     '</div>';
+  el.querySelectorAll('.imgs img').forEach((img, idx) => {
+    img.onclick = () => openPreview(item.images || [], idx);
+  });
   el.querySelector('[data-act=copy]').onclick = () => copyText(item);
   el.querySelector('[data-act=dl]').onclick = () => downloadAll(item);
   el.querySelectorAll('[data-act=pending],[data-act=used],[data-act=unused]').forEach(b => {
@@ -141,21 +210,28 @@ function card(item){
   });
   return el;
 }
-function section(title, meta, items, open){
+function section(icon, title, allInGroup, shownItems, open){
   const d = document.createElement('details');
-  d.className = 'day'; if (open) d.open = true;
+  d.className = 'group'; if (open) d.open = true;
+  const c = { unused:0, pending:0, used:0 };
+  allInGroup.forEach(i => c[statusOf(i)]++);
   const sum = document.createElement('summary');
-  sum.innerHTML = '<span>' + esc(title) + '</span><span class="meta">' + esc(meta) + '</span>';
+  sum.innerHTML =
+    '<span class="gicon">' + esc(icon) + '</span>' +
+    '<span class="gmain"><span class="gtitle">' + esc(title) +
+    '<span class="n">' + allInGroup.length + '条</span></span>' +
+    '<div class="gcounts">未使用 <span class="u">' + c.unused + '</span>&nbsp;&nbsp;待发布 <span class="p">' + c.pending + '</span>&nbsp;&nbsp;已使用 <span class="s">' + c.used + '</span></div></span>' +
+    '<span class="arrow">⌄</span>';
   d.appendChild(sum);
   const wrap = document.createElement('div');
   wrap.className = 'cards';
-  items.forEach(i => wrap.appendChild(card(i)));
+  shownItems.forEach(i => wrap.appendChild(card(i)));
   d.appendChild(wrap);
   return d;
 }
 function fmtDate(ds){
   const p = ds.split('-');
-  return Number(p[1]) + '月' + Number(p[2]) + '日';
+  return Number(p[1]) + '月' + Number(p[2]) + '日待发';
 }
 function render(){
   const items = allItems();
@@ -178,17 +254,19 @@ function render(){
     const list = (day.items||[]).filter(match);
     if (!list.length) return;
     shown += list.length;
-    c.appendChild(section(fmtDate(day.date) + ' · ' + list.length + '条', day.date, list, searching || idx === 0));
+    c.appendChild(section('待发', fmtDate(day.date), day.items||[], list, searching || idx === 0));
   });
   const cols = ['日常老物件','老人物','国内重大事件','国际重大事件','年代生活照'];
   cols.forEach(col => {
-    const list = (data.reserve||[]).filter(i => i.column === col && match(i));
+    const group = (data.reserve||[]).filter(i => i.column === col);
+    const list = group.filter(match);
     if (!list.length) return;
     shown += list.length;
-    c.appendChild(section('备用 · ' + col + ' · ' + list.length + '条', '备用库', list, searching));
+    c.appendChild(section('备用', col, group, list, searching));
   });
-  const other = (data.reserve||[]).filter(i => !cols.includes(i.column) && match(i));
-  if (other.length) { shown += other.length; c.appendChild(section('备用 · 其他 · ' + other.length + '条', '备用库', other, searching)); }
+  const other = (data.reserve||[]).filter(i => !cols.includes(i.column));
+  const otherList = other.filter(match);
+  if (otherList.length) { shown += otherList.length; c.appendChild(section('备用', '其他', other, otherList, searching)); }
   if (!shown) c.innerHTML = '<div class="empty">没有符合条件的内容</div>';
 }
 document.getElementById('search').addEventListener('input', e => {
