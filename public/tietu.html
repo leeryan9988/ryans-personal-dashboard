@@ -344,23 +344,29 @@ function render(){
     weekEl.appendChild(subs);
     c.appendChild(weekEl);
   });
-  // 备用大组 > 5个主题小组
+  // 备用大组 > 20个小组（每组五栏目各1条，像一天的量）
   const cols = ['日常老物件','老人物','国内重大事件','国际重大事件','年代生活照'];
   const reserveAll = data.reserve||[];
-  const colGroups = cols.map(col => reserveAll.filter(i => i.column === col));
+  const byCol = cols.map(col => reserveAll.filter(i => i.column === col));
+  const groupCount = Math.max(0, ...byCol.map(g => g.length));
+  const reserveGroups = [];
+  for (let n = 0; n < groupCount; n++) {
+    const g = byCol.map(list => list[n]).filter(Boolean);
+    if (g.length) reserveGroups.push(g);
+  }
   const other = reserveAll.filter(i => !cols.includes(i.column));
-  if (other.length) { cols.push('其他'); colGroups.push(other); }
-  const reserveShown = colGroups.map(g => g.filter(match));
+  if (other.length) reserveGroups.push(other);
+  const reserveShown = reserveGroups.map(g => g.filter(match));
   if (reserveShown.some(l => l.length)) {
     shown += reserveShown.reduce((n,l)=>n+l.length,0);
     const reserveEl = groupEl('group', '备用', '备用', reserveAll, searching);
     const subs = document.createElement('div');
     subs.className = 'subgroups';
-    cols.forEach((col, ci) => {
-      const list = reserveShown[ci];
+    reserveGroups.forEach((g, gi) => {
+      const list = reserveShown[gi];
       if (!list.length) return;
-      const sub = groupEl('subgroup', '备用', col, colGroups[ci], searching);
-      sub.appendChild(cardsWrap(colGroups[ci], list));
+      const sub = groupEl('subgroup', '备用', '备用' + (gi+1) + '组', g, searching);
+      sub.appendChild(cardsWrap(g, list));
       subs.appendChild(sub);
     });
     reserveEl.appendChild(subs);
