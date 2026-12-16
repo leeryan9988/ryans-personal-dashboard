@@ -113,7 +113,7 @@
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
 let data = { days:[], reserve:[], history:[] };
-const boardFilters = { reserve:'unused', history:'unused', weekly:'unused' };
+const boardFilters = { reserve:'unused', history:'unused', weekly:'pending' };
 const openState = {};
 let keyword = '';
 const storeKey = 'tietu-status-v1';
@@ -158,9 +158,9 @@ function allItems(){
   return out;
 }
 function match(item, board){
+  if (keyword) return (item.title||'').toLowerCase().includes(keyword);
   const f = boardFilters[board] || 'all';
   if (f !== 'all' && statusOf(item) !== f) return false;
-  if (keyword && !(item.title||'').toLowerCase().includes(keyword)) return false;
   return true;
 }
 function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
