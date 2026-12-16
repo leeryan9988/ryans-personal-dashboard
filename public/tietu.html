@@ -107,7 +107,7 @@
 <div id="toast"></div>
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
-let data = { days:[], reserve:[] };
+let data = { days:[], reserve:[], history:[] };
 let filter = 'unused';
 let keyword = '';
 const storeKey = 'tietu-status-v1';
@@ -148,6 +148,7 @@ function allItems(){
   const out = [];
   (data.days||[]).forEach(d => (d.items||[]).forEach(i => out.push(i)));
   (data.reserve||[]).forEach(i => out.push(i));
+  (data.history||[]).forEach(i => out.push(i));
   return out;
 }
 function match(item){
@@ -371,6 +372,23 @@ function render(){
     });
     reserveEl.appendChild(subs);
     c.appendChild(reserveEl);
+  }
+  const historyAll = data.history||[];
+  const hByCol = cols.map(col => historyAll.filter(i => i.column === col));
+  const hGroupCount = Math.max(0, ...hByCol.map(g => g.length));
+  const historyGroups = [];
+  for (let n = 0; n < hGroupCount; n++) { const g = hByCol.map(list => list[n]).filter(Boolean); if (g.length) historyGroups.push(g); }
+  const hOther = historyAll.filter(i => !cols.includes(i.column));
+  if (hOther.length) historyGroups.push(hOther);
+  const historyShown = historyGroups.map(g => g.filter(match));
+  if (historyShown.some(l => l.length)) {
+    shown += historyShown.reduce((n,l)=>n+l.length,0);
+    const historyEl = groupEl('group', '历史', '历史使用版本', historyAll, searching);
+    const subs = document.createElement('div'); subs.className = 'subgroups';
+    historyGroups.forEach((g, gi) => { const list = historyShown[gi]; if (!list.length) return;
+      const sub = groupEl('subgroup', '历史', '第' + (gi+1) + '组', g, searching);
+      sub.appendChild(cardsWrap(g, list)); subs.appendChild(sub); });
+    historyEl.appendChild(subs); c.appendChild(historyEl);
   }
   if (!shown) c.innerHTML = '<div class="empty">没有符合条件的内容</div>';
 }
