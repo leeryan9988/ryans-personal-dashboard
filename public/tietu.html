@@ -372,12 +372,12 @@ function render(){
   });
   const c = document.getElementById('content');
   c.innerHTML = '';
-  // 三大板块顺序：备用 / 历史使用版本 / 每周。条目始终留在所属板块，只按该板块状态筛选显示。
+  // 三大板块顺序：备用 / 历史使用版本 / 日常。条目始终留在所属板块，只按该板块状态筛选显示。
   c.appendChild(boardWithColumnGroups('reserve', '备用', '备用', data.reserve||[], gi => '备用' + (gi+1) + '组'));
   c.appendChild(boardWithColumnGroups('history', '历史', '历史使用版本', data.history||[], gi => '第' + (gi+1) + '组'));
-  // 每周板块：周小组 > 每天小组 > 5个主题
+  // 日常板块（每周做的都放这里）：周小组 > 每天小组 > 5个主题
   const weeklyAll = (data.days||[]).flatMap(d => d.items||[]);
-  const weeklyEl = groupEl('group', '每周', '每周', weeklyAll, true, 'board-weekly');
+  const weeklyEl = groupEl('group', '日常', '日常', weeklyAll, true, 'board-weekly');
   weeklyEl.appendChild(boardFilterBar('weekly', weeklyAll));
   const weeks = new Map();
   (data.days||[]).slice().sort((a,b)=>a.date<b.date?-1:1).forEach(day => {
