@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-16 08:05:09 北京时间",
+  "publishedAtIso": "2026-12-16T00:05:09Z",
+  "growthWindow": "2026.12.08—2026.12.13（OpenGithubs 周榜实际统计区间）；Rusty Teams 参考 2026.12.16 GitHub Trending 日榜，无可靠周增口径填 null。",
+  "risingSource": "https://github.com/OpenGithubs/github-weekly-rank/blob/f4e8c42cb2564d5b0382608f1394129e6a4bf2d8/README.md",
+  "rising": [
+    {
+      "name": "HKUDS/Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "stars": 7758,
+      "weeklyGain": 4160,
+      "functionZh": "把学习主题转成可交互游戏，提供现成示例、游戏创建工具及面向代理的检查流程。",
+      "reasonZh": "适合用可玩的规则演示算法、音乐等概念；12 月 15 日仍维护，近期版本为 0.1.3。生成内容和教学设计仍需教师或作者核对，AI 模型及素材服务可能需要额外配置与费用，不保证学习效果。",
+      "audience": "教师、课程创作者、互动教学与游戏原型开发者"
+    },
+    {
+      "name": "andrewyng/openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "stars": 23644,
+      "weeklyGain": 2605,
+      "functionZh": "桌面 AI 助手及代理 harness SDK，可连接本地或云端模型，辅助研究、写作、整理文件和代码审查。",
+      "reasonZh": "适合试作跨工具办公助手；12 月 15 日仍维护会话和记忆接口。桌面应用处于公开测试，Windows 构建尚未完成代码签名；使用前应核对下载来源、模型费用及工具权限，重要操作保留人工审批。",
+      "audience": "办公自动化用户、代理应用开发者、自托管爱好者"
+    },
+    {
+      "name": "openai/mcpfs",
+      "url": "https://github.com/openai/mcpfs",
+      "stars": 3998,
+      "weeklyGain": 1325,
+      "functionZh": "把 MCP 资源和技能映射为只读文件系统，并把服务器工具提供为命令行入口，支持 Linux FUSE 和虚拟机 virtio-fs。",
+      "reasonZh": "适合研究如何用普通 Unix 工具访问 MCP；当前主分支最新提交为 12 月 1 日，近期仍有问题讨论。README 明确它是开发者演示、尚未适合生产，只应连接可信服务器；只读挂载不代表调用的工具没有副作用。",
+      "audience": "Linux 开发者、MCP 集成作者、代理运行环境研究者"
+    },
+    {
+      "name": "trycua/cua",
+      "url": "https://github.com/trycua/cua",
+      "stars": 35911,
+      "weeklyGain": 1241,
+      "functionZh": "提供桌面自动化 Driver、用于本地虚拟机的 Lume、计算机操作评测工具及可共享桌面的 Spaces。",
+      "reasonZh": "适合为代理准备独立桌面并评测界面操作；12 月 15 日仍有维护和 Driver 发布。不同组件支持的平台不同，Spaces 应用有独立许可与商业条件；需要审慎授权桌面和已登录会话，不能保证所有应用可后台操作。",
+      "audience": "桌面自动化开发者、代理评测人员、拥有多台设备的进阶用户"
+    },
+    {
+      "name": "danieldaeschle/rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "stars": 1848,
+      "weeklyGain": null,
+      "functionZh": "使用 Rust 构建的第三方 Teams 客户端，提供聊天、频道、文件、通话、日历与本地搜索等功能。",
+      "reasonZh": "入选本次 Trending 日榜，12 月 15 日仍有提交和 nightly 发布。并非 Microsoft 官方客户端，依赖的网页 API 可能变化；使用工作账号前需核对组织政策、兼容性与预览版风险，不保证所有租户或会议功能可用。",
+      "audience": "希望尝试原生界面的 Teams 用户、Rust 桌面开发者"
+    }
+  ],
+  "established": [
+    {
+      "name": "flameshot-org/flameshot",
+      "url": "https://github.com/flameshot-org/flameshot",
+      "stars": 31916,
+      "weeklyGain": null,
+      "functionZh": "跨平台截图工具，可在截取画面时进行标记和编辑，方便制作问题反馈与说明图片。",
+      "reasonZh": "适合快速圈注界面问题或整理教程；12 月 14 日仍有维护提交。屏幕录制权限、Wayland 及缩放设置可能影响表现，近期仍有相关反馈；分享前需检查画面中的账号和私人信息。",
+      "audience": "办公用户、教师、需要频繁截图说明的测试人员"
+    },
+    {
+      "name": "WinMerge/winmerge",
+      "url": "https://github.com/WinMerge/winmerge",
+      "stars": 9503,
+      "weeklyGain": null,
+      "functionZh": "Windows 文件和文件夹对比合并工具，可并排显示文本差异、筛选目录差异并选择性应用修改。",
+      "reasonZh": "适合核对配置、文档或备份目录的变化；12 月 15 日仍有维护提交。忽略空白或大小写等设置会影响对比结果，应用合并前应保存备份；压缩包对比需要相应组件。",
+      "audience": "Windows 用户、资料整理人员、开发与运维人员"
+    },
+    {
+      "name": "giuspen/cherrytree",
+      "url": "https://github.com/giuspen/cherrytree",
+      "stars": 4026,
+      "weeklyGain": null,
+      "functionZh": "分层笔记软件，支持富文本、代码高亮、图片、表格、附件及节点间链接，并可导出多种格式。",
+      "reasonZh": "适合把研究资料和操作手册按树状结构组织；12 月 15 日仍有维护提交。重要笔记应定期备份，近期有 1.7.4 的 PDF 导出问题反馈，导出后需检查；不要随意执行来源不明的笔记代码块。",
+      "audience": "学习笔记用户、研究人员、整理知识库和工作手册的人"
+    },
+    {
+      "name": "super-productivity/super-productivity",
+      "url": "https://github.com/super-productivity/super-productivity",
+      "stars": 24655,
+      "weeklyGain": null,
+      "functionZh": "离线优先的个人待办、日程和工时工具，结合任务拆分、专注计时、时间表与可选问题追踪集成。",
+      "reasonZh": "适合把每日计划和实际用时放在一起复盘；12 月 15 日仍有提交，近期版本为 20.3.2。主要面向个人工作而非团队管理，跨设备同步和外部服务需另行配置，重要记录应导出备份。",
+      "audience": "个人效率用户、自由职业者、需要记录任务工时的开发者"
+    },
+    {
+      "name": "junegunn/fzf",
+      "url": "https://github.com/junegunn/fzf",
+      "stars": 84904,
+      "weeklyGain": null,
+      "functionZh": "通用命令行模糊查找器，可交互筛选文件、命令历史或任意文本列表，并组合成终端菜单和工作流。",
+      "reasonZh": "适合减少终端里查找与选择项目的重复输入；12 月 14 日仍有维护提交。它筛选的是提供给它的数据，搜索范围和预览行为取决于配置；绑定执行命令时应先检查输入与操作效果。",
+      "audience": "命令行用户、脚本作者、需要快速筛选文本或文件的开发者"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-14 08:01:11 北京时间",
   "publishedAtIso": "2026-12-14T00:01:11Z",
   "growthWindow": "OpenGithubs 最新可用周榜统计区间为 2026.12.01—2026.12.06；本期新热度候选参考 2026.12.14 GitHub Trending 日榜。无可靠明确周增口径，weeklyGain 全部为 null，不把日增当作周增。",
