@@ -2,144 +2,204 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>微信贴图待发</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #222; padding: 16px; max-width: 720px; margin: 0 auto; }
-  h1 { font-size: 22px; margin: 8px 0 4px; }
-  .sub { color: #888; font-size: 13px; margin-bottom: 16px; line-height: 1.6; }
-  details.day { margin-bottom: 14px; }
-  details.day > summary { list-style: none; cursor: pointer; background: #07c160; color: #fff; font-size: 16px; font-weight: 700; padding: 13px 16px; border-radius: 12px; display: flex; justify-content: space-between; align-items: center; -webkit-tap-highlight-color: transparent; }
-  details.day > summary::-webkit-details-marker { display: none; }
-  details.day > summary .arrow { transition: transform .2s; font-size: 13px; }
-  details.day[open] > summary { border-radius: 12px 12px 0 0; }
-  details.day[open] > summary .arrow { transform: rotate(180deg); }
-  .day-body { padding-top: 12px; }
-  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-  .meta { font-size: 13px; color: #07c160; font-weight: 600; margin-bottom: 10px; }
-  .imgs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; -webkit-overflow-scrolling: touch; }
-  .imgs a { flex: 0 0 auto; display: block; }
-  .imgs img { height: 180px; width: auto; border-radius: 8px; display: block; background: #eee; }
-  .title { font-size: 17px; font-weight: 700; line-height: 1.5; margin-bottom: 8px; }
-  .text { font-size: 15px; line-height: 1.7; margin-bottom: 8px; white-space: pre-wrap; }
-  .tags { font-size: 14px; color: #576b95; line-height: 1.6; margin-bottom: 14px; }
-  .btns { display: flex; gap: 10px; }
-  button { flex: 1; border: none; border-radius: 8px; padding: 12px 0; font-size: 15px; cursor: pointer; }
-  .copy { background: #07c160; color: #fff; }
-  .copy:active { background: #06ad56; }
-  .dl { background: #f0f0f0; color: #333; }
-  .dl:active { background: #e0e0e0; }
-  .hint { font-size: 12px; color: #aaa; margin-top: 10px; }
-  .error { background: #fff3f3; color: #c0392b; border-radius: 12px; padding: 16px; font-size: 15px; line-height: 1.7; }
-  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: rgba(0,0,0,.8); color: #fff; padding: 10px 22px; border-radius: 20px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 99; white-space: nowrap; }
-  #toast.show { opacity: 1; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#f4f6f8; color:#1c2733; }
+  header { background:linear-gradient(135deg,#0a2a5e,#1d4fa1); color:#fff; padding:22px 18px; }
+  header h1 { margin:0 0 6px; font-size:24px; }
+  header p { margin:0; font-size:13px; color:#cfe2ff; }
+  main { max-width:860px; margin:0 auto; padding:16px 12px 60px; }
+  .manager { background:#fff; border-radius:16px; padding:16px; box-shadow:0 2px 10px rgba(10,40,90,.08); margin-bottom:16px; }
+  .manager h2 { margin:0 0 4px; font-size:17px; }
+  .manager .hint { margin:0 0 12px; font-size:12px; color:#7a8794; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .filters button { border:1px solid #d5dde6; background:#fff; color:#33506e; border-radius:999px; padding:7px 16px; font-size:14px; cursor:pointer; }
+  .filters button.active { background:#0e9f8a; border-color:#0e9f8a; color:#fff; font-weight:600; }
+  .search { width:100%; border:1px solid #d5dde6; border-radius:10px; padding:11px 14px; font-size:15px; outline:none; }
+  .search:focus { border-color:#1d4fa1; }
+  details.day { background:#fff; border-radius:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(10,40,90,.08); overflow:hidden; }
+  details.day > summary { list-style:none; cursor:pointer; padding:16px; font-size:17px; font-weight:700; display:flex; justify-content:space-between; align-items:center; }
+  details.day > summary::-webkit-details-marker { display:none; }
+  details.day > summary .meta { font-size:12px; font-weight:400; color:#7a8794; }
+  .cards { padding:0 14px 14px; display:grid; gap:14px; }
+  .card { border:1px solid #e3e9f0; border-radius:14px; padding:14px; }
+  .card .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+  .col { font-size:12px; color:#0e9f8a; font-weight:700; }
+  .badge { font-size:11px; padding:2px 9px; border-radius:999px; background:#eef3f8; color:#5a6b7a; white-space:nowrap; }
+  .badge.pending { background:#fff3d6; color:#9a6a00; }
+  .badge.used { background:#e2f4ee; color:#0b7a66; }
+  .card h3 { margin:0 0 8px; font-size:17px; line-height:1.4; }
+  .imgs { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; }
+  .imgs a { flex:0 0 auto; }
+  .imgs img { height:180px; width:135px; object-fit:cover; border-radius:10px; display:block; background:#e8edf2; }
+  .text { font-size:14px; line-height:1.75; color:#33424f; white-space:pre-wrap; margin:8px 0 4px; }
+  .tags { font-size:13px; color:#1d4fa1; margin:0 0 12px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .actions button { border:0; border-radius:9px; padding:9px 14px; font-size:13px; cursor:pointer; background:#eef3f8; color:#33506e; }
+  .actions button.primary { background:#1d4fa1; color:#fff; font-weight:600; }
+  .actions button.warn { background:#fff3d6; color:#9a6a00; }
+  .actions button.good { background:#e2f4ee; color:#0b7a66; }
+  .empty { text-align:center; color:#7a8794; padding:34px 0; font-size:14px; }
+  #toast { position:fixed; left:50%; bottom:28px; transform:translateX(-50%) translateY(20px); background:#12283f; color:#fff; padding:10px 20px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none; transition:.25s; z-index:9; }
+  #toast.show { opacity:1; transform:translateX(-50%); }
 </style>
 </head>
 <body>
-<h1>微信贴图待发</h1>
-<p class="sub">每晚备好第二天的贴图，按日期折叠，最新一天默认展开。点「一键复制文案」粘贴到公众号助手，点图片下载原图。</p>
-<div id="app"><p class="sub">加载中…</p></div>
+<header>
+  <h1>微信贴图待发</h1>
+  <p>一键复制文案、下载图片；状态标记保存在本机浏览器</p>
+</header>
+<main>
+  <section class="manager">
+    <h2>使用管理</h2>
+    <p class="hint">按状态找内容，已使用的仍可随时查阅</p>
+    <div class="filters" id="filters"></div>
+    <input class="search" id="search" type="search" placeholder="搜索标题，查看这个选题是否用过">
+  </section>
+  <div id="content"><div class="empty">加载中…</div></div>
+</main>
 <div id="toast"></div>
 <script>
-function toast(msg) {
-  var t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(function () { t.classList.remove('show'); }, 1800);
+const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
+let data = { days:[], reserve:[] };
+let filter = 'unused';
+let keyword = '';
+const storeKey = 'tietu-status-v1';
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(storeKey) || '{}'); } catch(e) { saved = {}; }
+
+function statusOf(item){ return saved[item.id] || item.status || 'unused'; }
+function setStatus(id, s){
+  saved[id] = s;
+  try { localStorage.setItem(storeKey, JSON.stringify(saved)); } catch(e){}
+  render();
+  toast('已标记为' + STATUS[s]);
 }
-function copyText(text) {
-  function fallback() {
-    var ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); toast('已复制，去公众号助手粘贴吧'); }
-    catch (e) { toast('复制失败，请长按文案手动复制'); }
-    document.body.removeChild(ta);
+function allItems(){
+  const out = [];
+  (data.days||[]).forEach(d => (d.items||[]).forEach(i => out.push(i)));
+  (data.reserve||[]).forEach(i => out.push(i));
+  return out;
+}
+function match(item){
+  if (filter !== 'all' && statusOf(item) !== filter) return false;
+  if (keyword && !(item.title||'').toLowerCase().includes(keyword)) return false;
+  return true;
+}
+function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove('show'), 1600);
+}
+async function copyText(item){
+  const txt = item.title + '\n\n' + item.text + '\n\n' + item.tags;
+  try { await navigator.clipboard.writeText(txt); toast('文案已复制'); }
+  catch(e){
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('文案已复制'); }
+    catch(e2){ toast('复制失败，请长按手动复制'); }
+    ta.remove();
   }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(function () { toast('已复制，去公众号助手粘贴吧'); }, fallback);
-  } else { fallback(); }
 }
-function downloadAll(images) {
-  images.forEach(function (src, i) {
-    setTimeout(function () {
-      var a = document.createElement('a');
-      a.href = src;
-      a.download = src.split('/').pop();
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-    }, i * 400);
+function downloadAll(item){
+  (item.images||[]).forEach((u, idx) => {
+    setTimeout(() => {
+      const a = document.createElement('a');
+      a.href = u; a.download = (item.id||'tietu') + '-' + (idx+1) + '.jpg';
+      document.body.appendChild(a); a.click(); a.remove();
+    }, idx * 350);
   });
-  toast('正在下载 ' + images.length + ' 张图片');
+  toast('开始下载图片');
 }
-function esc(s) {
-  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+function card(item){
+  const s = statusOf(item);
+  const el = document.createElement('article');
+  el.className = 'card';
+  el.innerHTML =
+    '<div class="top"><span class="col">' + esc(item.column) + '</span>' +
+    '<span class="badge ' + s + '">' + STATUS[s] + '</span></div>' +
+    '<h3>' + esc(item.title) + '</h3>' +
+    '<div class="imgs">' + (item.images||[]).map(u =>
+      '<a href="' + esc(u) + '" download><img loading="lazy" src="' + esc(u) + '" alt=""></a>').join('') + '</div>' +
+    '<p class="text">' + esc(item.text) + '</p>' +
+    '<p class="tags">' + esc(item.tags) + '</p>' +
+    '<div class="actions">' +
+      '<button class="primary" data-act="copy">一键复制文案</button>' +
+      '<button data-act="dl">下载全部图片</button>' +
+      (s !== 'pending' ? '<button class="warn" data-act="pending">标记待发布</button>' : '') +
+      (s !== 'used' ? '<button class="good" data-act="used">标记已使用</button>' : '') +
+      (s !== 'unused' ? '<button data-act="unused">恢复未使用</button>' : '') +
+    '</div>';
+  el.querySelector('[data-act=copy]').onclick = () => copyText(item);
+  el.querySelector('[data-act=dl]').onclick = () => downloadAll(item);
+  el.querySelectorAll('[data-act=pending],[data-act=used],[data-act=unused]').forEach(b => {
+    b.onclick = () => setStatus(item.id, b.dataset.act);
   });
+  return el;
 }
-function dayLabel(dateStr, count) {
-  var p = String(dateStr).split('-');
-  if (p.length === 3) return parseInt(p[1], 10) + '月' + parseInt(p[2], 10) + '日 · ' + count + '条待发';
-  return dateStr + ' · ' + count + '条待发';
+function section(title, meta, items, open){
+  const d = document.createElement('details');
+  d.className = 'day'; if (open) d.open = true;
+  const sum = document.createElement('summary');
+  sum.innerHTML = '<span>' + esc(title) + '</span><span class="meta">' + esc(meta) + '</span>';
+  d.appendChild(sum);
+  const wrap = document.createElement('div');
+  wrap.className = 'cards';
+  items.forEach(i => wrap.appendChild(card(i)));
+  d.appendChild(wrap);
+  return d;
 }
+function fmtDate(ds){
+  const p = ds.split('-');
+  return Number(p[1]) + '月' + Number(p[2]) + '日';
+}
+function render(){
+  const items = allItems();
+  const counts = { unused:0, pending:0, used:0, all:items.length };
+  items.forEach(i => counts[statusOf(i)]++);
+  const f = document.getElementById('filters');
+  f.innerHTML = '';
+  [['unused','未使用'],['pending','待发布'],['used','已使用'],['all','全部']].forEach(([k,label]) => {
+    const b = document.createElement('button');
+    b.textContent = label + ' ' + counts[k];
+    if (filter === k) b.className = 'active';
+    b.onclick = () => { filter = k; render(); };
+    f.appendChild(b);
+  });
+  const c = document.getElementById('content');
+  c.innerHTML = '';
+  let shown = 0;
+  const searching = !!keyword || filter !== 'unused';
+  (data.days||[]).forEach((day, idx) => {
+    const list = (day.items||[]).filter(match);
+    if (!list.length) return;
+    shown += list.length;
+    c.appendChild(section(fmtDate(day.date) + ' · ' + list.length + '条', day.date, list, searching || idx === 0));
+  });
+  const cols = ['日常老物件','老人物','国内重大事件','国际重大事件','年代生活照'];
+  cols.forEach(col => {
+    const list = (data.reserve||[]).filter(i => i.column === col && match(i));
+    if (!list.length) return;
+    shown += list.length;
+    c.appendChild(section('备用 · ' + col + ' · ' + list.length + '条', '备用库', list, searching));
+  });
+  const other = (data.reserve||[]).filter(i => !cols.includes(i.column) && match(i));
+  if (other.length) { shown += other.length; c.appendChild(section('备用 · 其他 · ' + other.length + '条', '备用库', other, searching)); }
+  if (!shown) c.innerHTML = '<div class="empty">没有符合条件的内容</div>';
+}
+document.getElementById('search').addEventListener('input', e => {
+  keyword = e.target.value.trim().toLowerCase();
+  render();
+});
 fetch('tietu-data.json?t=' + Date.now())
-  .then(function (r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  })
-  .then(function (data) {
-    var days = (data && data.days ? data.days.slice() : []).sort(function (a, b) {
-      return String(b.date).localeCompare(String(a.date));
-    });
-    var app = document.getElementById('app');
-    if (!days.length) {
-      app.innerHTML = '<div class="error">暂无待发贴图，今晚备货后会出现在这里。</div>';
-      return;
-    }
-    app.innerHTML = '';
-    days.forEach(function (day, dayIdx) {
-      var details = document.createElement('details');
-      details.className = 'day';
-      if (dayIdx === 0) details.open = true;
-      var summary = document.createElement('summary');
-      summary.innerHTML = '<span>' + esc(dayLabel(day.date, (day.items || []).length)) + '</span><span class="arrow">▼</span>';
-      details.appendChild(summary);
-      var body = document.createElement('div');
-      body.className = 'day-body';
-      (day.items || []).forEach(function (item, idx) {
-        var card = document.createElement('div');
-        card.className = 'card';
-        var imgsHtml = (item.images || []).map(function (src) {
-          return '<a href="' + esc(src) + '" download><img src="' + esc(src) + '" alt="" loading="lazy"></a>';
-        }).join('');
-        card.innerHTML =
-          '<div class="meta">第' + (idx + 1) + '条 · ' + esc(item.column || '') + '</div>' +
-          '<div class="imgs">' + imgsHtml + '</div>' +
-          '<div class="title">' + esc(item.title) + '</div>' +
-          '<div class="text">' + esc(item.text) + '</div>' +
-          '<div class="tags">' + esc(item.tags) + '</div>' +
-          '<div class="btns"><button class="copy">一键复制文案</button><button class="dl">下载全部图片</button></div>' +
-          '<p class="hint">点图片可单独下载原图</p>';
-        card.querySelector('.copy').addEventListener('click', function () {
-          copyText(item.title + '\n\n' + item.text + '\n\n' + item.tags);
-        });
-        card.querySelector('.dl').addEventListener('click', function () {
-          downloadAll(item.images || []);
-        });
-        body.appendChild(card);
-      });
-      details.appendChild(body);
-      app.appendChild(details);
-    });
-  })
-  .catch(function (err) {
-    document.getElementById('app').innerHTML =
-      '<div class="error">贴图数据加载失败（' + esc(err && err.message ? err.message : err) + '）。请下拉刷新重试；若一直失败，告诉发财检查 tietu-data.json。</div>';
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { data = d; render(); })
+  .catch(() => {
+    document.getElementById('content').innerHTML = '<div class="empty">数据加载失败，请刷新重试</div>';
   });
 </script>
 </body>
