@@ -7,11 +7,11 @@
 <style>
   * { box-sizing: border-box; }
   body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:#eaf3fc; color:#16324f; }
-  header { background:linear-gradient(135deg,#2f7fd1,#6db3ec); color:#fff; padding:26px 20px 22px; }
+  header { background:linear-gradient(135deg,#2f7fd1,#6db3ec); color:#fff; padding:26px 16px 22px; }
   header .kicker { font-size:12px; letter-spacing:2px; color:#d6ebff; margin:0 0 4px; }
   header h1 { margin:0 0 6px; font-size:26px; }
   header p { margin:0; font-size:13px; color:#e3f1fe; }
-  main { max-width:860px; margin:0 auto; padding:16px 12px 60px; }
+  main { width:100%; max-width:none; margin:0; padding:16px 16px 60px; }
   .manager { background:#fff; border:1px solid #cfe4f7; border-radius:16px; padding:16px; box-shadow:0 2px 10px rgba(47,127,209,.10); margin-bottom:14px; }
   .manager h2 { margin:0 0 4px; font-size:17px; color:#14508c; }
   .manager .hint { margin:0 0 12px; font-size:12px; color:#7d9bb8; }
@@ -32,6 +32,12 @@
   .arrow { flex:0 0 auto; color:#7d9bb8; font-size:14px; transition:transform .2s; }
   details.group[open] > summary .arrow { transform:rotate(180deg); }
   .cards { padding:2px 14px 14px; display:grid; gap:14px; }
+  .subgroups { padding:2px 14px 14px; display:grid; gap:12px; }
+  details.subgroup { background:#f7fbff; border:1px solid #dcebf8; border-radius:14px; overflow:hidden; }
+  details.subgroup > summary { list-style:none; cursor:pointer; padding:13px 14px; display:flex; align-items:center; gap:10px; }
+  details.subgroup > summary::-webkit-details-marker { display:none; }
+  details.subgroup[open] > summary .arrow { transform:rotate(180deg); }
+  details.subgroup .cards { padding:2px 12px 12px; }
   .card { border:1px solid #dcebf8; border-radius:14px; padding:14px; background:#fbfdff; }
   .card .top { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
   .col { font-size:12px; color:#2f7fd1; font-weight:700; }
@@ -43,7 +49,7 @@
   .imgs img { height:180px; width:135px; object-fit:cover; border-radius:10px; display:block; background:#dcebf8; cursor:zoom-in; flex:0 0 auto; }
   .text { font-size:14px; line-height:1.75; color:#33506e; white-space:pre-wrap; margin:8px 0 4px; }
   .tags { font-size:13px; color:#2f7fd1; margin:0 0 12px; }
-  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
   .actions button { border:0; border-radius:9px; padding:9px 14px; font-size:13px; cursor:pointer; background:#e6f1fb; color:#2a639e; }
   .actions button.primary { background:#2f7fd1; color:#fff; font-weight:600; }
   .actions button.warn { background:#fff3d6; color:#9a6a00; }
@@ -227,10 +233,6 @@ function card(item, idx){
     '<div class="top"><span class="col">' + esc(item.column) + '</span>' +
     '<span class="badge ' + s + '">' + STATUS[s] + '</span></div>' +
     '<h3><span class="num">' + String((idx||0)+1).padStart(2,'0') + '</span>' + esc(item.title) + '</h3>' +
-    '<div class="imgs">' + (item.images||[]).map(u =>
-      '<img loading="lazy" src="' + esc(u) + '" alt="点击预览">').join('') + '</div>' +
-    '<p class="text">' + esc(item.text) + '</p>' +
-    '<p class="tags">' + esc(item.tags) + '</p>' +
     '<div class="actions">' +
       '<button class="primary" data-act="copy">⧉ 复制文案</button>' +
       '<button data-act="dl">下载全部图片</button>' +
@@ -238,7 +240,11 @@ function card(item, idx){
       (s !== 'pending' ? '<button class="outline-warn" data-act="pending">设为待发布</button>' : '') +
       (s !== 'unused' ? '<button data-act="unused">恢复未使用</button>' : '') +
       '<button class="ghost" data-act="record">使用记录</button>' +
-    '</div>';
+    '</div>' +
+    '<div class="imgs">' + (item.images||[]).map(u =>
+      '<img loading="lazy" src="' + esc(u) + '" alt="点击预览">').join('') + '</div>' +
+    '<p class="text">' + esc(item.text) + '</p>' +
+    '<p class="tags">' + esc(item.tags) + '</p>';
   el.querySelectorAll('.imgs img').forEach((img, idx) => {
     img.onclick = () => openPreview(item.images || [], idx);
   });
@@ -250,28 +256,47 @@ function card(item, idx){
   });
   return el;
 }
-function section(icon, title, allInGroup, shownItems, open){
-  const d = document.createElement('details');
-  d.className = 'group'; if (open) d.open = true;
+function countsOf(allInGroup){
   const c = { unused:0, pending:0, used:0 };
   allInGroup.forEach(i => c[statusOf(i)]++);
-  const sum = document.createElement('summary');
-  sum.innerHTML =
-    '<span class="gicon">' + esc(icon) + '</span>' +
+  return c;
+}
+function summaryHTML(icon, title, allInGroup){
+  const c = countsOf(allInGroup);
+  return '<span class="gicon">' + esc(icon) + '</span>' +
     '<span class="gmain"><span class="gtitle">' + esc(title) +
     '<span class="n">' + allInGroup.length + '条</span></span>' +
     '<div class="gcounts">未使用 <span class="u">' + c.unused + '</span>&nbsp;&nbsp;待发布 <span class="p">' + c.pending + '</span>&nbsp;&nbsp;已使用 <span class="s">' + c.used + '</span></div></span>' +
     '<span class="arrow">⌄</span>';
+}
+function groupEl(cls, icon, title, allInGroup, open){
+  const d = document.createElement('details');
+  d.className = cls; if (open) d.open = true;
+  const sum = document.createElement('summary');
+  sum.innerHTML = summaryHTML(icon, title, allInGroup);
   d.appendChild(sum);
+  return d;
+}
+function cardsWrap(allInGroup, shownItems){
   const wrap = document.createElement('div');
   wrap.className = 'cards';
   shownItems.forEach(i => wrap.appendChild(card(i, allInGroup.indexOf(i))));
-  d.appendChild(wrap);
-  return d;
+  return wrap;
 }
+function parseDate(ds){
+  const p = ds.split('-').map(Number);
+  return new Date(p[0], p[1]-1, p[2]);
+}
+function fmtMD(d){ return (d.getMonth()+1) + '月' + d.getDate() + '日'; }
 function fmtDate(ds){
-  const p = ds.split('-');
-  return Number(p[1]) + '月' + Number(p[2]) + '日待发';
+  const d = parseDate(ds);
+  return fmtMD(d) + ' 周' + '日一二三四五六'[d.getDay()];
+}
+function weekKey(ds){
+  const d = parseDate(ds);
+  const offset = (d.getDay() + 6) % 7; // Monday start
+  d.setDate(d.getDate() - offset);
+  return d.getFullYear() + '-' + (d.getMonth()+1) + '-' + d.getDate();
 }
 function render(){
   const items = allItems();
@@ -290,23 +315,57 @@ function render(){
   c.innerHTML = '';
   let shown = 0;
   const searching = !!keyword || filter !== 'unused';
-  (data.days||[]).forEach((day, idx) => {
-    const list = (day.items||[]).filter(match);
-    if (!list.length) return;
-    shown += list.length;
-    c.appendChild(section('待发', fmtDate(day.date), day.items||[], list, searching || idx === 0));
+  // 按周分组：周大组 > 每天小组 > 5个主题
+  const weeks = new Map();
+  (data.days||[]).slice().sort((a,b)=>a.date<b.date?-1:1).forEach(day => {
+    const k = weekKey(day.date);
+    if (!weeks.has(k)) weeks.set(k, []);
+    weeks.get(k).push(day);
   });
+  const now = new Date(); const todayKey = weekKey(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));
+  weeks.forEach((days, k) => {
+    const weekAll = days.flatMap(d => d.items||[]);
+    const weekShown = days.map(d => (d.items||[]).filter(match));
+    if (!weekShown.some(l => l.length)) return;
+    shown += weekShown.reduce((n,l)=>n+l.length,0);
+    const first = parseDate(days[0].date), last = parseDate(days[days.length-1].date);
+    const range = fmtMD(first) + '–' + fmtMD(last);
+    const title = (k === todayKey ? '本周 ' : '当周 ') + range;
+    const weekEl = groupEl('group', '按周', title, weekAll, searching || k === todayKey);
+    const subs = document.createElement('div');
+    subs.className = 'subgroups';
+    days.forEach((day, di) => {
+      const list = weekShown[di];
+      if (!list.length) return;
+      const dayEl = groupEl('subgroup', '每天', fmtDate(day.date), day.items||[], searching);
+      dayEl.appendChild(cardsWrap(day.items||[], list));
+      subs.appendChild(dayEl);
+    });
+    weekEl.appendChild(subs);
+    c.appendChild(weekEl);
+  });
+  // 备用大组 > 5个主题小组
   const cols = ['日常老物件','老人物','国内重大事件','国际重大事件','年代生活照'];
-  cols.forEach(col => {
-    const group = (data.reserve||[]).filter(i => i.column === col);
-    const list = group.filter(match);
-    if (!list.length) return;
-    shown += list.length;
-    c.appendChild(section('备用', col, group, list, searching));
-  });
-  const other = (data.reserve||[]).filter(i => !cols.includes(i.column));
-  const otherList = other.filter(match);
-  if (otherList.length) { shown += otherList.length; c.appendChild(section('备用', '其他', other, otherList, searching)); }
+  const reserveAll = data.reserve||[];
+  const colGroups = cols.map(col => reserveAll.filter(i => i.column === col));
+  const other = reserveAll.filter(i => !cols.includes(i.column));
+  if (other.length) { cols.push('其他'); colGroups.push(other); }
+  const reserveShown = colGroups.map(g => g.filter(match));
+  if (reserveShown.some(l => l.length)) {
+    shown += reserveShown.reduce((n,l)=>n+l.length,0);
+    const reserveEl = groupEl('group', '备用', '备用', reserveAll, searching);
+    const subs = document.createElement('div');
+    subs.className = 'subgroups';
+    cols.forEach((col, ci) => {
+      const list = reserveShown[ci];
+      if (!list.length) return;
+      const sub = groupEl('subgroup', '备用', col, colGroups[ci], searching);
+      sub.appendChild(cardsWrap(colGroups[ci], list));
+      subs.appendChild(sub);
+    });
+    reserveEl.appendChild(subs);
+    c.appendChild(reserveEl);
+  }
   if (!shown) c.innerHTML = '<div class="empty">没有符合条件的内容</div>';
 }
 document.getElementById('search').addEventListener('input', e => {
