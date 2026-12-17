@@ -133,8 +133,8 @@
 <div id="toast"></div>
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
-let data = { days:[], reserve:[], history:[] };
-const boardFilters = { reserve:'unused', history:'unused', weekly:'pending' };
+let data = { days:[], reserve:[], history:[], textbook:[] };
+const boardFilters = { reserve:'unused', history:'unused', textbook:'unused', weekly:'pending' };
 const openState = {};
 let keyword = '';
 const storeKey = 'tietu-status-v1';
@@ -176,6 +176,7 @@ function allItems(){
   (data.days||[]).forEach(d => (d.items||[]).forEach(i => out.push(i)));
   (data.reserve||[]).forEach(i => out.push(i));
   (data.history||[]).forEach(i => out.push(i));
+  (data.textbook||[]).forEach(i => out.push(i));
   return out;
 }
 function match(item, board){
@@ -378,6 +379,17 @@ function boardWithColumnGroups(board, icon, title, all, subTitle){
   } else el.appendChild(subs);
   return el;
 }
+function boardSimple(board, icon, title, all){
+  const el = groupEl('group', icon, title, all, !!keyword, 'board-'+board);
+  el.appendChild(boardFilterBar(board, all));
+  const list = all.filter(i => match(i, board));
+  if (!list.length) {
+    const e = document.createElement('div'); e.className = 'board-empty';
+    e.textContent = '这个板块里没有符合条件的内容';
+    el.appendChild(e);
+  } else el.appendChild(cardsWrap(all, list));
+  return el;
+}
 function render(){
   const items = allItems();
   const counts = { unused:0, pending:0, used:0, all:items.length };
@@ -396,6 +408,7 @@ function render(){
   // 三大板块顺序：备用 / 历史使用版本 / 日常。条目始终留在所属板块，只按该板块状态筛选显示。
   c.appendChild(boardWithColumnGroups('reserve', '备用', '备用', data.reserve||[], gi => '备用' + (gi+1) + '组'));
   c.appendChild(boardWithColumnGroups('history', '历史', '历史使用版本', data.history||[], gi => '第' + (gi+1) + '组'));
+  c.appendChild(boardSimple('textbook', '课本', '课本插图', data.textbook||[]));
   // 日常板块（每周做的都放这里）：周小组 > 每天小组 > 5个主题
   const weeklyAll = (data.days||[]).flatMap(d => d.items||[]);
   const weeklyEl = groupEl('group', '日常', '日常', weeklyAll, false, 'board-weekly');
