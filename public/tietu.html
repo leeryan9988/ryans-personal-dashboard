@@ -133,8 +133,8 @@
 <div id="toast"></div>
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
-let data = { days:[], reserve:[], history:[], textbook:[] };
-const boardFilters = { reserve:'unused', history:'unused', textbook:'unused', weekly:'pending' };
+let data = { days:[], reserve:[], history:[], textbook:[], gaoqing:[] };
+const boardFilters = { reserve:'unused', history:'unused', textbook:'unused', gaoqing:'unused', weekly:'pending' };
 const openState = {};
 let keyword = '';
 const storeKey = 'tietu-status-v1';
@@ -177,6 +177,7 @@ function allItems(){
   (data.reserve||[]).forEach(i => out.push(i));
   (data.history||[]).forEach(i => out.push(i));
   (data.textbook||[]).forEach(i => out.push(i));
+  (data.gaoqing||[]).forEach(i => out.push(i));
   return out;
 }
 function match(item, board){
@@ -409,6 +410,7 @@ function render(){
   c.appendChild(boardWithColumnGroups('reserve', '备用', '备用', data.reserve||[], gi => '备用' + (gi+1) + '组'));
   c.appendChild(boardWithColumnGroups('history', '历史', '历史使用版本', data.history||[], gi => '第' + (gi+1) + '组'));
   c.appendChild(boardSimple('textbook', '课本', '课本插图', data.textbook||[]));
+  c.appendChild(boardWithColumnGroups('gaoqing', '高清', '高清图', data.gaoqing||[], gi => '第' + (gi+1) + '组'));
   // 日常板块（每周做的都放这里）：周小组 > 每天小组 > 5个主题
   const weeklyAll = (data.days||[]).flatMap(d => d.items||[]);
   const weeklyEl = groupEl('group', '日常', '日常', weeklyAll, false, 'board-weekly');
