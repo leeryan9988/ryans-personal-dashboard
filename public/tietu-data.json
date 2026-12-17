@@ -3450,5 +3450,127 @@
     "tietu/history/h105/6.jpg"
    ]
   }
+ ],
+ "textbook": [
+  {
+   "id": "kb001",
+   "column": "课本里的四季",
+   "title": "课本里的四季，还记得吗？",
+   "text": "翻开老课本，四季好像又回来了。\n\n第一张图燕子飞过棉花地，第三张图采莲的小船藏在荷叶间，第四张图桂花树下，好像还能闻见那股甜香。\n\n那时候读课文，老师让背的段落早忘了大半，可这些画一直留在脑子里。\n\n你最记得课本里的哪个季节？是春天的燕子，还是冬天的雪仗？",
+   "tags": "#语文课本插图 #老课本 #童年回忆 #80后 #怀旧",
+   "source": "老版语文课本插图合集（text-book-pics.xiaosang.cc）",
+   "images": [
+    "tietu/textbook/kb001/1.jpg",
+    "tietu/textbook/kb001/2.jpg",
+    "tietu/textbook/kb001/3.jpg",
+    "tietu/textbook/kb001/4.jpg",
+    "tietu/textbook/kb001/5.jpg",
+    "tietu/textbook/kb001/6.jpg"
+   ],
+   "status": "unused"
+  },
+  {
+   "id": "kb002",
+   "column": "经典课文人物",
+   "title": "这些课文人物，还记得吗？",
+   "text": "有些人只在课本里见过，却记了一辈子。\n\n第一张图月下刺猹的闰土，第二张图挑山工一步一步往上挪，第三张图卖火柴的小女孩，看到还是心里一紧。\n\n小时候只当是故事，长大再看，才懂他们各自的难。\n\n这几个人里，你最忘不掉的是谁？",
+   "tags": "#语文课本插图 #少年闰土 #挑山工 #老课本 #童年回忆",
+   "source": "老版语文课本插图合集（text-book-pics.xiaosang.cc）；闰土图为公开课本插图",
+   "images": [
+    "tietu/textbook/kb002/1.jpg",
+    "tietu/textbook/kb002/2.jpg",
+    "tietu/textbook/kb002/3.jpg",
+    "tietu/textbook/kb002/4.jpg",
+    "tietu/textbook/kb002/5.jpg",
+    "tietu/textbook/kb002/6.jpg"
+   ],
+   "status": "unused"
+  },
+  {
+   "id": "kb003",
+   "column": "放学路上",
+   "title": "放学路上，还记得吗？",
+   "text": "第一张图里撑着伞放学，书包一晃一晃，鞋都湿了也不在乎。\n\n第二张图老师送学生到门口，第四张图清晨坐在石阶上晨读，第五张图是二年级语文课本封面。\n\n那时候放学不用接，三五成群，一路走一路闹，天黑前到家就行。\n\n你小时候放学路上，最爱在哪个地方停一停？",
+   "tags": "#语文课本插图 #放学路上 #老课本 #80后 #童年回忆",
+   "source": "老版语文课本插图合集（text-book-pics.xiaosang.cc）",
+   "images": [
+    "tietu/textbook/kb003/1.jpg",
+    "tietu/textbook/kb003/2.jpg",
+    "tietu/textbook/kb003/3.jpg",
+    "tietu/textbook/kb003/4.jpg",
+    "tietu/textbook/kb003/5.jpg",
+    "tietu/textbook/kb003/6.jpg"
+   ],
+   "status": "unused"
+  },
+  {
+   "id": "kb004",
+   "column": "古诗配图",
+   "title": "课本里的古诗，还记得吗？",
+   "text": "古诗背不全，配图倒记得清清楚楚。\n\n第一张图李白抬头望月，第二张图柳枝和燕子，第三张图登鹳雀楼，山水一层一层推远。\n\n老师说先看图再读诗，果然，画面记住了，诗句也跟着回来一点。\n\n这几首里，你现在还能背出哪一首？",
+   "tags": "#语文课本插图 #古诗 #静夜思 #老课本 #童年回忆",
+   "source": "老版语文课本插图合集（text-book-pics.xiaosang.cc）",
+   "images": [
+    "tietu/textbook/kb004/1.jpg",
+    "tietu/textbook/kb004/2.jpg",
+    "tietu/textbook/kb004/3.jpg",
+    "tietu/textbook/kb004/4.jpg",
+    "tietu/textbook/kb004/5.jpg",
+    "tietu/textbook/kb004/6.jpg"
+   ],
+   "status": "unused"
+  },
+  {
+   "id": "kb005",
+   "column": "课本里的田野",
+   "title": "课本里的田野，还记得吗？",
+   "text": "课本里的乡下，总是水清、树绿、人热闹。\n\n第一张图让我们荡起双桨，第三张图杏儿熟了分给孩子们，第四张图社戏开场，船都挤满了人。\n\n没去过的地方，先在课本里去了一遍。\n\n你小时候的暑假，是在乡下过的吗？最记得什么？",
+   "tags": "#语文课本插图 #荡起双桨 #老课本 #童年回忆 #怀旧",
+   "source": "老版语文课本插图合集（text-book-pics.xiaosang.cc）",
+   "images": [
+    "tietu/textbook/kb005/1.jpg",
+    "tietu/textbook/kb005/2.jpg",
+    "tietu/textbook/kb005/3.jpg",
+    "tietu/textbook/kb005/4.jpg",
+    "tietu/textbook/kb005/5.jpg",
+    "tietu/textbook/kb005/6.jpg"
+   ],
+   "status": "unused"
+  },
+  {
+   "id": "kb006",
+   "column": "课本里的我们",
+   "title": "课本里的我们，还记得吗？",
+   "text": "第一张图画杨桃，老师站在身后看，那种紧张感一下就回来了。\n\n第二张图鱼游到了纸上，第三张图自然课上围着大气球，第六张图科技活动在水边看小船。\n\n课本里的孩子穿红领巾、背布书包，画的就是当年的我们。\n\n你上小学时，最喜欢哪一门课？",
+   "tags": "#语文课本插图 #画杨桃 #老课本 #80后 #童年回忆",
+   "source": "老版语文课本插图合集（text-book-pics.xiaosang.cc）",
+   "images": [
+    "tietu/textbook/kb006/1.jpg",
+    "tietu/textbook/kb006/2.jpg",
+    "tietu/textbook/kb006/3.jpg",
+    "tietu/textbook/kb006/4.jpg",
+    "tietu/textbook/kb006/5.jpg",
+    "tietu/textbook/kb006/6.jpg"
+   ],
+   "status": "unused"
+  },
+  {
+   "id": "kb007",
+   "column": "寓言故事",
+   "title": "这些寓言故事，还记得吗？",
+   "text": "寓言故事都不长，道理跟了我们一辈子。\n\n第一张图掩耳盗铃，第二张图滥竽充数，第三张图曹冲称象，第七张图皇帝的新装。\n\n小时候笑话故事里的人，长大发现，自己也犯过一样的糊涂。\n\n这几个故事里，你最先想起的是哪一个？",
+   "tags": "#语文课本插图 #寓言故事 #老课本 #童年回忆 #怀旧",
+   "source": "老版语文课本插图合集（text-book-pics.xiaosang.cc）",
+   "images": [
+    "tietu/textbook/kb007/1.jpg",
+    "tietu/textbook/kb007/2.jpg",
+    "tietu/textbook/kb007/3.jpg",
+    "tietu/textbook/kb007/4.jpg",
+    "tietu/textbook/kb007/5.jpg",
+    "tietu/textbook/kb007/6.jpg",
+    "tietu/textbook/kb007/7.jpg"
+   ],
+   "status": "unused"
+  }
  ]
 }
