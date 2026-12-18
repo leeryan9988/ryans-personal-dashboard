@@ -35,8 +35,10 @@ function searchable(value: string) {
 }
 
 const dongjianPrefix = '洞见·';
+const shishiPrefix = '时事新闻·';
 
-export function WechatArticleCollections({ userId, dongjian = false, table = 'benchmark_article_collections', label = '对标文章', emptyMessage }: { userId: string | null; table?: CollectionTable; dongjian?: boolean; label?: string; emptyMessage?: string }) {
+export function WechatArticleCollections({ userId, dongjian = false, prefix, table = 'benchmark_article_collections', label = '对标文章', emptyMessage }: { userId: string | null; table?: CollectionTable; dongjian?: boolean; prefix?: string; label?: string; emptyMessage?: string }) {
+  const groupPrefix = prefix ?? (dongjian ? dongjianPrefix : null);
   const [entries, setEntries] = useState<Entry[]>([]);
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [searchCollapsed, setSearchCollapsed] = useState<Record<string, boolean>>({});
@@ -57,7 +59,7 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'be
   const epoch = useRef(0);
   const pending = useRef(new Map<string, Promise<Content>>());
   const savingIds = useRef(new Set<string>());
-  useEffect(() => { setFilter('unused'); setSearch(''); setSearchCollapsed({}); }, [userId, table, dongjian]);
+  useEffect(() => { setFilter('unused'); setSearch(''); setSearchCollapsed({}); }, [userId, table, dongjian, prefix]);
   useEffect(() => {
     const current = ++epoch.current;
     setEntries([]); setContents({}); setSelected({}); setExpanded({}); setError(''); setLoading({}); setSaving({}); setDrafts({}); setEditing({}); setCopied(null); setNotice(''); setLastChange(null); pending.current.clear(); savingIds.current.clear();
@@ -72,8 +74,8 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'be
           .select(`${summaryColumns},group_name,position,original_title`)
           .eq('user_id', userId)
           .order('position');
-        if (dongjian) collection.like('group_name', dongjianPrefix + '%');
-        else collection.not('group_name', 'like', dongjianPrefix + '%');
+        if (groupPrefix) collection.like('group_name', groupPrefix + '%');
+        else collection.not('group_name', 'like', dongjianPrefix + '%').not('group_name', 'like', shishiPrefix + '%');
         const collectionResult = await collection;
         if (epoch.current !== current) return;
         if (collectionResult.error) {
@@ -86,7 +88,7 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'be
       finally { if (epoch.current === current) setListLoading(false); }
     })();
     return () => { epoch.current++; };
-  }, [userId, table, dongjian, refresh]);
+  }, [userId, table, dongjian, prefix, refresh]);
   const groups = useMemo(() => {
     const byGroup = new Map<string, ArticleGroup>();
     for (const entry of entries) {
@@ -98,7 +100,7 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'be
       }
 
       const groupLabel = label;
-      const name = dongjian ? entry.group_name.slice(dongjianPrefix.length) : entry.group_name;
+      const name = groupPrefix ? entry.group_name.slice(groupPrefix.length) : entry.group_name;
       byGroup.set(key, { key, name, label: groupLabel, articles: [entry] });
     }
 
@@ -122,7 +124,7 @@ export function WechatArticleCollections({ userId, dongjian = false, table = 'be
       return created(right.articles) - created(left.articles)
         || right.name.localeCompare(left.name, 'zh-CN', { numeric: true });
     });
-  }, [entries, dongjian, label]);
+  }, [entries, dongjian, prefix, label]);
 
   const query = searchable(search);
   const counts = tally(entries);
