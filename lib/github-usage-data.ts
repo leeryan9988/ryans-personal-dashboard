@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-18 08:01:14 北京时间",
+  "publishedAtIso": "2026-12-18T00:01:14Z",
+  "growthWindow": "2026.12.08—2026.12.13（OpenGithubs 周榜实际统计区间，最新一期周榜）；星数为 2026-12-18 核实值，周增为该周榜口径。",
+  "risingSource": "https://github.com/OpenGithubs/github-weekly-rank/blob/f4e8c42cb2564d5b0382608f1394129e6a4bf2d8/README.md",
+  "rising": [
+    {
+      "name": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "stars": 15485,
+      "weeklyGain": 5180,
+      "functionZh": "在安卓设备上运行 iOS 应用的虚拟机类项目，口号是打开一个应用就进入 iOS。",
+      "reasonZh": "周榜第 3 名、一周涨 5180 星，12 月 17 日仍有提交，热度与维护都在。项目 12 月 9 日才开源、非常新，兼容性和稳定性未经长期验证，开放问题很多，只适合尝鲜测试，不要指望日常替代真机。",
+      "audience": "喜欢折腾双系统、想在安卓上体验 iOS 应用的极客用户"
+    },
+    {
+      "name": "mxhm11cr/WSM",
+      "url": "https://github.com/mxhm11cr/WSM",
+      "stars": 7701,
+      "weeklyGain": 3554,
+      "functionZh": "在 Windows 上以独立窗口运行 Mac 应用，带 Xcode、iOS 模拟器、USB 设备转发和桌面集成。",
+      "reasonZh": "周榜第 6 名、一周涨 3554 星，12 月 14 日发布了 0.2.8 版，维护活跃。项目同样很新，macOS 27 支持仍是实验性质，且涉及苹果系统与软件的授权边界，务必只从官方仓库下载、先小范围测试。",
+      "audience": "Windows 用户里需要跑 Mac 应用或做 iOS 开发调试的人"
+    },
+    {
+      "name": "heydamir/unslop",
+      "url": "https://github.com/heydamir/unslop",
+      "stars": 31304,
+      "weeklyGain": 2967,
+      "functionZh": "一个 Claude 技能，把 AI 味很重的界面改造成有设计感的界面。",
+      "reasonZh": "周榜第 7 名、一周涨 2967 星，12 月 11 日仍有提交。对做自媒体页面、小工具界面的人很对症，专治一眼 AI 的排版。效果取决于模型与提示词，改完仍要人工检查可用性和品牌一致性，不要盲目全量套用。",
+      "audience": "用 AI 做网页和工具界面、想去掉模板感的创作者与开发者"
+    },
+    {
+      "name": "mksglu/context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "stars": 42124,
+      "weeklyGain": 2853,
+      "functionZh": "本地插件，把工具输出挡在编程智能体的上下文窗口之外，用沙箱和 SQLite 全文检索按需取用。",
+      "reasonZh": "周榜第 8 名、一周涨 2853 星，12 月 17 日仍有提交，支持 Claude Code、Codex 等多款智能体且零遥测。长任务里能明显省上下文，但属于改智能体工作流的工具，装之前先看清它改了哪些钩子配置，出问题要能卸载还原。",
+      "audience": "重度使用编程智能体、常被上下文爆满困扰的开发者"
+    },
+    {
+      "name": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "stars": 24437,
+      "weeklyGain": 1628,
+      "functionZh": "本地优先的 AI 视频剪辑桌面工具，把播客、访谈、课程等长视频自动剪成短视频并生成字幕、封面和发布文案。",
+      "reasonZh": "周榜第 13 名、一周涨 1628 星，12 月 17 日仍有提交，适配抖音、小红书等竖屏平台，对做自媒体的人直接有用。自动选段和文案质量仍需人工把关，本地跑模型对电脑配置有要求，商用素材注意版权。",
+      "audience": "做短视频切片、课程和访谈二创的自媒体创作者"
+    }
+  ],
+  "established": [
+    {
+      "name": "yt-dlp/yt-dlp",
+      "url": "https://github.com/yt-dlp/yt-dlp",
+      "stars": 216295,
+      "weeklyGain": null,
+      "functionZh": "功能丰富的命令行音视频下载工具，支持大量站点。",
+      "reasonZh": "21 万星的老牌工具，12 月 17 日仍有提交，维护非常活跃。只下载自己有权保存的内容，注意各平台条款与版权；命令行上手需要一点学习成本。",
+      "audience": "需要保存公开课程、播客等音视频素材的用户与创作者"
+    },
+    {
+      "name": "excalidraw/excalidraw",
+      "url": "https://github.com/excalidraw/excalidraw",
+      "stars": 137595,
+      "weeklyGain": null,
+      "functionZh": "手绘风格的虚拟白板，用来快速画流程图和示意图。",
+      "reasonZh": "13 万星，12 月 17 日仍有提交，画图门槛低、分享方便，适合给文章和方案配示意图。复杂工程图不是它的强项，协作与云端功能以官方服务条款为准。",
+      "audience": "写作者、产品经理和需要快速画图沟通的人"
+    },
+    {
+      "name": "laurent22/joplin",
+      "url": "https://github.com/laurent22/joplin",
+      "stars": 57675,
+      "weeklyGain": null,
+      "functionZh": "注重隐私的跨平台笔记应用，支持多端同步和网页剪藏。",
+      "reasonZh": "5.7 万星，12 月 17 日仍有提交，Windows、Mac、Linux、安卓、iOS 全覆盖，可自选同步方式。同步配置需要自己动手，迁移前先备份原有笔记。",
+      "audience": "想要开源笔记、重视数据自主权的用户"
+    },
+    {
+      "name": "photoprism/photoprism",
+      "url": "https://github.com/photoprism/photoprism",
+      "stars": 40554,
+      "weeklyGain": null,
+      "functionZh": "带 AI 识别的自托管照片管理应用，可按人物、地点等整理照片。",
+      "reasonZh": "4 万星，12 月 17 日仍有提交，适合把海量老照片和素材图自建图库管理。需要自己部署服务器或 NAS，首次索引耗时，重要照片务必另做备份。",
+      "audience": "照片素材多、想自建私有图库的创作者和家庭用户"
+    },
+    {
+      "name": "bitwarden/clients",
+      "url": "https://github.com/bitwarden/clients",
+      "stars": 14457,
+      "weeklyGain": null,
+      "functionZh": "Bitwarden 密码管理器的客户端应用，含浏览器扩展、桌面端和命令行。",
+      "reasonZh": "1.4 万星，12 月 17 日仍有提交，成熟度高、跨平台齐全，是管好一堆自媒体账号密码的稳妥选择。主密码一旦丢失很难找回，务必妥善保管并开启双重验证。",
+      "audience": "账号多、需要统一管理密码的个人和小团队"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-16 08:05:09 北京时间",
   "publishedAtIso": "2026-12-16T00:05:09Z",
   "growthWindow": "2026.12.08—2026.12.13（OpenGithubs 周榜实际统计区间）；Rusty Teams 参考 2026.12.16 GitHub Trending 日榜，无可靠周增口径填 null。",
