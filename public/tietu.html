@@ -187,6 +187,7 @@ function match(item, board){
   if (f !== 'all' && statusOf(item) !== f) return false;
   return true;
 }
+function thumbOf(u){ return String(u||'').replace(/^tietu\//,'tietu/thumbs/').replace(/\.[^.]+$/,'.jpg'); }
 function esc(s){ return String(s||'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toast(msg){
   const t = document.getElementById('toast');
@@ -275,7 +276,7 @@ function card(item, idx){
       '<button class="ghost" data-act="record">使用记录</button>' +
     '</div>' +
     '<div class="imgs">' + (item.images||[]).map(u =>
-      '<img loading="lazy" src="' + esc(u) + '" alt="点击预览">').join('') + '</div>' +
+      '<img loading="lazy" src="' + esc(thumbOf(u)) + '" data-orig="' + esc(u) + '" onerror="this.onerror=null;this.src=this.dataset.orig" alt="点击预览">').join('') + '</div>' +
     '<p class="text">' + esc(item.text) + '</p>' +
     '<p class="tags">' + esc(item.tags) + '</p>';
   el.querySelectorAll('.imgs img').forEach((img, idx) => {
