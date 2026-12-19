@@ -137,6 +137,8 @@ const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
 let data = { days:[], reserve:[], history:[], textbook:[], gaoqing:[] };
 const boardFilters = { reserve:'unused', history:'unused', textbook:'unused', gaoqing:'unused', weekly:'pending' };
 const openState = {};
+let expandScope = null;
+let expandFilter = null;
 let keyword = '';
 const storeKey = 'tietu-status-v1';
 let saved = {};
@@ -307,6 +309,14 @@ function groupEl(cls, icon, title, allInGroup, open, key){
   const d = document.createElement('details');
   d.className = cls;
   if (key && key in openState) open = openState[key];
+  if (expandScope && key) {
+    const inScope = expandScope === 'all' || key === 'board-' + expandScope ||
+      key.startsWith(expandScope + '-sub-') ||
+      (expandScope === 'weekly' && (key.startsWith('week-') || key.startsWith('day-')));
+    const hasMatch = allInGroup.some(i => expandFilter === 'all' || statusOf(i) === expandFilter);
+    if (inScope && hasMatch) open = true;
+    if (inScope && key.startsWith('board-') && !hasMatch) open = false;
+  }
   if (open) d.open = true;
   if (key) d.addEventListener('toggle', () => { openState[key] = d.open; });
   const sum = document.createElement('summary');
@@ -344,7 +354,7 @@ function boardFilterBar(board, allInBoard){
     const b = document.createElement('button');
     b.textContent = label + ' ' + counts[k];
     if (boardFilters[board] === k) b.className = 'active';
-    b.onclick = () => { boardFilters[board] = k; openState['board-'+board] = true; render(); };
+    b.onclick = () => { boardFilters[board] = k; expandScope = board; expandFilter = k; render(); expandScope = null; expandFilter = null; };
     bar.appendChild(b);
   });
   return bar;
@@ -404,7 +414,7 @@ function render(){
     const b = document.createElement('button');
     b.textContent = label + ' ' + counts[k];
     if (Object.values(boardFilters).every(v => v === k)) b.className = 'active';
-    b.onclick = () => { Object.keys(boardFilters).forEach(board => boardFilters[board] = k); render(); };
+    b.onclick = () => { Object.keys(boardFilters).forEach(board => boardFilters[board] = k); expandScope = 'all'; expandFilter = k; render(); expandScope = null; expandFilter = null; const first = document.querySelector('.card'); if (first) first.scrollIntoView({ behavior:'smooth', block:'center' }); };
     f.appendChild(b);
   });
   const c = document.getElementById('content');
@@ -455,7 +465,8 @@ function render(){
 }
 document.getElementById('search').addEventListener('input', e => {
   keyword = e.target.value.trim().toLowerCase();
-  render();
+  if (keyword) { expandScope = 'all'; expandFilter = 'all'; }
+  render(); expandScope = null; expandFilter = null;
 });
 fetch('tietu-data.json?t=' + Date.now())
   .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
