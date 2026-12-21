@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-21 08:03:07 北京时间",
+  "publishedAtIso": "2026-12-21T00:03:07Z",
+  "growthWindow": "GitHub Trending 近一周榜（2026-12-21 核查）；OpenGithubs 周榜最新一期仍为 2026.12.08—2026.12.13、与上期相同，故本期改用 Trending。星数为 2026-12-21 核实值；Trending 页只可靠抓到 cinetic 的周增，其余周增留空不编。",
+  "risingSource": "https://github.com/trending?since=weekly",
+  "rising": [
+    {
+      "name": "openai/plugins",
+      "url": "https://github.com/openai/plugins",
+      "stars": 12436,
+      "weeklyGain": null,
+      "functionZh": "OpenAI 官方插件仓库，汇集给其智能体产品用的插件。",
+      "reasonZh": "登上 GitHub 近一周 Trending，12 月 18 日仍有提交，官方维护。仓库说明较简略，具体插件的可用范围和授权以各插件目录说明为准，装之前先看清它要哪些权限，不要见插件就全装。",
+      "audience": "在用 OpenAI 智能体产品、想找官方插件的人"
+    },
+    {
+      "name": "shanraisshan/claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "stars": 74427,
+      "weeklyGain": null,
+      "functionZh": "Claude Code 最佳实践合集，从随手写代码过渡到用智能体工程化干活。",
+      "reasonZh": "近一周 Trending 靠前，12 月 20 日仍在更新，7.4 万星说明受众很广。属于经验合集不是官方文档，做法要结合自己的项目验证，别把别人的流程原样搬过来。",
+      "audience": "重度使用 Claude Code、想把工作流规范化的人"
+    },
+    {
+      "name": "Ray-lea/Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "stars": 29095,
+      "weeklyGain": null,
+      "functionZh": "现代化的 Windows 任务管理器，用 Rust 和 GPUI Kit 构建。",
+      "reasonZh": "近一周 Trending 在榜，12 月 20 日仍有提交，维护很活跃，界面和进程、网络历史查看比系统自带更细。项目 10 月才建、还很新，稳定性未经长期验证，系统工具类软件只从官方仓库下载。",
+      "audience": "Windows 用户里嫌自带任务管理器不够用的人"
+    },
+    {
+      "name": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "stars": 6827,
+      "weeklyGain": 3162,
+      "functionZh": "用代码做电影感的发布短片和动态设计，由编程智能体来导演。",
+      "reasonZh": "Trending 页显示一周涨 3162 星，12 月 19 日仍有提交；对做自媒体和产品宣传片的人有启发，思路是让智能体写代码生成动效。成片质量取决于提示词和素材，商用字体、音乐注意授权。",
+      "audience": "做产品宣传、自媒体短片又不想全手动剪辑的人"
+    },
+    {
+      "name": "google-gemini/gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "stars": 7435,
+      "weeklyGain": null,
+      "functionZh": "Google 官方的 Gemini 技能库，覆盖 Gemini API、SDK 和模型/智能体交互。",
+      "reasonZh": "近一周 Trending 在榜，12 月 18 日刚新增技能，官方维护、可信度高。用 Gemini 做开发时值得先翻这里再自己写，技能更新快，引用时注意版本对应。",
+      "audience": "用 Gemini API 做应用和智能体的开发者"
+    }
+  ],
+  "established": [
+    {
+      "name": "microsoft/PowerToys",
+      "url": "https://github.com/microsoft/PowerToys",
+      "stars": 142616,
+      "weeklyGain": null,
+      "functionZh": "微软官方的 Windows 效率工具集，含窗口管理、批量改名、取色等一堆小工具。",
+      "reasonZh": "14 万星，12 月 18 日仍有提交，微软官方维护。功能多但不必全开，按需启用单个模块更稳；个别新模块成熟度不一，重要电脑上先小范围试。",
+      "audience": "Windows 办公用户和想提升桌面效率的人"
+    },
+    {
+      "name": "Stirling-Tools/Stirling-PDF",
+      "url": "https://github.com/Stirling-Tools/Stirling-PDF",
+      "stars": 99325,
+      "weeklyGain": null,
+      "functionZh": "功能很全的 PDF 工具，可自托管，在任何设备上编辑、合并、转换 PDF。",
+      "reasonZh": "近 10 万星，12 月 19 日仍有提交，维护活跃；自托管意味着合同、证件类 PDF 不用传到第三方网站。自托管需要自己维护更新和备份，只用在线版则注意文件隐私。",
+      "audience": "常处理 PDF 又在意文件隐私的办公用户"
+    },
+    {
+      "name": "karakeep-app/karakeep",
+      "url": "https://github.com/karakeep-app/karakeep",
+      "stars": 31334,
+      "weeklyGain": null,
+      "functionZh": "可自托管的收藏工具，链接、笔记、图片都能存，带 AI 自动打标签和全文搜索。",
+      "reasonZh": "3.1 万星，12 月 14 日仍有提交；对刷到好帖随手收藏、之后要检索复用的人很对症。AI 标签需要接模型服务，自托管要自己管数据备份，别把唯一副本只放一处。",
+      "audience": "做对标收藏、资料囤积又怕找不到的人"
+    },
+    {
+      "name": "louislam/uptime-kuma",
+      "url": "https://github.com/louislam/uptime-kuma",
+      "stars": 95758,
+      "weeklyGain": null,
+      "functionZh": "自托管的网站和服务可用性监控工具，带好看的状态页和多渠道告警。",
+      "reasonZh": "9.5 万星，12 月 18 日仍有提交，维护活跃；自己有看板、博客或小服务的人，挂了能第一时间收到通知。监控本身也要跑在一台常开的机器上，别和被监控服务放同一处。",
+      "audience": "有个人网站、看板或自托管服务要盯着的人"
+    },
+    {
+      "name": "hoppscotch/hoppscotch",
+      "url": "https://github.com/hoppscotch/hoppscotch",
+      "stars": 81184,
+      "weeklyGain": null,
+      "functionZh": "开源的 API 开发工具，Postman 的开源替代，有网页、桌面和命令行版。",
+      "reasonZh": "8.1 万星，最近提交在 11 月 27 日，维护节奏比本期其他项目慢一些但仍在更新。调试接口时轻量好用，涉及密钥的请求注意别同步到不信任的云端。",
+      "audience": "做开发、需要频繁调试接口的人"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-18 08:01:14 北京时间",
   "publishedAtIso": "2026-12-18T00:01:14Z",
   "growthWindow": "2026.12.08—2026.12.13（OpenGithubs 周榜实际统计区间，最新一期周榜）；星数为 2026-12-18 核实值，周增为该周榜口径。",
