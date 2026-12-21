@@ -106,7 +106,9 @@ export function WechatArticleCollections({ userId, dongjian = false, prefix, tab
 
     const created = (items: Entry[]) => Math.min(...items.map(item => Date.parse(item.created_at)));
     const grouped = [...byGroup.values()];
-    for (const { articles } of grouped) articles.sort((a, b) => a.position - b.position);
+    for (const { articles } of grouped) articles.sort((a, b) => groupPrefix === shishiPrefix
+      ? (b.position - a.position) || (Date.parse(b.created_at) - Date.parse(a.created_at))
+      : a.position - b.position);
     return grouped.sort((left, right) => {
       {
         const rank = (name: string) => {
@@ -206,7 +208,7 @@ export function WechatArticleCollections({ userId, dongjian = false, prefix, tab
     {!listLoading && entries.length > 0 && !visibleGroups.length && <p className="rounded-xl border border-white/15 p-5 text-sm text-slate-300">{query ? '没有找到匹配的标题，试试其他关键词或切换状态。' : `暂时没有${filter === 'all' ? '' : statusLabels[filter]}的文章，可切换其他状态查看。`}</p>}
     {visibleGroups.map(({ key, name, label: groupLabel, articles, visible }) => {
       const progress = tally(articles);
-      const isExpanded = query ? !searchCollapsed[key] : (expanded[key] ?? groupLabel === '最新一周');
+      const isExpanded = query ? !searchCollapsed[key] : (expanded[key] ?? false);
       return <div key={key} className="overflow-hidden rounded-2xl border border-cyan-700 bg-[#0b1d40]" data-article-group={name}>
         <button type="button" aria-expanded={isExpanded} className="flex w-full items-center gap-3 px-4 py-4 text-left hover:bg-white/5" onClick={() => { if (query) setSearchCollapsed(state => ({ ...state, [key]: !state[key] })); else setExpanded(state => ({ ...state, [key]: !isExpanded })); }}>
           <span className="shrink-0 rounded-full bg-cyan-900 px-2.5 py-1 text-xs text-cyan-100">{groupLabel}</span><span className="min-w-0 flex-1"><span className="flex flex-wrap items-center gap-x-3 gap-y-1"><span className="font-semibold text-white">{name}</span><span className="text-xs text-slate-300">{articles.length} 篇</span></span><span className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-xs"><span className="text-slate-300">未使用 {progress.unused}</span><span className="text-amber-200">待发布 {progress.pending}</span><span className="text-emerald-200">已使用 {progress.used}</span></span></span><ChevronDown className={`shrink-0 size-4 text-slate-200 ${isExpanded ? 'rotate-180' : ''}`} />
