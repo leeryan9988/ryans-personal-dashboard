@@ -430,6 +430,8 @@ function render(){
       dailyByDate.get(date).push(item);
     });
   });
+  // 同一日期组内：数据按制作顺序追加，显示时倒序，最新做的在最上面；以后新上传追加到组末尾也会自动置顶。只改日常组内顺序，其他板块不动。
+  dailyByDate.forEach(items => items.reverse());
   const dailyDates = [...dailyByDate.keys()].sort((a,b) => a < b ? 1 : a > b ? -1 : 0);
   const weeklyAll = dailyDates.flatMap(date => dailyByDate.get(date));
   const weeklyEl = groupEl('group', '日常', '日常', weeklyAll, false, 'board-weekly');
