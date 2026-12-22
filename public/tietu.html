@@ -419,49 +419,46 @@ function render(){
   });
   const c = document.getElementById('content');
   c.innerHTML = '';
-  // 三大板块顺序：备用 / 历史使用版本 / 日常。条目始终留在所属板块，只按该板块状态筛选显示。
+  // 板块顺序：日常最上面，其后备用 / 历史使用版本 / 课本插图 / 高清图。条目始终留在所属板块，只按该板块状态筛选显示。
+  // 日常板块：按日期分组，最新日期在最上面，日期组默认折叠；新条目按其日期自动落组。
+  const dailyByDate = new Map();
+  (data.days||[]).forEach(day => {
+    (day.items||[]).forEach(item => {
+      const date = item.date || day.date;
+      if (!date) return;
+      if (!dailyByDate.has(date)) dailyByDate.set(date, []);
+      dailyByDate.get(date).push(item);
+    });
+  });
+  const dailyDates = [...dailyByDate.keys()].sort((a,b) => a < b ? 1 : a > b ? -1 : 0);
+  const weeklyAll = dailyDates.flatMap(date => dailyByDate.get(date));
+  const weeklyEl = groupEl('group', '日常', '日常', weeklyAll, false, 'board-weekly');
+  weeklyEl.appendChild(boardFilterBar('weekly', weeklyAll));
+  const daySubs = document.createElement('div'); daySubs.className = 'subgroups';
+  let weeklyShown = 0;
+  dailyDates.forEach(date => {
+    const items = dailyByDate.get(date);
+    const list = items.filter(i => match(i, 'weekly'));
+    if (!list.length) return;
+    weeklyShown += list.length;
+    const dayEl = groupEl('subgroup', '每天', fmtDate(date), items, !!keyword, 'day-'+date);
+    dayEl.appendChild(cardsWrap(items, list));
+    daySubs.appendChild(dayEl);
+  });
+  if (!weeklyAll.length) {
+    const e = document.createElement('div'); e.className = 'board-empty';
+    e.textContent = '暂无日常贴图，新做的会按日期出现在这里';
+    weeklyEl.appendChild(e);
+  } else if (!weeklyShown) {
+    const e = document.createElement('div'); e.className = 'board-empty';
+    e.textContent = '这个板块里没有符合条件的内容';
+    weeklyEl.appendChild(e);
+  } else weeklyEl.appendChild(daySubs);
+  c.appendChild(weeklyEl);
   c.appendChild(boardWithColumnGroups('reserve', '备用', '备用', data.reserve||[], gi => '备用' + (gi+1) + '组'));
   c.appendChild(boardWithColumnGroups('history', '历史', '历史使用版本', data.history||[], gi => '第' + (gi+1) + '组'));
   c.appendChild(boardSimple('textbook', '课本', '课本插图', data.textbook||[]));
   c.appendChild(boardWithColumnGroups('gaoqing', '高清', '高清图', data.gaoqing||[], gi => '第' + (gi+1) + '组'));
-  // 日常板块（每周做的都放这里）：周小组 > 每天小组 > 5个主题
-  const weeklyAll = (data.days||[]).flatMap(d => d.items||[]);
-  const weeklyEl = groupEl('group', '日常', '日常', weeklyAll, false, 'board-weekly');
-  weeklyEl.appendChild(boardFilterBar('weekly', weeklyAll));
-  const weeks = new Map();
-  (data.days||[]).slice().sort((a,b)=>a.date<b.date?-1:1).forEach(day => {
-    const k = weekKey(day.date);
-    if (!weeks.has(k)) weeks.set(k, []);
-    weeks.get(k).push(day);
-  });
-  const now = new Date(); const todayKey = weekKey(now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0'));
-  const weekSubs = document.createElement('div'); weekSubs.className = 'subgroups';
-  let weeklyShown = 0;
-  weeks.forEach((days, k) => {
-    const weekAll = days.flatMap(d => d.items||[]);
-    const dayShown = days.map(d => (d.items||[]).filter(i => match(i, 'weekly')));
-    if (!dayShown.some(l => l.length)) return;
-    weeklyShown += dayShown.reduce((n,l)=>n+l.length,0);
-    const first = parseDate(days[0].date), last = parseDate(days[days.length-1].date);
-    const title = (k === todayKey ? '本周 ' : '当周 ') + fmtMD(first) + '–' + fmtMD(last);
-    const weekEl = groupEl('subgroup', '按周', title, weekAll, !!keyword, 'week-'+k);
-    const daySubs = document.createElement('div'); daySubs.className = 'subgroups';
-    days.forEach((day, di) => {
-      const list = dayShown[di];
-      if (!list.length) return;
-      const dayEl = groupEl('subgroup', '每天', fmtDate(day.date), day.items||[], !!keyword, 'day-'+day.date);
-      dayEl.appendChild(cardsWrap(day.items||[], list));
-      daySubs.appendChild(dayEl);
-    });
-    weekEl.appendChild(daySubs);
-    weekSubs.appendChild(weekEl);
-  });
-  if (!weeklyShown) {
-    const e = document.createElement('div'); e.className = 'board-empty';
-    e.textContent = '这个板块里没有符合条件的内容';
-    weeklyEl.appendChild(e);
-  } else weeklyEl.appendChild(weekSubs);
-  c.appendChild(weeklyEl);
 }
 document.getElementById('search').addEventListener('input', e => {
   keyword = e.target.value.trim().toLowerCase();
