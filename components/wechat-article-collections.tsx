@@ -23,6 +23,16 @@ const usageColumns = 'usage_status,used_on,publish_account,publish_url,usage_not
 const statusLabels: Record<UsageStatus, string> = { unused: '未使用', pending: '待发布', used: '已使用' };
 const statusColors: Record<UsageStatus, string> = { unused: 'border-slate-500/50 bg-slate-800 text-slate-200', pending: 'border-amber-500/50 bg-amber-950 text-amber-200', used: 'border-emerald-500/50 bg-emerald-950 text-emerald-200' };
 function beijingToday() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+function beijingDateKey(iso: string) {
+  const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(iso));
+  const get = (type: string) => parts.find(part => part.type === type)?.value ?? '';
+  return `${get('year')}-${get('month')}-${get('day')}`;
+}
+function beijingDateLabel(dateKey: string) {
+  const [year, month, day] = dateKey.split('-').map(Number);
+  const weekday = '日一二三四五六'[new Date(Date.UTC(year, month - 1, day)).getUTCDay()];
+  return `${year}年${month}月${day}日 周${weekday}`;
+}
 function draftOf(entry: Entry): UsageDraft { return { usage_status: entry.usage_status, used_on: entry.used_on, publish_account: entry.publish_account, publish_url: entry.publish_url, usage_note: entry.usage_note }; }
 function tally(items: Entry[]) { return items.reduce((counts, entry) => { counts[entry.usage_status]++; return counts; }, { unused: 0, pending: 0, used: 0 }); }
 
@@ -91,8 +101,11 @@ export function WechatArticleCollections({ userId, dongjian = false, prefix, tab
   }, [userId, table, dongjian, prefix, refresh]);
   const groups = useMemo(() => {
     const byGroup = new Map<string, ArticleGroup>();
+    const isShishi = groupPrefix === shishiPrefix;
     for (const entry of entries) {
-      const key = `${entry.source}:${entry.group_name}`;
+      // 时事新闻按入库日期（北京时间）分组，新文章自动落到当天日期组，不依赖 group_name 里的月份。
+      const dateKey = isShishi ? beijingDateKey(entry.created_at) : '';
+      const key = isShishi ? `${entry.source}:shishi-date:${dateKey}` : `${entry.source}:${entry.group_name}`;
       const existing = byGroup.get(key);
       if (existing) {
         existing.articles.push(entry);
@@ -100,15 +113,18 @@ export function WechatArticleCollections({ userId, dongjian = false, prefix, tab
       }
 
       const groupLabel = label;
-      const name = groupPrefix ? entry.group_name.slice(groupPrefix.length) : entry.group_name;
+      const name = isShishi ? beijingDateLabel(dateKey) : (groupPrefix ? entry.group_name.slice(groupPrefix.length) : entry.group_name);
       byGroup.set(key, { key, name, label: groupLabel, articles: [entry] });
     }
 
     const created = (items: Entry[]) => Math.min(...items.map(item => Date.parse(item.created_at)));
     const grouped = [...byGroup.values()];
     for (const { articles } of grouped) articles.sort((a, b) => groupPrefix === shishiPrefix
-      ? (b.position - a.position) || (Date.parse(b.created_at) - Date.parse(a.created_at))
+      ? (Date.parse(b.created_at) - Date.parse(a.created_at)) || (b.position - a.position)
       : a.position - b.position);
+    if (groupPrefix === shishiPrefix) {
+      return grouped.sort((left, right) => right.key.localeCompare(left.key));
+    }
     return grouped.sort((left, right) => {
       {
         const rank = (name: string) => {
