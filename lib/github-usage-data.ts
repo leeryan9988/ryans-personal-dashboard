@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-23 08:04:07 北京时间",
+  "publishedAtIso": "2026-12-23T00:04:07Z",
+  "growthWindow": "OpenGithubs 周榜 2026.12.15—2026.12.20 与 GitHub Trending 近一周榜（2026-12-23 核查）合并筛选，优先自媒体、副业、工作提效和 AI 使用方向。freefall、cursor/plugins、ACE-Music-V1-Flash 的周增取 OpenGithubs 周榜；mattpocock/skills 与 fastrepl/anarlog 在 Trending 近一周榜在榜，但未可靠抓到周增数字，留空不编。星数为 2026-12-23 核实值。",
+  "risingSource": "https://github.com/OpenGithubs/github-weekly-rank",
+  "rising": [
+    {
+      "name": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "stars": 40170,
+      "weeklyGain": 27283,
+      "functionZh": "macOS 语音加屏幕智能体，说话就能让它看屏幕、点界面，可接不同模型。",
+      "reasonZh": "OpenGithubs 周榜第 1 名，周增 27283，12 月 23 日仓库仍在更新。做自媒体时可试着让它批量打开后台、整理素材页面，但它是 12 月 15 日才建的新项目、未解决议题很多，又要屏幕和操作权限；只在测试环境试，不要把支付、账号安全这类敏感操作交给它，Windows 用户还要注意它主打 macOS。",
+      "audience": "用 Mac、想试语音操控电脑做日常提效的人"
+    },
+    {
+      "name": "cursor/plugins",
+      "url": "https://github.com/cursor/plugins",
+      "stars": 27164,
+      "weeklyGain": 2792,
+      "functionZh": "Cursor 官方插件规范和官方插件仓库。",
+      "reasonZh": "OpenGithubs 周榜在榜、周增 2792，12 月 22 日仍在更新，官方维护。用 AI 写看板、贴图排版脚本或副业小工具时，先看官方插件怎么接，比来路不明的第三方插件稳；装之前仍要看清每个插件要的权限和会不会把代码发到外部服务。",
+      "audience": "在用 Cursor 写代码、做自媒体工具或副业项目的人"
+    },
+    {
+      "name": "ACE-Music/ACE-Music-V1-Flash",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "stars": 7655,
+      "weeklyGain": 2746,
+      "functionZh": "在本机用文字生成整首歌的开源音乐模型，支持 MLX、PyTorch/vLLM 等运行方式。",
+      "reasonZh": "OpenGithubs 周榜在榜、周增 2746，12 月 23 日仍在更新。短视频缺配乐时可先本地生成小样试听、降一点找素材的时间；但项目 12 月 11 日才建、还很新，对电脑性能有要求，生成音乐的商用授权和平台版权规则要先核对，别直接拿去变现发布。",
+      "audience": "做短视频、想本地试 AI 配乐的自媒体作者"
+    },
+    {
+      "name": "mattpocock/skills",
+      "url": "https://github.com/mattpocock/skills",
+      "stars": 355436,
+      "weeklyGain": null,
+      "functionZh": "工程师 Matt Pocock 从自己 .agents 目录整理出的智能体技能合集。",
+      "reasonZh": "登上 GitHub 近一周 Trending，12 月 22 日仍在更新，星数很高。里面把常用的智能体干活方法做成可复用技能，适合借鉴来给公众号、贴图这类重复流程定规矩；这是个人经验合集不是官方标准，套用前先在自己的小任务上验证，别整包照搬。",
+      "audience": "重度用 AI 智能体、想把重复工作流程化的人"
+    },
+    {
+      "name": "fastrepl/anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "stars": 13250,
+      "weeklyGain": null,
+      "functionZh": "开源、本地优先的 AI 会议记事本，不用机器人进会，数据存本地 SQLite，自带模型密钥。",
+      "reasonZh": "登上 GitHub 近一周 Trending，12 月 23 日仍在更新。开会、访谈、复盘时记要点能省整理时间，本地存数据对隐私友好；录音前要先取得对方同意，中文转写和总结质量要自己实测，重要纪要别只靠 AI 版本。",
+      "audience": "常开会或做访谈、又在意记录隐私的人"
+    }
+  ],
+  "established": [
+    {
+      "name": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "stars": 214996,
+      "weeklyGain": null,
+      "functionZh": "可视化工作流自动化平台，自带 AI 能力，官方称有 400 多个集成，可自托管或用云版。",
+      "reasonZh": "21 万多星，12 月 22 日仍在更新，维护很活跃。把热搜收集、表格整理、通知提醒这类重复活串成自动流程，是副业和自媒体降本的常用路子；注意它用的是 fair-code 许可、不是完全宽松的开源许可，商用前看清条款，自托管时账号密钥也要妥善保管。",
+      "audience": "想把重复办公和自媒体流程自动化的个人和小团队"
+    },
+    {
+      "name": "langgenius/dify",
+      "url": "https://github.com/langgenius/dify",
+      "stars": 163554,
+      "weeklyGain": null,
+      "functionZh": "搭建智能体工作流和 RAG 知识库应用的平台，支持多种模型和工具，可云端或自托管部署。",
+      "reasonZh": "16 万多星，12 月 23 日仍在更新。把对标收藏、选题库做成能问答的知识库，或给副业做客服、文案助手，都能先在这里搭原型；模型接口费用和自托管的服务器成本要先算清，知识库里别放不该外传的私人资料。",
+      "audience": "想做 AI 知识库、智能体应用或副业 AI 服务的人"
+    },
+    {
+      "name": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "stars": 152555,
+      "weeklyGain": null,
+      "functionZh": "模块化扩散模型图形界面，用节点连线的方式搭 AI 生图和视频工作流。",
+      "reasonZh": "15 万多星，12 月 22 日仍在更新，是本地 AI 生图的主流工具之一。适合给小红书封面、短视频画面做草稿和风格实验；但公众号和贴图配图仍应优先真实照片，不要拿生成图冒充新闻图。本地跑对显卡要求高，模型和插件的授权也要逐个看。",
+      "audience": "做图文和短视频、想本地实验 AI 画面的人"
+    },
+    {
+      "name": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "stars": 80981,
+      "weeklyGain": null,
+      "functionZh": "用 React 代码程序化制作视频的框架。",
+      "reasonZh": "8 万多星，12 月 22 日仍在更新。数据榜单、字卡、批量口播视频这类版式固定的内容，用代码生成能大幅省重复剪辑时间，适合自媒体批量出片；需要会一点前端代码，商用和团队使用前要核对它的许可条款。",
+      "audience": "想批量做版式固定短视频的自媒体作者和开发者"
+    },
+    {
+      "name": "immich-app/immich",
+      "url": "https://github.com/immich-app/immich",
+      "stars": 123614,
+      "weeklyGain": null,
+      "functionZh": "高性能自托管照片和视频管理工具，可当自己的云相册用。",
+      "reasonZh": "12 万多星，12 月 23 日仍在更新。贴图和公众号素材图越来越多时，用它把照片视频集中备份、按时间地点找图，比散在各个文件夹里好管；自托管要自己准备存储和备份，确认备份完整之前不要删手机和电脑里的原图。",
+      "audience": "素材照片视频多、想自建相册和备份的人"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-21 08:03:07 北京时间",
   "publishedAtIso": "2026-12-21T00:03:07Z",
   "growthWindow": "GitHub Trending 近一周榜（2026-12-21 核查）；OpenGithubs 周榜最新一期仍为 2026.12.08—2026.12.13、与上期相同，故本期改用 Trending。星数为 2026-12-21 核实值；Trending 页只可靠抓到 cinetic 的周增，其余周增留空不编。",
