@@ -169,8 +169,6 @@ async function importHandoffKey(encoded: string) {
 type HandoffPayload = {
   v?: number;
   token_hash?: string;
-  access_token?: string;
-  refresh_token?: string;
 };
 
 async function encryptHandoffPayload(payload: HandoffPayload, encodedKey: string) {
@@ -577,18 +575,25 @@ export default function DashboardApp() {
           .maybeSingle();
         if (stopped || !data?.encrypted_session) return;
         const payload = await decryptHandoffPayload(data.encrypted_session, handoff.key);
-        // v2：用一次性凭证建立电脑自己的独立 session，不与手机共享 refresh token。
-        const { error } = payload.token_hash
-          ? await client.auth.verifyOtp({ type: 'magiclink', token_hash: payload.token_hash })
-          : await client.auth.setSession({
-              access_token: payload.access_token ?? '',
-              refresh_token: payload.refresh_token ?? '',
-            });
+        // v2：只用一次性凭证建立电脑自己的独立 session，不与手机共享 refresh token。
+        // 没有 token_hash 说明是旧版共享 session 数据，直接作废，避免两台设备互相踢下线。
+        if (!payload.token_hash) {
+          console.error('[login-handoff] 收到无 token_hash 的旧版共享 session 数据，已作废，请重新发送登录链接。');
+          window.localStorage.removeItem('ryan-login-handoff');
+          if (!stopped) setAuthMessage('跨设备登录信息无效，请重新发送登录链接。');
+          return;
+        }
+        const { error } = await client.auth.verifyOtp({
+          type: 'magiclink',
+          token_hash: payload.token_hash,
+        });
         if (error) throw error;
+        console.info('[login-handoff] v2 独立凭证登录成功（verifyOtp magiclink）。');
         window.localStorage.removeItem('ryan-login-handoff');
         setAuthMessage('手机验证成功，电脑已登录。');
         await client.from('session_handoffs').delete().eq('id', handoff.id);
-      } catch {
+      } catch (err) {
+        console.error('[login-handoff] 电脑端登录失败：', err instanceof Error ? err.message : err);
         if (!stopped) setAuthMessage('跨设备登录信息无效，请重新发送登录链接。');
       } finally {
         checking = false;
@@ -612,27 +617,36 @@ export default function DashboardApp() {
     publishedHandoffRef.current = id;
     const publish = async () => {
       try {
-        // 优先让后台为电脑单独签发一次性凭证；函数未部署或失败时回退旧的共享 session 逻辑。
+        // 让后台为电脑单独签发一次性凭证。失败就明确报错让用户重发链接，
+        // 绝不回退成复制手机 session——共享 refresh token 会让两台设备互相踢下线。
         const { data: handoffData, error: handoffError } = await client.functions.invoke(
           'session-handoff',
           { body: { handoff_id: id } },
         );
-        const payload: HandoffPayload =
-          !handoffError && handoffData?.token_hash
-            ? { v: 2, token_hash: handoffData.token_hash as string }
-            : { access_token: session.access_token, refresh_token: session.refresh_token };
+        if (handoffError || !handoffData?.token_hash) {
+          console.error(
+            '[login-handoff] session-handoff 未签发独立凭证：',
+            handoffError ? handoffError.message : '响应缺少 token_hash',
+          );
+          publishedHandoffRef.current = null;
+          setAuthMessage('手机验证成功，但为电脑签发独立登录凭证失败，请回到电脑重新发送登录链接。');
+          return;
+        }
+        const payload: HandoffPayload = { v: 2, token_hash: handoffData.token_hash as string };
         const encrypted = await encryptHandoffPayload(payload, key);
         const { error } = await client
           .from('session_handoffs')
           .update({ encrypted_session: encrypted, approved_at: new Date().toISOString() })
           .eq('id', id);
         if (error) throw error;
+        console.info('[login-handoff] v2 独立凭证已同步给电脑。');
         setAuthMessage('手机验证成功，电脑正在自动登录。');
         const cleanUrl = new URL(window.location.href);
         cleanUrl.searchParams.delete('handoff');
         cleanUrl.searchParams.delete('handoff_key');
         window.history.replaceState({}, '', cleanUrl.toString());
-      } catch {
+      } catch (err) {
+        console.error('[login-handoff] 同步独立凭证到电脑失败：', err instanceof Error ? err.message : err);
         publishedHandoffRef.current = null;
         setAuthMessage('手机验证成功，但同步到电脑失败，请重新尝试。');
       }
@@ -717,7 +731,8 @@ export default function DashboardApp() {
     if (!client || !email) return;
     setAuthMessage('正在发送…');
     const handoff = createHandoff();
-    const expiresAt = new Date(Date.now() + 10 * 60 * 1000).toISOString();
+    // 留 1 分钟余量：RLS 策略要求 expires_at <= 服务器 now()+10 分钟，客户端时钟稍快就会被拒。
+    const expiresAt = new Date(Date.now() + 9 * 60 * 1000).toISOString();
     const { error: rowError } = await client
       .from('session_handoffs')
       .insert({ id: handoff.id, expires_at: expiresAt });
