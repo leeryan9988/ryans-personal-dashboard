@@ -537,31 +537,30 @@ export default function DashboardApp() {
   useEffect(() => {
     const client = getSupabase();
     if (!client) return;
-    // 登录诊断日志（不含任何 token）：掉登录时可从 localStorage 的
-    // ryan-auth-log 看最后一次事件是 SIGNED_OUT、TOKEN_REFRESHED 还是刷新失败。
-    const logAuth = (event: string, hasSession: boolean, detail?: string) => {
+    // 登录诊断日志（不含 token）：再掉时看 ryan-auth-log 最后事件区分吊销/换环境/假掉。
+    const logAuth = (event: string, sess: Session | null, detail?: string) => {
       try {
         const key = 'ryan-auth-log';
         const prev = JSON.parse(window.localStorage.getItem(key) ?? '[]') as unknown[];
-        prev.push({ at: new Date().toISOString(), event, hasSession, detail: detail ?? null });
-        window.localStorage.setItem(key, JSON.stringify(prev.slice(-30)));
+        let sid: string | null = null;
+        if (sess?.access_token) {
+          try { sid = String(JSON.parse(atob(sess.access_token.split('.')[1])).session_id ?? '').slice(0, 8); } catch { /* ignore */ }
+        }
+        prev.push({ at: new Date().toISOString(), event, hasSession: Boolean(sess), sid, expires_at: sess?.expires_at ?? null, origin: window.location.origin, detail: detail ?? null });
+        window.localStorage.setItem(key, JSON.stringify(prev.slice(-100)));
       } catch { /* 日志失败不影响登录 */ }
     };
-    void client.auth.getSession().then(async ({ data, error }) => {
-      logAuth('getSession', Boolean(data.session), error?.message);
-      if (!data.session) {
-        // 本地有残留凭证但 access token 已过期时，主动刷新一次再判定未登录，
-        // 避免把“还没刷新完”误报成掉登录。
-        const { data: refreshed, error: refreshError } = await client.auth.refreshSession();
-        logAuth('refreshSession', Boolean(refreshed.session), refreshError?.message);
-        setSession(refreshed.session ?? null);
-      } else {
-        setSession(data.session);
-      }
+    let signedIn = false;
+    void client.auth.getSession().then(({ data, error }) => {
+      logAuth('getSession', data.session, error ? `${error.code ?? ''} ${error.message}` : undefined);
+      // epoch 保护：交接 verifyOtp 已登录时，后到的 null 不许覆盖。
+      if (data.session || !signedIn) setSession(data.session);
       setAuthReady(true);
     });
     const { data } = client.auth.onAuthStateChange((event, next) => {
-      logAuth(event, Boolean(next));
+      logAuth(event, next);
+      if (next) signedIn = true;
+      if (event === 'SIGNED_OUT') signedIn = false;
       setSession(next);
       setAuthReady(true);
     });
