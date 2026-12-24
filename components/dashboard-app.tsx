@@ -537,11 +537,31 @@ export default function DashboardApp() {
   useEffect(() => {
     const client = getSupabase();
     if (!client) return;
-    void client.auth.getSession().then(({ data }) => {
-      setSession(data.session);
+    // 登录诊断日志（不含任何 token）：掉登录时可从 localStorage 的
+    // ryan-auth-log 看最后一次事件是 SIGNED_OUT、TOKEN_REFRESHED 还是刷新失败。
+    const logAuth = (event: string, hasSession: boolean, detail?: string) => {
+      try {
+        const key = 'ryan-auth-log';
+        const prev = JSON.parse(window.localStorage.getItem(key) ?? '[]') as unknown[];
+        prev.push({ at: new Date().toISOString(), event, hasSession, detail: detail ?? null });
+        window.localStorage.setItem(key, JSON.stringify(prev.slice(-30)));
+      } catch { /* 日志失败不影响登录 */ }
+    };
+    void client.auth.getSession().then(async ({ data, error }) => {
+      logAuth('getSession', Boolean(data.session), error?.message);
+      if (!data.session) {
+        // 本地有残留凭证但 access token 已过期时，主动刷新一次再判定未登录，
+        // 避免把“还没刷新完”误报成掉登录。
+        const { data: refreshed, error: refreshError } = await client.auth.refreshSession();
+        logAuth('refreshSession', Boolean(refreshed.session), refreshError?.message);
+        setSession(refreshed.session ?? null);
+      } else {
+        setSession(data.session);
+      }
       setAuthReady(true);
     });
-    const { data } = client.auth.onAuthStateChange((_event, next) => {
+    const { data } = client.auth.onAuthStateChange((event, next) => {
+      logAuth(event, Boolean(next));
       setSession(next);
       setAuthReady(true);
     });
