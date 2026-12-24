@@ -15,10 +15,10 @@
 
 ## 本次修复
 1. `lib/supabase.ts`：固定 storageKey（与旧默认值相同，已登录设备不掉线）。
-2. `components/dashboard-app.tsx`：getSession 无会话时主动 refreshSession 一次再判定；
-   登录事件写入 localStorage `ryan-auth-log`（不含 token），再掉可查最后事件。
-3. 导入页改只读会话：只读 localStorage、不刷新、不删除凭证，
-   刷新只由看板主页面做，避免多标签页轮换冲突。以后新导入页照此模板。
+2. `components/dashboard-app.tsx`：auth 状态单源+epoch 保护（后到的 null 不覆盖刚登录状态）；
+   登录事件写入 localStorage `ryan-auth-log`（含 session_id 前缀/过期时间，不含 token），再掉可查最后事件。
+3. 导入页直读 access_token、绝不刷新凭证（getSession 过期时会刷新，
+   新 token 没落回共享存储会触发复用检测吊销整族）；过期就提示先开看板主页。以后新导入页照此模板。
 4. 新增服务端导入 `supabase/functions/muse-import`：Muse 带密钥头直接写库，
    同步不再依赖云浏览器登录态；只允许时事新闻/洞见分组，
    更新不改 usage_status，新文章一律 unused。
