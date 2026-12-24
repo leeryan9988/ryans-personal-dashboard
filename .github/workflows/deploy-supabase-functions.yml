@@ -1,0 +1,32 @@
+name: Deploy Supabase Edge Functions
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'supabase/functions/**'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      MUSE_IMPORT_SECRET: ${{ secrets.MUSE_IMPORT_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Skip when secrets are not configured
+        if: env.SUPABASE_ACCESS_TOKEN == ''
+        run: echo "::notice::SUPABASE_ACCESS_TOKEN secret not set; skipping Edge Function deploy. See docs/login-drop-fix.md"
+      - uses: supabase/setup-cli@v1
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        with:
+          version: latest
+      - name: Deploy functions
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: |
+          supabase functions deploy session-handoff --project-ref logkdsuqbachhueraqjm --no-verify-jwt
+          supabase functions deploy muse-import --project-ref logkdsuqbachhueraqjm --no-verify-jwt
+      - name: Set muse-import secret
+        if: env.SUPABASE_ACCESS_TOKEN != '' && env.MUSE_IMPORT_SECRET != ''
+        run: supabase secrets set MUSE_IMPORT_SECRET="$MUSE_IMPORT_SECRET" --project-ref logkdsuqbachhueraqjm
