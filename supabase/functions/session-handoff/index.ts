@@ -72,18 +72,18 @@ Deno.serve(async (request) => {
   if (new Date(handoff.expires_at).getTime() <= Date.now()) {
     return json({ error: 'Handoff expired' }, 410);
   }
-  if (handoff.encrypted_session || handoff.approved_at) {
-    return json({ error: 'Handoff already used' }, 409);
+  if (handoff.encrypted_session) {
+    // 幂等：凭证已发布，重复调用直接成功，不再误报签发失败。
+    return json({ ok: true, already_published: true });
   }
-
-  // 原子认领：同一交接只能被批准一次。
+  // approved_at 已置但 encrypted_session 为空 = 上次签发后未送达，
+  // 允许同一已认证用户重新签发（新 magic link 会使未送达的旧凭证失效）。
   const now = new Date().toISOString();
   const { data: claimed, error: claimError } = await admin
     .from('session_handoffs')
     .update({ approved_at: now })
     .eq('id', handoffId)
     .is('encrypted_session', null)
-    .is('approved_at', null)
     .gt('expires_at', now)
     .select('id')
     .maybeSingle();
