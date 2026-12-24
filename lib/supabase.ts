@@ -16,7 +16,14 @@ let browserClient: SupabaseClient | null = null;
 export function getSupabase(): SupabaseClient | null {
   if (!isCloudConfigured) return null;
   browserClient ??= createClient(supabaseUrl, supabaseAnonKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+    auth: {
+      persistSession: true,
+      autoRefreshToken: true,
+      detectSessionInUrl: true,
+      // 固定 storageKey（与旧默认值相同，不会让已登录设备掉线），
+      // 导入页等其他页面必须共用同一 key 才能读到同一份登录态。
+      storageKey: 'sb-logkdsuqbachhueraqjm-auth-token',
+    },
   });
   return browserClient;
 }
