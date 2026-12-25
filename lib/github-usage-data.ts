@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-25 08:01:28 北京时间",
+  "publishedAtIso": "2026-12-25T00:01:28Z",
+  "growthWindow": "OpenGithubs 周榜 2026.12.15—2026.12.20（截至 2026-12-25 核查仍为最新一期）与 GitHub Trending 近一周榜（2026-12-25 核查）合并筛选，优先自媒体、副业、工作提效和 AI 使用方向。saadkamal/opensky、magnitudedev/magnitude 的周增取 OpenGithubs 周榜；kalil0321/reverse-api-engineer、sickn33/agentic-awesome-skills 的周增取 Trending 近一周榜口径；PopostAI/popost 在近一周榜单在榜，但未可靠抓到周增数字，留空不编。星数为 2026-12-25 核实值。",
+  "risingSource": "https://github.com/OpenGithubs/github-weekly-rank",
+  "rising": [
+    {
+      "name": "PopostAI/popost",
+      "url": "https://github.com/PopostAI/popost",
+      "stars": 10585,
+      "weeklyGain": null,
+      "functionZh": "用 AI 智能体把 TikTok、Instagram、YouTube 等平台的爆款视频和图文链接，转成可编辑的复刻项目，带 200 多个模板，可本地免费运行。",
+      "reasonZh": "近一周榜单在榜，12 月 24 日仓库仍有更新活动。做小红书、贴图和短视频时，适合拆对标帖的版式和节奏、把灵感快速做成自己的草稿；注意只能借结构和打法，原文案、原图和原视频不要照搬，发布前要换成自己的内容并核对平台规则。",
+      "audience": "做图文和短视频、想拆对标并快速做草稿的自媒体作者"
+    },
+    {
+      "name": "saadkamal/opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "stars": 8144,
+      "weeklyGain": 3351,
+      "functionZh": "跨 macOS、Windows、Linux 的桌面语音智能体，可用 ChatGPT、Gemini Live 语音或文字操控电脑，也可接 Ollama、Whisper 离线运行。",
+      "reasonZh": "OpenGithubs 周榜在榜、周增 3351，12 月 24 日仓库仍有更新活动。比只支持 Mac 的同类工具更适合 Windows 日常提效，可试着语音打开页面、整理素材；但项目 12 月中旬才建、未解决议题不少，又需要屏幕和操作权限，只在测试环境试，支付和账号安全操作不要交给它。",
+      "audience": "想在 Windows 上试语音操控电脑做日常提效的人"
+    },
+    {
+      "name": "magnitudedev/magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "stars": 24983,
+      "weeklyGain": 3549,
+      "functionZh": "开源本地推理引擎，把模型分散放到显卡、内存和固态硬盘上，让普通 Mac 和 PC 也能跑大模型。",
+      "reasonZh": "OpenGithubs 周榜在榜、周增 3549，12 月 24 日仓库仍有更新活动。想在本地试 AI 写作、整理素材又不想一直付接口费的人可以关注；实际速度很看电脑配置，模型越大越吃内存和硬盘，下载模型前先核对授权和体积，别指望老电脑跑出云端大模型的效果。",
+      "audience": "想本地跑大模型、降低 AI 使用成本的人"
+    },
+    {
+      "name": "kalil0321/reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "stars": 9954,
+      "weeklyGain": 2748,
+      "functionZh": "把网站逆向成带类型的 API 客户端，可配合 Claude Code、Codex、Cursor、OpenCode 使用。",
+      "reasonZh": "GitHub Trending 近一周榜在榜、周增约 2748，12 月 24 日仓库仍有更新活动。做副业工具或整理公开数据时，把网页操作变成可复用接口能省很多重复点击；只能用在自己有权访问的数据上，遵守目标网站条款和频率限制，登录态和密钥不要写进代码或外传。",
+      "audience": "做副业小工具、想把网页数据整理自动化的开发者"
+    },
+    {
+      "name": "sickn33/agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "stars": 54911,
+      "weeklyGain": 2983,
+      "functionZh": "面向 Claude Code、Codex、Cursor、Gemini CLI 的智能体技能合集，官方称有 3946 多个可复用技能，带本地目录发现和计划预览。",
+      "reasonZh": "GitHub Trending 近一周榜在榜、周增约 2983，12 月 24 日仓库仍有更新活动。找自媒体、办公类现成技能时可当目录翻，省自己从零写流程的时间；但技能包是供应链风险高发区，装任何一个前都要核对作者、审源码和安装脚本，不看星数和榜单直接装，更不要整包全装。",
+      "audience": "重度用 AI 智能体、想找现成技能但愿意先审计的人"
+    }
+  ],
+  "established": [
+    {
+      "name": "harry0703/MoneyPrinterTurbo",
+      "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+      "stars": 150702,
+      "weeklyGain": null,
+      "functionZh": "利用 AI 大模型和自动化工作流，根据主题或关键词一键生成带配音字幕的高清短视频。",
+      "reasonZh": "15 万多星，12 月 24 日仓库仍有更新活动，是 AI 短视频流水线的代表项目。适合批量试选题、做口播类短视频草稿，降副业试错成本；素材、配音和背景音乐的授权要逐项核对，生成内容也要人工审一遍再发，别把批量生成当成保证有播放。",
+      "audience": "想批量试短视频选题的自媒体和副业作者"
+    },
+    {
+      "name": "openai/whisper",
+      "url": "https://github.com/openai/whisper",
+      "stars": 115483,
+      "weeklyGain": null,
+      "functionZh": "OpenAI 开源的语音识别模型，可把音频和视频里的话转成文字。",
+      "reasonZh": "11 万多星，12 月 24 日仓库仍有更新活动。给短视频加字幕、把访谈和直播录音转成文案素材、整理会议记录都能用，是自媒体和办公的刚需工具；模型越大转写越准但越吃电脑性能，中文专有名词和人名转完要人工校对。",
+      "audience": "做视频字幕、访谈整理和会议记录的人"
+    },
+    {
+      "name": "browser-use/browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "stars": 124284,
+      "weeklyGain": null,
+      "functionZh": "给 AI 智能体用的浏览器基础设施，让智能体能打开网页、点击和填写，带 MCP 等接入方式。",
+      "reasonZh": "12 万多星，12 月 24 日仓库仍有更新活动。做选题调研、对标收集、后台数据整理这类重复网页活时值得了解；只能在自己有权操作的账号和页面上用，遵守平台规则，不要用它绕过平台对自动化访问的限制，敏感账号操作仍应人工确认。",
+      "audience": "想把重复网页调研和整理交给智能体的人"
+    },
+    {
+      "name": "unclecode/crawl4ai",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "stars": 89383,
+      "weeklyGain": null,
+      "functionZh": "面向 AI 智能体的开源网页抓取和提取工具，把网页内容整理成适合大模型读取的格式，可自托管。",
+      "reasonZh": "8 万多星，12 月 24 日仓库仍有更新活动。收集对标文章、热搜资料、竞品页面时，把网页干净地转成文本能省大量复制粘贴；抓取要遵守目标网站条款和频率限制，只抓自己有权使用的内容，云版和自托管版的费用与数据去向先看清。",
+      "audience": "做内容调研、资料收集和知识库的人"
+    },
+    {
+      "name": "open-webui/open-webui",
+      "url": "https://github.com/open-webui/open-webui",
+      "stars": 161978,
+      "weeklyGain": null,
+      "functionZh": "友好的 AI 对话界面，支持 Ollama 本地模型和 OpenAI 等接口，可自托管。",
+      "reasonZh": "16 万多星，12 月 24 日仓库仍有更新活动。把本地模型和多个接口收进一个界面，日常写作、整理选题、试不同模型都方便，也适合给副业做内部 AI 工具；自托管要自己管账号和访问权限，不要把带密钥的服务直接暴露到公网。",
+      "audience": "想自建 AI 对话入口、统一管理多个模型的人"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-23 08:04:07 北京时间",
   "publishedAtIso": "2026-12-23T00:04:07Z",
   "growthWindow": "OpenGithubs 周榜 2026.12.15—2026.12.20 与 GitHub Trending 近一周榜（2026-12-23 核查）合并筛选，优先自媒体、副业、工作提效和 AI 使用方向。freefall、cursor/plugins、ACE-Music-V1-Flash 的周增取 OpenGithubs 周榜；mattpocock/skills 与 fastrepl/anarlog 在 Trending 近一周榜在榜，但未可靠抓到周增数字，留空不编。星数为 2026-12-23 核实值。",
