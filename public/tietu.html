@@ -134,8 +134,8 @@
 <div id="toast"></div>
 <script>
 const STATUS = { unused:'未使用', pending:'待发布', used:'已使用' };
-let data = { days:[], reserve:[], history:[], textbook:[], gaoqing:[] };
-const boardFilters = { reserve:'unused', history:'unused', textbook:'unused', gaoqing:'unused', weekly:'unused' };
+let data = { days:[] };
+const boardFilters = { weekly:'unused' };
 const openState = {};
 let expandScope = null;
 let expandFilter = null;
@@ -175,13 +175,7 @@ function setStatus(id, s){
   toast('已标记为' + STATUS[s]);
 }
 function allItems(){
-  const out = [];
-  (data.days||[]).forEach(d => (d.items||[]).forEach(i => out.push(i)));
-  (data.reserve||[]).forEach(i => out.push(i));
-  (data.history||[]).forEach(i => out.push(i));
-  (data.textbook||[]).forEach(i => out.push(i));
-  (data.gaoqing||[]).forEach(i => out.push(i));
-  return out;
+  return (data.days||[]).flatMap(day => day.items||[]);
 }
 function match(item, board){
   if (keyword) return (item.title||'').toLowerCase().includes(keyword);
@@ -359,51 +353,6 @@ function boardFilterBar(board, allInBoard){
   });
   return bar;
 }
-function columnGroups(all){
-  const cols = ['日常老物件','老人物','国内重大事件','国际重大事件','年代生活照'];
-  const byCol = cols.map(col => all.filter(i => i.column === col));
-  const n = Math.max(0, ...byCol.map(g => g.length));
-  const groups = [];
-  for (let i = 0; i < n; i++) {
-    const g = byCol.map(list => list[i]).filter(Boolean);
-    if (g.length) groups.push(g);
-  }
-  const other = all.filter(i => !cols.includes(i.column));
-  if (other.length) groups.push(other);
-  return groups;
-}
-function boardWithColumnGroups(board, icon, title, all, subTitle){
-  const el = groupEl('group', icon, title, all, false, 'board-'+board);
-  el.appendChild(boardFilterBar(board, all));
-  const groups = columnGroups(all);
-  const subs = document.createElement('div'); subs.className = 'subgroups';
-  let shown = 0;
-  groups.forEach((g, gi) => {
-    const list = g.filter(i => match(i, board));
-    if (!list.length) return;
-    shown += list.length;
-    const sub = groupEl('subgroup', icon, subTitle(gi), g, !!keyword, board+'-sub-'+gi);
-    sub.appendChild(cardsWrap(g, list));
-    subs.appendChild(sub);
-  });
-  if (!shown) {
-    const e = document.createElement('div'); e.className = 'board-empty';
-    e.textContent = '这个板块里没有符合条件的内容';
-    el.appendChild(e);
-  } else el.appendChild(subs);
-  return el;
-}
-function boardSimple(board, icon, title, all){
-  const el = groupEl('group', icon, title, all, !!keyword, 'board-'+board);
-  el.appendChild(boardFilterBar(board, all));
-  const list = all.filter(i => match(i, board));
-  if (!list.length) {
-    const e = document.createElement('div'); e.className = 'board-empty';
-    e.textContent = '这个板块里没有符合条件的内容';
-    el.appendChild(e);
-  } else el.appendChild(cardsWrap(all, list));
-  return el;
-}
 function render(){
   const items = allItems();
   const counts = { unused:0, pending:0, used:0, all:items.length };
@@ -419,7 +368,6 @@ function render(){
   });
   const c = document.getElementById('content');
   c.innerHTML = '';
-  // 板块顺序：日常最上面，其后备用 / 历史使用版本 / 课本插图 / 高清图。条目始终留在所属板块，只按该板块状态筛选显示。
   // 日常板块：按日期分组，最新日期在最上面，日期组默认折叠；新条目按其日期自动落组。
   const dailyByDate = new Map();
   (data.days||[]).forEach(day => {
@@ -430,7 +378,7 @@ function render(){
       dailyByDate.get(date).push(item);
     });
   });
-  // 同一日期组内：数据按制作顺序追加，显示时倒序，最新做的在最上面；以后新上传追加到组末尾也会自动置顶。只改日常组内顺序，其他板块不动。
+  // 同一日期组内：数据按制作顺序追加，显示时倒序，最新做的在最上面；以后新上传追加到组末尾也会自动置顶。
   dailyByDate.forEach(items => items.reverse());
   const dailyDates = [...dailyByDate.keys()].sort((a,b) => a < b ? 1 : a > b ? -1 : 0);
   const weeklyAll = dailyDates.flatMap(date => dailyByDate.get(date));
@@ -457,10 +405,6 @@ function render(){
     weeklyEl.appendChild(e);
   } else weeklyEl.appendChild(daySubs);
   c.appendChild(weeklyEl);
-  c.appendChild(boardWithColumnGroups('reserve', '备用', '备用', data.reserve||[], gi => '备用' + (gi+1) + '组'));
-  c.appendChild(boardWithColumnGroups('history', '历史', '历史使用版本', data.history||[], gi => '第' + (gi+1) + '组'));
-  c.appendChild(boardSimple('textbook', '课本', '课本插图', data.textbook||[]));
-  c.appendChild(boardWithColumnGroups('gaoqing', '高清', '高清图', data.gaoqing||[], gi => '第' + (gi+1) + '组'));
 }
 document.getElementById('search').addEventListener('input', e => {
   keyword = e.target.value.trim().toLowerCase();
