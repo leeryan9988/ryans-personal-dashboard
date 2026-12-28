@@ -206,6 +206,7 @@ const navigation: { label: Area; icon: typeof LayoutDashboard }[] = [
 
 const defaultNavigationOrder = navigation.map((item) => item.label);
 const lastActiveAreaStorageKey = 'ryans-dashboard-last-active-area';
+const shishiVersion = Date.now();
 
 type TargetCountdown = {
   id: string;
@@ -979,7 +980,7 @@ export default function DashboardApp() {
           {active === '时事新闻' && (
             <section className="w-full overflow-hidden rounded-3xl bg-[#071633] text-white shadow-xl">
               <header className="bg-gradient-to-r from-[#102a59] to-[#244b98] px-6 py-7 sm:px-8"><div className="text-xs font-bold tracking-widest text-cyan-200">时事新闻</div><h1 className="mt-2 text-3xl font-bold">文章库</h1><p className="mt-2 text-sm text-sky-100">按分组查看文章，点击标题预览，点击旁边按钮复制图文。</p></header>
-              <iframe title="时事新闻文章库" src="/ryans-personal-dashboard/shishi.html" className="h-[calc(100vh-180px)] w-full border-0 bg-[#071633]" />
+              <iframe title="时事新闻文章库" src={`/ryans-personal-dashboard/shishi.html?v=${shishiVersion}`} className="h-[calc(100vh-180px)] w-full border-0 bg-[#071633]" />
             </section>
           )}
           {(active === '对标洞见/涂磊' || active === '洞见') && <section className="w-full overflow-hidden rounded-3xl bg-[#071633] text-white shadow-xl"><header className="bg-gradient-to-r from-[#102a59] to-[#244b98] px-6 py-7 sm:px-8"><div className="text-xs font-bold tracking-widest text-cyan-200">{active === '洞见' ? '洞见' : '对标洞见 / 涂磊'}</div><h1 className="mt-2 text-3xl font-bold">文章库</h1><p className="mt-2 text-sm text-sky-100">按分组查看文章，点击标题预览，点击旁边按钮复制图文。</p></header><div className="p-4 sm:p-6"><WechatArticleCollections key={active} dongjian={active === '洞见'} prefix={undefined} userId={session?.user.id ?? null} table="benchmark_article_collections" label={active === '洞见' ? '洞见' : '对标文章'} emptyMessage={active === '洞见' ? '暂无洞见文章，推送后会按分组显示。' : '暂无对标文章，推送后会按分组显示。'} /></div></section>}
