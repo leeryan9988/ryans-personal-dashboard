@@ -7,13 +7,13 @@
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#071633;color:#fff}
 header{background:linear-gradient(135deg,#102a59,#244b98);padding:26px 16px 22px}header .kicker{font-size:12px;letter-spacing:2px;color:#a5f3fc;margin:0 0 4px}header h1{margin:0 0 6px;font-size:26px}header p{margin:0;font-size:13px;color:#e0f2fe}
-main{padding:16px 16px 60px;max-width:1100px;margin:0 auto}
+main{padding:16px 16px 60px;max-width:none;margin:0}
 .manager{background:#0b1d40;border:1px solid #155e75;border-radius:16px;padding:16px;margin-bottom:14px}
 .manager h2{margin:0 0 4px;font-size:17px}.hint{margin:0 0 12px;font-size:12px;color:#cbd5e1}
 .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.filters button{border:1px solid #475569;background:transparent;color:#e2e8f0;border-radius:999px;padding:7px 16px;font-size:14px;cursor:pointer}
+.filters button{border:1px solid #475569;background:transparent;color:#cbd5e1;border-radius:8px;padding:6px 12px;font-size:12px;cursor:pointer;min-height:36px}
 .filters button.active{background:#164e63;border-color:#22d3ee;color:#fff;font-weight:600}
-.search{width:100%;border:1px solid #475569;border-radius:999px;padding:11px 16px;font-size:15px;outline:none;background:#0b1d40;color:#fff}
+.searchwrap{position:relative;display:block}.sicon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#94a3b8;font-size:18px;pointer-events:none}.search{width:100%;border:1px solid #64748b;border-radius:8px;padding:8px 12px 8px 36px;font-size:14px;outline:none;background:#0b1d40;color:#fff}
 details.group{background:#0b1d40;border:1px solid #1e3a5f;border-radius:16px;margin-bottom:12px;overflow:hidden}
 details.group>summary{list-style:none;cursor:pointer;padding:15px 16px;display:flex;align-items:center;gap:10px}
 details.group>summary::-webkit-details-marker{display:none}
@@ -39,11 +39,10 @@ details.group>summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
-<header><p class="kicker">时事新闻</p><h1>文章库</h1><p>按日期分组查看文章，点击标题预览，点击按钮复制图文。</p></header>
 <main>
 <section class="manager"><h2>文章使用管理</h2><p class="hint">按状态找文章，已使用的图文仍可随时查阅。</p>
 <div class="filters" id="filters"></div>
-<input class="search" id="search" type="search" placeholder="搜索标题，查看这个选题是否用过">
+<label class="searchwrap"><span class="sicon">⌕</span><input class="search" id="search" type="search" placeholder="搜索标题，查看这个选题是否用过"></label>
 </section>
 <div id="content"><div class="empty">加载中…</div></div>
 </main>
