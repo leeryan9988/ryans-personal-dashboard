@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-28 08:00:27 北京时间",
+  "publishedAtIso": "2026-12-28T00:00:27Z",
+  "growthWindow": "GitHub Trending 近一周榜（2026-12-28 核查）与 GitChart 2026-12-21—12-27 周报、AI hot 2026-12-27 周榜合并筛选，优先自媒体、副业、工作提效和 AI 使用方向。OpenGithubs 周榜最新仍为 2026.12.15—2026.12.20 一期，未作为本期周增口径。ccch1mneyyy/dsh-Go、HKUDS/Vibe-Trading、Thysrael/Horizon 的周增取 GitChart 12-21—12-27 口径；nextlevelbuilder/ui-ux-pro-max-skill、debpalash/VoiceStudio 的周增取 AI hot 12-27 周榜本期新增口径。星数为 2026-12-28 核实值。",
+  "risingSource": "https://github.com/trending?since=weekly",
+  "rising": [
+    {
+      "name": "ccch1mneyyy/dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "stars": 81758,
+      "weeklyGain": 15270,
+      "functionZh": "把 DeepSeek Harness、Claude Code、Codex 等智能体装进口袋的跨平台客户端，可在手机本机运行，也能遥控自己的电脑。",
+      "reasonZh": "本期周增约 15270，12 月 28 日凌晨仍有提交，维护很活跃。人在外面时用手机盯长任务、补一句指令、看智能体做到哪一步，对同时跑公众号、贴图和看板多条线的人很对路；但未解决议题已超过两千个，说明还在快速迭代，遥控电脑等于把操作权限交出去，先在测试设备试，账号、支付和删除类操作不要远程放手让它做。",
+      "audience": "想用手机盯智能体长任务、又常不在电脑前的人"
+    },
+    {
+      "name": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 173827,
+      "weeklyGain": 5765,
+      "functionZh": "给 AI 智能体用的设计技能包，提供跨平台 UI/UX 的配色、字体、版式和组件规范，让生成的页面少一点模板味。",
+      "reasonZh": "17 万多星，本期新增约 5765，12 月 28 日早上仍有提交。做个人看板、贴图文字页、小红书图文排版时，可先让它给几套配色和版式方案再挑，比凭感觉堆元素省时间；技能包本质是给智能体的指令和数据，安装前先看清它会让智能体执行什么，别直接装来历不明的同名包，生成结果也要自己审一遍再上看板。",
+      "audience": "做看板、图文排版和落地页、想让 AI 做得好看一点的人"
+    },
+    {
+      "name": "HKUDS/Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "stars": 44291,
+      "weeklyGain": 3586,
+      "functionZh": "个人交易智能体，可用对话做行情研究、策略讨论、回测和模拟交易。",
+      "reasonZh": "周增约 3586，12 月 28 日凌晨仍有提交。想把副业往量化研究方向试的人，可以先用它练策略想法和回测流程，成本比自己搭一套低；回测好看不等于实盘能赚钱，行情数据和接口也要核对口径，先只做研究和模拟，不要一上来就接真实资金自动下单。",
+      "audience": "想低成本试量化研究和策略回测的副业探索者"
+    },
+    {
+      "name": "debpalash/VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "stars": 136549,
+      "weeklyGain": 2394,
+      "functionZh": "本地运行的语音工作室，支持声音克隆、视频配音、听写转录和有声书制作，号称覆盖 646 种语言。",
+      "reasonZh": "13 万多星，本期新增约 2394，12 月 28 日早上仍有提交。做短视频口播、给图文配旁白、把录音转字幕，都能在本地一次处理，不用把素材传到云端；声音克隆只能用自己或已获授权的声音，克隆他人声音冒充本人有法律和平台风险，本地跑大模型也吃显卡和内存，先拿短片段试效果和耗时。",
+      "audience": "做短视频配音、字幕和有声内容的自媒体作者"
+    },
+    {
+      "name": "Thysrael/Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "stars": 20994,
+      "weeklyGain": 2691,
+      "functionZh": "AI 新闻雷达，从 RSS、Hacker News、Reddit、GitHub 等来源收集、筛选、去重，生成中英文每日简报。",
+      "reasonZh": "周增约 2691，12 月 28 日凌晨仍有提交，中文简报是现成的。做公众号和贴图选题时，可和现有热搜简报对照着看，补海外和科技圈的线索，少漏题；它做的是聚合和摘要，不替你核实真假，简报里的数字和结论写进文章前仍要回原始报道核对，接入的模型和数据源也要自己配密钥。",
+      "audience": "每天要扫热点找选题的公众号、贴图作者"
+    }
+  ],
+  "established": [
+    {
+      "name": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "stars": 212822,
+      "weeklyGain": null,
+      "functionZh": "Anthropic 官方的 Agent Skills 公共仓库，收录文档处理、办公自动化等打磨过的技能包。",
+      "reasonZh": "21 万多星，12 月 22 日仍有提交，是智能体技能的官方源头之一。想给自己的智能体加做文档、表格、演示文稿这类固定流程，先在这里找官方写法，比在榜单上随便装热门技能稳妥；技能包里可能带脚本，装之前仍要逐个看清它会执行什么、要什么权限，不要整仓无脑全装。",
+      "audience": "想给 AI 智能体加办公和文档技能、又在意来源的人"
+    },
+    {
+      "name": "microsoft/markitdown",
+      "url": "https://github.com/microsoft/markitdown",
+      "stars": 204863,
+      "weeklyGain": null,
+      "functionZh": "微软开源的 Python 工具，把 PDF、Office 文档等文件转成 Markdown，方便喂给大模型。",
+      "reasonZh": "20 万多星，最近一次提交在 12 月 14 日，维护节奏稳。把资料、报告、表格转成干净文本再让 AI 总结或改写成文章素材，能省很多复制粘贴和格式清理；复杂排版、扫描件和表格转完可能丢结构，重要数字转完要对着原文抽查一遍。",
+      "audience": "常把文档资料喂给 AI 做总结和写作的人"
+    },
+    {
+      "name": "localsend/localsend",
+      "url": "https://github.com/localsend/localsend",
+      "stars": 106722,
+      "weeklyGain": null,
+      "functionZh": "开源跨平台文件互传工具，类似隔空投送，可在手机、Windows、Mac 之间传文件。",
+      "reasonZh": "10 万多星，12 月 26 日仍有提交。手机拍的素材、截图要传到电脑做贴图和文章时，不用再绕微信文件传输助手，也不用数据线；设备要在同一局域网，传大文件前确认两边连的是同一个 Wi-Fi，公共网络下注意接收确认，别随手点接受陌生设备的文件。",
+      "audience": "常在手机和电脑之间传素材图片视频的人"
+    },
+    {
+      "name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "stars": 87146,
+      "weeklyGain": null,
+      "functionZh": "上海 AI 实验室的文档解析工具，把复杂 PDF 和 Office 文档转成大模型能用的 Markdown/JSON，保留版式、表格和公式。",
+      "reasonZh": "8 万多星，12 月 27 日仍有提交。遇到带表格、公式、双栏排版的长 PDF，普通复制会乱序，用它解析后再让 AI 提炼，素材质量高得多；完整模型体积大、吃性能，普通文档先用轻量办法，解析结果里的表格数字仍要抽查。",
+      "audience": "要把长 PDF 和报告变成写作素材的人"
+    },
+    {
+      "name": "DIYgod/RSSHub",
+      "url": "https://github.com/DIYgod/RSSHub",
+      "stars": 47836,
+      "weeklyGain": null,
+      "functionZh": "把微博、B站、知乎、YouTube 等没有 RSS 的站点，变成可订阅的 RSS 源。",
+      "reasonZh": "4 万多星，12 月 27 日仍有提交，路由一直在新增。给对标账号和热点来源建订阅后，选题雷达能自动收新帖，配合简报工具少刷手机；各站点改版会让个别路由失效，自建实例也要自己维护，只订阅公开内容、遵守各平台规则，不要拿它批量抓取受限内容。",
+      "audience": "想自动盯对标账号和热点来源的自媒体作者"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-25 08:01:28 北京时间",
   "publishedAtIso": "2026-12-25T00:01:28Z",
   "growthWindow": "OpenGithubs 周榜 2026.12.15—2026.12.20（截至 2026-12-25 核查仍为最新一期）与 GitHub Trending 近一周榜（2026-12-25 核查）合并筛选，优先自媒体、副业、工作提效和 AI 使用方向。saadkamal/opensky、magnitudedev/magnitude 的周增取 OpenGithubs 周榜；kalil0321/reverse-api-engineer、sickn33/agentic-awesome-skills 的周增取 Trending 近一周榜口径；PopostAI/popost 在近一周榜单在榜，但未可靠抓到周增数字，留空不编。星数为 2026-12-25 核实值。",
