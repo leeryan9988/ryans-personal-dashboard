@@ -115,7 +115,7 @@ async function setStatus(pos,s){
   }
 }
 async function copyArticle(pos){
-  const a=articles.find(x=>x.position===pos);if(!a)return;
+  const a=articles.find(x=>+x.position===+pos);if(!a)return;
   try{
     await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([a.html],{type:'text/html'}),'text/plain':new Blob([a.markdown],{type:'text/plain'})})]);
     copiedPos=pos;render();
@@ -158,11 +158,11 @@ function render(){
   document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copyArticle(+b.dataset.copy));
   document.querySelectorAll('[data-status]').forEach(b=>b.onclick=()=>setStatus(+b.dataset.pos,b.dataset.status));
   document.querySelectorAll('[data-preview]').forEach(b=>b.onclick=()=>{const p=+b.dataset.preview;previewState[p]=!previewState[p];render()});
-  document.querySelectorAll('[data-frame]').forEach(f=>{const a=articles.find(x=>x.position===+f.dataset.frame);if(a)f.srcdoc=a.html});
+  document.querySelectorAll('[data-frame]').forEach(f=>{const a=articles.find(x=>+x.position===+f.dataset.frame);if(a)f.srcdoc=a.html});
 }
 function loadData(){
   fetch('shishi-data.json?t='+Date.now()).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
-    .then(d=>{articles=d.articles||[];render();loadCloudStatus()})
+    .then(d=>{articles=(d.articles||[]).map(a=>({...a,position:+a.position}));render();loadCloudStatus()})
     .catch(()=>{document.getElementById('content').innerHTML='<p class="empty">文章分组暂时无法读取，请刷新重试。</p>'});
 }
 document.getElementById('refresh').onclick=loadData;
