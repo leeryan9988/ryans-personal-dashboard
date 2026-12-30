@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2026-12-30 08:02:06 北京时间",
+  "publishedAtIso": "2026-12-30T00:02:06Z",
+  "growthWindow": "GitHub Trending 近一周榜（2026-12-30 核查）与 Hotfork 2026-12-29 周榜快照合并筛选，优先自媒体、副业、工作提效和 AI 使用方向；飙升组周增取 Hotfork 12-29 快照的近一周口径。OpenGithubs 周榜最新为 2026.12.22—2026.12.27 一期（20261228.md），作交叉参考，其中 langbot-app/LangBot 在该榜周增 1469，与 Hotfork 口径不同，未混用。星数为 2026-12-30 核实值，高星组无可靠周增数据，weeklyGain 留空。",
+  "risingSource": "https://github.com/trending?since=weekly",
+  "rising": [
+    {
+      "name": "stablyai/orca",
+      "url": "https://github.com/stablyai/orca",
+      "stars": 222926,
+      "weeklyGain": 19558,
+      "functionZh": "用自己已有的 Claude Code、Codex 等订阅同时跑一队智能体，支持桌面、手机和远程运行环境。",
+      "reasonZh": "本期周增约 19558，是这组里涨得最猛的，12 月 29 日仍有更新记录。同时跑公众号、贴图、看板几条线时，把找资料、写初稿、做检查拆给几个智能体并行，理论上能省等待时间；但未解决议题已超过一万五千个，迭代非常快、稳定性要自己验，先拿不重要的任务试，账号权限、付费和删除类操作不要放手让一队智能体自己做。",
+      "audience": "想让多个 AI 智能体并行干活、又有多条内容线要盯的人"
+    },
+    {
+      "name": "0x0funky/agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "stars": 12964,
+      "weeklyGain": 3153,
+      "functionZh": "给智能体用的技能包，把一句需求变成 2D 游戏素材：角色、动作、地图，甚至能在浏览器里玩的完整小游戏。",
+      "reasonZh": "周增约 3153，12 月 29 日仍有更新，未解决议题只有 10 个。想试小游戏副业、给短视频做像素风演示素材，或做互动贴图时，可以先低成本做出能玩的原型看效果，不用先请美术；生成素材的商用授权和与现有游戏形象的相似度要自己核对，技能包安装前也要看清脚本会执行什么。",
+      "audience": "想试小游戏、互动内容和像素风素材的自媒体与副业探索者"
+    },
+    {
+      "name": "langbot-app/LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "stars": 27896,
+      "weeklyGain": 1952,
+      "functionZh": "让 AI 智能体进聊天软件干活，支持企业微信、公众号、飞书、钉钉、QQ 等平台，带工作流、知识库和插件。",
+      "reasonZh": "周增约 1952，12 月 29 日仍有更新，项目从 2022 年做到现在不算新面孔。公众号留言多、社群里反复有人问同样问题时，可以先接知识库做答疑草稿，省人工翻资料；接入聊天平台要守各平台规则，账号凭证和读者数据别乱放，对外自动回复更要先人工审，别让机器人直接替你发。",
+      "audience": "公众号、社群运营者，想给读者问答加 AI 助手的作者"
+    },
+    {
+      "name": "Jakubantalik/transitions.dev",
+      "url": "https://github.com/Jakubantalik/transitions.dev",
+      "stars": 8674,
+      "weeklyGain": 1405,
+      "functionZh": "UI 动效智能体加 66 个打磨过的转场效果库，并提供可套进工作流的技能。",
+      "reasonZh": "周增约 1405，12 月 29 日仍有更新。做个人看板、落地页或短视频里的页面演示时，借现成转场能让界面显得利落些，省自己调动画参数的时间；动效别堆太多，手机上卡顿和眼花都伤体验，上线前在真机上看一遍，引用效果时也核对仓库的授权说明。",
+      "audience": "做看板、落地页和产品演示视频、想提升界面质感的人"
+    },
+    {
+      "name": "NVIDIA/garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "stars": 13744,
+      "weeklyGain": 2314,
+      "functionZh": "NVIDIA 开源的大模型漏洞扫描器，用来检测模型或智能体容易被套话、越狱和泄露信息的弱点。",
+      "reasonZh": "周增约 2314，12 月 29 日仍有更新，未解决议题 774 个。自己做公众号问答机器人、客服智能体对外之前，先用它扫一遍常见攻击话术，比上线后被读者套出系统提示词再补救强；扫描通过不等于绝对安全，测试本身也消耗模型调用费用，只测自己有权测的系统，不要拿去攻击别人的服务。",
+      "audience": "准备把 AI 机器人对外开放、担心被套话和滥用的人"
+    }
+  ],
+  "established": [
+    {
+      "name": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "stars": 191871,
+      "weeklyGain": null,
+      "functionZh": "在自己电脑上跑 DeepSeek、Qwen、Gemma 等开源大模型，一条命令下载和启动。",
+      "reasonZh": "19 万多星，12 月 29 日仍有更新，是本地跑模型最常见的入口。批量给贴图标题分类、整理对标笔记、做不联网的初稿处理，可以先用本地模型降成本，素材也不用传云端；本地效果取决于电脑配置和模型大小，写正式文章的质量通常不如云端大模型，模型各自的商用授权也要看清。",
+      "audience": "想低成本批量处理文本、又在意素材不出本机的人"
+    },
+    {
+      "name": "infiniflow/ragflow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "stars": 96653,
+      "weeklyGain": null,
+      "functionZh": "开源 RAG 引擎，把文档做成可检索的知识库，给智能体提供带出处的上下文。",
+      "reasonZh": "9 万多星，12 月 29 日仍有更新。对标收藏、创作规则、历史文章攒多了以后，做成知识库让智能体先查再写，能减少凭记忆瞎编；部署比普通聊天工具重，文档切分和清洗质量直接决定答得准不准，含个人信息和账号数据的资料不要整包塞进去，先拿公开规则文件试。",
+      "audience": "资料越攒越多、想让 AI 查着自己的库干活的创作者"
+    },
+    {
+      "name": "lobehub/lobehub",
+      "url": "https://github.com/lobehub/lobehub",
+      "stars": 87010,
+      "weeklyGain": null,
+      "functionZh": "开源的智能体工作台，把多个智能体放进团队聊天里协作，支持技能、MCP 工具和任务管理。",
+      "reasonZh": "8 万多星，12 月 29 日仍有更新。想把选题、写作、检查拆成几个固定角色长期用，可以在这里试多智能体分工，比每次新开对话重新交代背景省事；自部署要自己管账号、密钥和权限，智能体能调的工具越多、误操作面越大，先只给只读和草稿类权限。",
+      "audience": "想把 AI 分工固定下来、长期跑内容流水线的人"
+    },
+    {
+      "name": "makeplane/plane",
+      "url": "https://github.com/makeplane/plane",
+      "stars": 64819,
+      "weeklyGain": null,
+      "functionZh": "开源项目管理平台，管理任务、迭代、文档和需求分拣，是 Jira、Linear 等工具的替代选择。",
+      "reasonZh": "6 万多星，12 月 29 日仍有更新。公众号、贴图、小红书几条线并行时，用看板把选题、制作、待审、已发排清楚，比散在聊天记录里好找；一个人用可能偏重，自部署还要维护数据库和备份，先想清楚是不是现有看板加表格就够，别为工具再养一套系统。",
+      "audience": "多条项目线并行、任务容易散落各处的人"
+    },
+    {
+      "name": "metabase/metabase",
+      "url": "https://github.com/metabase/metabase",
+      "stars": 51183,
+      "weeklyGain": null,
+      "functionZh": "开源商业智能工具，把表格和数据库变成可视化报表与数据看板，不写代码也能做图表。",
+      "reasonZh": "5 万多星，12 月 29 日仍有更新。把公众号阅读、贴图数据、亚马逊选品记录定期导入做趋势图，复盘时一眼能看出哪类标题在涨、哪条线在掉，比逐篇翻后台截图强；前提是数据先整理成干净表格，连接含订单和收入的数据库时权限要收紧，不要把看板链接随便外发。",
+      "audience": "要定期复盘阅读、收入和选品数据的内容与电商从业者"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-28 08:00:27 北京时间",
   "publishedAtIso": "2026-12-28T00:00:27Z",
   "growthWindow": "GitHub Trending 近一周榜（2026-12-28 核查）与 GitChart 2026-12-21—12-27 周报、AI hot 2026-12-27 周榜合并筛选，优先自媒体、副业、工作提效和 AI 使用方向。OpenGithubs 周榜最新仍为 2026.12.15—2026.12.20 一期，未作为本期周增口径。ccch1mneyyy/dsh-Go、HKUDS/Vibe-Trading、Thysrael/Horizon 的周增取 GitChart 12-21—12-27 口径；nextlevelbuilder/ui-ux-pro-max-skill、debpalash/VoiceStudio 的周增取 AI hot 12-27 周榜本期新增口径。星数为 2026-12-28 核实值。",
