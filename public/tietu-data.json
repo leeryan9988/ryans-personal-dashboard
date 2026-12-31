@@ -113,6 +113,69 @@
      ],
      "source": "{\"note\": \"内部核查：4图均为题材实景图，非同事件、非当事人、非事发地；无施暴图、无未成年人物图；原图原比例未裁剪，逐张看图无水印、非AI图。2026-12-31返修：01原图左下绿色苏G异地牌已换通用公安警车排队停放图（车身仅公安字样，放大目检四角及远处车辆均无车牌、无异地派出所/地名招牌、无清晰人脸）；03原图东莞阳光网水印已换普通居民楼楼道（不锈钢扶手、窗边平台，放大目检四角及中心无水印、无异地标识、无人物）。事实据派活单（山西运城17岁小赵案，12月30日一审寻衅滋事宣判）。\", \"images\": [{\"file\": \"01-jingche.jpg\", \"desc\": \"通用公安警车题材图（一排白色公安警车停放，车身仅公安字样；放大目检无车牌、无异地招牌、无清晰人脸）\", \"size\": \"4032x3024\", \"media_url\": \"https://www.sclhxjt.com/uploadfiles/2023/03/20230310110238320.jpg\", \"page_url\": \"http://www.sclhxjt.com/CompanyNews/info.aspx?itemid=1016\"}, {\"file\": \"02-juminlou.jpg\", \"desc\": \"普通小区居民楼外景题材图（粉色高层居民楼与小区步道）\", \"size\": \"3000x2250\", \"media_url\": \"https://image2a.5i5j.com/group2/M00/9B/EA/CgqJM1077ouAXZN3ADQ7NpqLHDE199.jpg\", \"page_url\": \"http://bj.meethome.com/view/331163121733632\"}, {\"file\": \"03-loudao.jpg\", \"desc\": \"普通居民楼楼道题材图（不锈钢扶手、红边水泥台阶、窗边平台；放大目检四角及中心无水印、无异地标识、无人物）\", \"size\": \"3024x4032\", \"media_url\": \"https://otc.cbex.com/LbFiles/BDXX_attrs/9FDAB5E5DD696B8A16A534CF81A00E68/4.jpg\", \"page_url\": \"https://otc.cbex.com/sfpm/detail/9FDAB5E5DD696B8A16A534CF81A00E68.html\"}, {\"file\": \"04-fating.jpg\", \"desc\": \"人民法院审判庭空庭题材图\", \"size\": \"1440x1080\", \"media_url\": \"https://inews.gtimg.com/news_bt/Oyt2I1h6xAiqoWy1VP1Nx0AzXJQDmYCGapCqjSe7QmvnkAA/1000\", \"page_url\": \"https://news.qq.com/rain/a/20250923A07DL000\"}]}",
      "status": "unused"
+    },
+    {
+     "id": "kz20261231-1830-daitijian",
+     "column": "日常",
+     "title": "卖家称代体检一天七八万",
+     "text": "卖家称，代体检一天收入能到七八万。这个数听着吓人，可它只是卖家自己的说法，先别当成真金白银。\n\n代检这门生意，价格早就被摸过底。《法治日报》2022年调查过：有人开价直接出报告800元，安排别人替检一个项目1000元；碰上公务员、事业编这类查得严的，方案能开到8000元、2万元。收费从几百到几万，卖的就是一张“合格”的纸。\n\n矛盾就在这儿。体检报告上写的是你的名字，抽的血、量的血压，却可能是另一个人的。单位拿着这张纸放人进门，真正该查的身体，反而没人看过。食品、外卖、护工这些岗位，查的还是传染病，报告一换人，风险就跟着进了后厨和病房。\n\n钱花出去，事也不算完。报告对不上、入职后复查露馅，工作没了，交的钱也很难要回来。卖家把一天七八万挂在嘴边，图的是有人信、有人掏钱。身体是自己的，报告也该是自己的，这条捷径，走到最后多半是坑。",
+     "tags": [
+      "#代体检",
+      "#入职体检",
+      "#体检报告",
+      "#健康证",
+      "#卖家称"
+     ],
+     "images": [
+      "tietu/2026-12-31-1830/kz20261231-1830-daitijian-01.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-daitijian-02.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-daitijian-03.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-daitijian-04.jpg"
+     ],
+     "source": "{\"fact\": \"百度热搜25（2026-12-31，任务提供）：卖家称代体检1天收入可达七八万，卖家自述未核实，公开搜索未定位到该说法的原始报道，正文已标卖家称；《法治日报》2022-03-25《假入职体检报告是如何炮制的》核实：直接出报告带医院公章800元、代检指定项目一个项目1000元、方案一8000元方案二2万元，收费几百元到数万元（http://epaper.legaldaily.com.cn/fzrb/PDF/20220325/04.pdf）\", \"images\": [{\"file\": \"01-cover-caixue.jpg\", \"type\": \"题材图\", \"note\": \"题材图：医院采血窗口实景，医护为中年男子采血，玻璃上有取检验报告请出示回执单（身份证等）提示字样，非涉事机构/当事人；现金封面二次返修：多轮搜索未找到7-8捆（每捆1万量级）背面朝上、无银行封签、冠字号不可读、短边≥1080的合格人民币图（候选或正面冠字号可读、或短边不足、或总量远超七八万、或带水印），按备选改用采血真实图作封面，捆数0\", \"width\": 1706, \"height\": 1279, \"short_side\": 1279, \"format\": \"JPEG\", \"media_url\": \"http://adminc.yywsb.com/UpLoadFile/2024022153216637.jpg\", \"page_url\": \"http://www.yywsb.com/html/2024-02/22/content_59145.html\"}, {\"file\": \"02-tijian-front.jpg\", \"type\": \"题材图\", \"note\": \"题材图：中国医院体检科前台实景，招牌写体检科，非涉事机构\", \"width\": 1920, \"height\": 1180, \"short_side\": 1180, \"format\": \"JPEG\", \"media_url\": \"https://img.wanwang.xin/contents/sitefiles2067/10335258/images/174045455.jpg\", \"page_url\": \"https://szthyy.com/gk_11271553_896_1_1\"}, {\"file\": \"03-hospital-corridor.jpg\", \"type\": \"题材图\", \"note\": \"题材图：中国医院走廊候诊人群与护士实景，非涉事现场\", \"width\": 1920, \"height\": 1280, \"short_side\": 1280, \"format\": \"JPEG\", \"media_url\": \"http://dayu-img.uc.cn/columbus/img/oc/1002/2f02b5c6fbb7ab5a178aea0739dc5ad7.jpg\", \"page_url\": \"https://www.zangshuxian.com/user/d0c839484398418bb62af6870f3ab416\"}, {\"file\": \"04-blood-pressure.jpg\", \"type\": \"题材图\", \"note\": \"题材图：医护人员为中年女性测量血压实景，非当事人\", \"width\": 4096, \"height\": 3072, \"short_side\": 3072, \"format\": \"JPEG\", \"media_url\": \"http://img.ahwang.cn/a/10001/202601/2713f366dca84f9ff75c4c9c395aeceb.jpg\", \"page_url\": \"http://www.ahwang.cn/yqxd/20260114/2959611.html\"}]}",
+     "status": "unused"
+    },
+    {
+     "id": "kz20261231-1830-shiyuan",
+     "column": "日常",
+     "title": "10元纸币里，藏着3个字母",
+     "text": "家里有第五套10元纸币的，翻到背面看看。背面印的是长江三峡瞿塘峡，右侧山崖有一道瀑布，瀑布左下方放大了看，藏着“ZQM”三个字母，不凑近根本发现不了。\n\n这三个字母，是雕刻师赵启明名字的拼音缩写，也是留在钞票上的暗记，起防伪作用。这版10元是1999年雕刻的，一张小小的纸币，山崖、江水、瀑布全靠一根根线条刻出来。\n\n刻的时候有多细？1毫米的距离里要排6根线。赵启明每天刻10多个小时，前后用了3个月。平时咱们花10元就是买个早点、坐趟车，很少有人会停下来细看背面的山水。\n\n2002年在夏威夷举行的世界货币会议上，这张10元还被评为国际上最精美的钞票。面值不大，功夫却下得足，难怪一张普通纸币能藏住这么多讲究。\n\n下次拿到10元，别急着花，翻过来对着瀑布找找那三个字母。钱花出去就没了，可刻钞人的名字，就这么悄悄留在了三峡的山水里。",
+     "tags": [
+      "#10元人民币",
+      "#长江三峡",
+      "#瞿塘峡",
+      "#纸币收藏",
+      "#冷知识"
+     ],
+     "images": [
+      "tietu/2026-12-31-1830/kz20261231-1830-shiyuan-01.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-shiyuan-02.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-shiyuan-03.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-shiyuan-04.jpg"
+     ],
+     "source": "{\"fact\": \"第五套10元背面长江三峡瞿塘峡右侧山崖瀑布左下藏ZQM三字母，雕刻师赵启明拼音缩写暗记防伪，1999年雕刻，2002夏威夷世界货币会议评国际上最精美的钞票，1毫米排6根线每天刻10多小时3个月；来源南通日报口述2020-12-10等（派活已核）\", \"images\": [{\"file\": \"01-cover-10yuan-back.jpg\", \"type\": \"同题材实拍\", \"note\": \"封面：第五套10元背面长江三峡瞿塘峡图案实拍，木桌上平放；二次返修放大核查右侧空白区与左缘，透印冠字号不可辨（仅极淡镜像痕迹、读不出号码），无水印，非AI；原02平放背面升为封面，全组只留一张背面，旧手持封面已删\", \"width\": 1440, \"height\": 1080, \"short_side\": 1080, \"format\": \"JPEG\", \"media_url\": \"http://p0.itc.cn/q_70/images03/20220930/0780467a067d4047b80bb36f9797b15f.jpeg\", \"page_url\": \"https://www.sgss8.cc/tpdq/3281803/1.htm\"}, {\"file\": \"02-yangtze-cruise-gorge.jpg\", \"type\": \"题材图\", \"note\": \"题材图：长江三峡游船行于峡谷江面实景，崖壁与游船，与03红叶峡谷、04夔门码头为不同角度，无水印，非AI；二次返修补图，替代原02平放背面位置以消除两张背面重复\", \"width\": 1920, \"height\": 1280, \"short_side\": 1280, \"format\": \"JPEG\", \"media_url\": \"https://www.gyyts.com/zb_users/upload/2026/12/202612061796547513443827.jpg\", \"page_url\": \"https://www.gyyts.com/sanxia/318.html\"}, {\"file\": \"03-three-gorges.jpg\", \"type\": \"题材图\", \"note\": \"题材图：长江三峡峡谷实景，红叶前景、江面货船，无水印，非纸币取景原图\", \"width\": 3000, \"height\": 1894, \"short_side\": 1894, \"format\": \"JPEG\", \"media_url\": \"https://res.klook.com/image/upload/activities/pzd6ojm8vvwwitqgzk0v.jpg\", \"page_url\": \"https://ticketkd.com/activities/vi_VN/activity/190377-ve-vao-cong-danh-lam-thang-canh-hem-nui-qutang-cua-thanh-pho-baidi-trung-khanh\"}, {\"file\": \"04-qutang-kuimen.jpg\", \"type\": \"题材图\", \"note\": \"题材图：瞿塘峡夔门江面实景，崖壁、码头与货船，与03红叶峡谷为不同实景，无水印，非AI；ZQM放大特写未找到短边≥1080合格图，按退回备选以此补齐4图\", \"width\": 2048, \"height\": 1364, \"short_side\": 1364, \"format\": \"JPEG\", \"media_url\": \"https://ak-d.tripcdn.com/images/0106h12000t36zq9nB717_W_2048_1536.jpg?_fr=wc\", \"page_url\": \"https://jp.trip.com/things-to-do/chongqing-158/\"}]}",
+     "status": "unused"
+    },
+    {
+     "id": "kz20261231-1830-9999",
+     "column": "日常",
+     "title": "欠银行14万，靓号拍了42万",
+     "text": "一个尾号9999的手机号，能值多少钱？重庆万州一桩旧案近日上了热搜，张某、谭某欠银行本金18万多元，车被拍卖后，还剩14万多元没还清。\n\n最后被拿去抵债的，是名下一个189开头的9999靓号。这个号评估价28.8万元，2021年6月8日拍卖时，拍到了42.76万元。\n\n一串号码拍出的钱，比欠银行的还多出一大截。清偿完债务后，剩下的钱退还给了他们，这起执行案也算执行完毕。\n\n平时大家选号，图个顺口好记，没想到真到了还债这一步，好记的号码也能变成真金白银。欠钱不还，车能拍，号也能拍，这下算是长见识了。",
+     "tags": [
+      "#靓号拍卖",
+      "#9999",
+      "#欠债还钱",
+      "#司法拍卖",
+      "#重庆万州"
+     ],
+     "images": [
+      "tietu/2026-12-31-1830/kz20261231-1830-9999-01.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-9999-02.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-9999-03.jpg",
+      "tietu/2026-12-31-1830/kz20261231-1830-9999-04.jpg"
+     ],
+     "source": "{\"fact\": \"旧案近日上热搜，非刚发生拍卖：重庆万州张某谭某欠银行本金182504.38元，车拍卖后剩141479.56元未清，名下189****9999靓号评估28.8万，2021-06-08拍42.76万，清偿后剩余退还执行完毕；来源扬子晚报/新浪财经2026-12-30\", \"images\": [{\"file\": \"01-cover-rmb.jpg\", \"format\": \"JPEG\", \"height\": 1080, \"media_url\": \"https://mmbiz.qpic.cn/sz_mmbiz_jpg/DJFlvN7BNWt9fpJY0dk0yg9RNFiaHic8TJ48QrUNmvoWxMjNsUp4VOK3mHtEUd4h1ty5CNIicBTPgnic32WGMjticEHlico2AlF09ISL5Lz9OF2Fc/640?from=appmsg&tp=wxpic&wxfrom=5&wx_lazy=1\", \"note\": \"题材图（三次返修换封面）：瓷砖地面三堆百元人民币捆侧面实拍，左上散捆约10捆、左下与右下各一砖（每砖10捆扎带端可数），合计约30捆即30万元量级，与42.76万拍价同量级不超百万感；全图只见钞捆侧边、无钞面正面、冠字号不可见，扎带为空白/手写、无银行封签标识、无水印、非AI实拍，原比例未裁剪；1080x1080短边1080达硬标准；非当事人现金实拍，来源页未随图返回\", \"page_url\": \"\", \"short_side\": 1080, \"type\": \"题材图\", \"width\": 1080}, {\"file\": \"02-sim-card.jpg\", \"format\": \"JPEG\", \"height\": 1334, \"media_url\": \"https://www.rental-store.jp/blog/wp-content/uploads/2024/07/%E2%91%A2%E3%83%BC1.jpg\", \"note\": \"题材图：无运营商标识的SIM卡芯片与取卡针特写，不与189电信号矛盾；无号码无水印无招牌，非当事人靓号卡\", \"page_url\": \"https://www.rental-store.jp/blog\", \"short_side\": 1334, \"type\": \"题材图\", \"width\": 2000}, {\"file\": \"03-judicial-auction.jpg\", \"format\": \"JPEG\", \"height\": 3456, \"media_url\": \"https://xhs.jssny.com.cn/upfile/Image/201510/31/15424116.jpg\", \"note\": \"题材图：中国竞标/司法拍卖实景，竞标人席、主持人席与拍卖槌、桌上现金捆可见；无水印无品牌招牌，非本案拍卖现场\", \"page_url\": \"https://xhs.jssny.com.cn/xwzx/xwdt/2015/10/31153628425.html\", \"short_side\": 3456, \"type\": \"题材图\", \"width\": 5184}, {\"file\": \"04-court-execution.jpg\", \"format\": \"JPEG\", \"height\": 3840, \"media_url\": \"https://p9.toutiaoimg.com/origin/pgc-image/e183f9d582e94d738108ae685ad51355?from=pc\", \"note\": \"题材图：中国法院执行款发放实景，领款处桌牌、法徽胸章与桌上成捆百元现金可见；无水印无银行品牌招牌，非本案执行现场\", \"page_url\": \"https://w.shxlaw.cn/a/shaanxifazhi/shanxifayuan/2021/11/19/699474.html\", \"short_side\": 3840, \"type\": \"题材图\", \"width\": 5760}]}",
+     "status": "unused"
     }
    ]
   },
