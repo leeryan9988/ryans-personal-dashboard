@@ -21,6 +21,107 @@ export type GithubUsageEdition = {
 export const githubUsageEditions: GithubUsageEdition[] = [
 {
   "title": "GitHub 使用",
+  "publishedAt": "2027-01-01 08:00:18 北京时间",
+  "publishedAtIso": "2027-01-01T00:00:18Z",
+  "growthWindow": "GitHub Trending 近一周榜（2027-01-01 核查）筛选，优先自媒体、副业、工作提效和 AI 使用方向；飙升组周增取 2026-12-31 GitHub Trending 周榜快照口径。OpenGithubs 周榜最新为 2026.12.22—2026.12.27 一期（20261228.md），作交叉参考，该榜靠前项目多为底层或与本期方向无关，未混用其周增数字。星数为 2027-01-01 核实值，高星组无可靠周增数据，weeklyGain 留空。",
+  "risingSource": "https://github.com/trending?since=weekly",
+  "rising": [
+    {
+      "name": "Panniantong/Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "stars": 131769,
+      "weeklyGain": 8092,
+      "functionZh": "给 AI 智能体一条命令读和搜 X、Reddit、YouTube、GitHub、B站、小红书等平台内容。",
+      "reasonZh": "本期周增约 8092，12 月 28 日仍有提交。做自媒体选题和对标调研时，理论上能把几个平台的帖子、评论和视频字幕收进同一条流程，少来回切网站；但这类工具常要用到登录状态或 Cookie，装之前先审脚本、只给最小权限，不要拿主力账号直接试，各平台规则也要先看，未解决议题已有 337 个。",
+      "audience": "做自媒体调研、想让智能体跨平台找资料的人"
+    },
+    {
+      "name": "sergebulaev/linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "stars": 9783,
+      "weeklyGain": 2790,
+      "functionZh": "12 个给 Claude Code 和 Codex 用的 LinkedIn 技能，帮写帖子、评论、回复和一周发布计划。",
+      "reasonZh": "周增约 2790，最近一次提交在 12 月 23 日。它真正能借的不是 LinkedIn 本身，而是把口述素材变成草稿、再排一周选题的写法，可以改到小红书和 X 的内容排期上；可选的抓取和自动发布部分有账号受限风险，只用写作部分、手动粘贴发布更稳，装技能前先看脚本。",
+      "audience": "想把发帖排期和草稿流程交给智能体的人"
+    },
+    {
+      "name": "anhao/ai-pose-gallery-zh",
+      "url": "https://github.com/anhao/ai-pose-gallery-zh",
+      "stars": 13717,
+      "weeklyGain": 2377,
+      "functionZh": "AI 人物参考工作台兼 ComfyUI 插件，带 1000 张原创人物设定图、姿势深度图、服装和肖像参考。",
+      "reasonZh": "周增约 2377，12 月 29 日仍有提交。做小红书或短视频封面时，先用人物三视图和姿势图把构图定住，再生成，能少抽几次卡；注意生成的图不能冒充新闻照片或真人，公众号时事配图仍要用真实照片，它只适合做参考和虚构人物素材。",
+      "audience": "做封面、人物设定和 ComfyUI 出图的人"
+    },
+    {
+      "name": "shinyobjectz/raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "stars": 9538,
+      "weeklyGain": 2202,
+      "functionZh": "让 AI 用 TypeScript 写视频、动效、3D 和游戏，在自己电脑的显卡上渲染。",
+      "reasonZh": "周增约 2202，12 月 31 日还有提交，维护很活跃。短视频里的数据动画、产品演示和片头可以用代码生成、改字改数字不用重剪；但项目还很新，许可证也不是常见开源协议，商用前先读清条款，显卡和学习成本也要算进去。",
+      "audience": "做短视频动效、演示片和数据动画的人"
+    },
+    {
+      "name": "OpenBMB/VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "stars": 47137,
+      "weeklyGain": 1958,
+      "functionZh": "多语言文字转语音模型，可按文字描述设计声音，也可凭样本克隆声音，在自己电脑上运行。",
+      "reasonZh": "周增约 1958，但最近一次提交停在 11 月 9 日，热度涨、代码更新慢，要留意。给短视频和有声内容配旁白、改一句不用整段重录，是它最实际的用法；克隆真人声音必须有本人同意，生成音频建议标注，不要拿去冒充真人，未解决议题有 211 个。",
+      "audience": "做短视频旁白、有声内容和配音的人"
+    }
+  ],
+  "established": [
+    {
+      "name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "stars": 227339,
+      "weeklyGain": null,
+      "functionZh": "把网页抓取和搜索变成智能体能直接读的干净文本和结构化数据。",
+      "reasonZh": "星数已超过 22 万，12 月 31 日仍有提交。做选题调研、竞品页面整理和资料库时，能把网页正文抽成 Markdown 喂给 AI，省复制粘贴；自建部署不轻，云服务有额度费用，抓取要守网站规则和版权，不要整站搬运别人的内容，未解决议题有 1299 个。",
+      "audience": "做资料调研、竞品整理和 AI 知识库的人"
+    },
+    {
+      "name": "CherryHQ/cherry-studio",
+      "url": "https://github.com/CherryHQ/cherry-studio",
+      "stars": 55024,
+      "weeklyGain": null,
+      "functionZh": "桌面 AI 工作台，一个应用里接多个模型，带知识库、技能、MCP 和智能体。",
+      "reasonZh": "星数约 5.5 万，仍在活跃维护。写公众号、贴图和小红书时，把不同模型放在一处对比初稿、查资料，不用开一排网页；但未解决议题已超过 4300 个，功能堆得多就容易出小毛病，模型接口的费用和数据去向也要自己核对。",
+      "audience": "日常重度用 AI 写稿和查资料的人"
+    },
+    {
+      "name": "mifi/lossless-cut",
+      "url": "https://github.com/mifi/lossless-cut",
+      "stars": 47856,
+      "weeklyGain": null,
+      "functionZh": "无损剪切视频和音频的桌面工具，切片段不用重新编码。",
+      "reasonZh": "星数约 4.8 万，12 月 30 日仍有提交，老项目还在维护。短视频素材先粗剪、把长视频切成几段再进剪辑软件，它速度快又不掉画质；它只做切割合并，不替代正式剪辑，关键帧位置会影响切点精度，切完要检查开头结尾。",
+      "audience": "做短视频、需要快速切素材的人"
+    },
+    {
+      "name": "ShareX/ShareX",
+      "url": "https://github.com/ShareX/ShareX",
+      "stars": 42916,
+      "weeklyGain": null,
+      "functionZh": "Windows 截图录屏工具，一键截区域、标注、录 GIF，还能上传到多种目的地。",
+      "reasonZh": "星数约 4.3 万，12 月 28 日仍有提交。做教程、产品图和对标收藏时，截图加箭头加马赛克一条龙，比系统截图省事；自动上传目的地要逐个核对，别把带个人信息的截图传到公开链接，快捷键也要和现有软件错开。",
+      "audience": "在 Windows 上做教程、截图和素材整理的人"
+    },
+    {
+      "name": "activepieces/activepieces",
+      "url": "https://github.com/activepieces/activepieces",
+      "stars": 26414,
+      "weeklyGain": null,
+      "functionZh": "可视化工作流自动化平台，带 AI 智能体和大量 MCP 连接器，可自建部署。",
+      "reasonZh": "星数约 2.6 万，12 月 31 日仍有提交。副业里把表单、表格、邮件和 AI 摘要串成自动流程，能少做重复搬运；自建要自己维护服务器和账号密钥，连接器权限给最小范围，先拿不重要的数据试跑，未解决议题有 1002 个。",
+      "audience": "想把副业和办公重复活自动化的人"
+    }
+  ]
+},
+{
+  "title": "GitHub 使用",
   "publishedAt": "2026-12-30 08:02:06 北京时间",
   "publishedAtIso": "2026-12-30T00:02:06Z",
   "growthWindow": "GitHub Trending 近一周榜（2026-12-30 核查）与 Hotfork 2026-12-29 周榜快照合并筛选，优先自媒体、副业、工作提效和 AI 使用方向；飙升组周增取 Hotfork 12-29 快照的近一周口径。OpenGithubs 周榜最新为 2026.12.22—2026.12.27 一期（20261228.md），作交叉参考，其中 langbot-app/LangBot 在该榜周增 1469，与 Hotfork 口径不同，未混用。星数为 2026-12-30 核实值，高星组无可靠周增数据，weeklyGain 留空。",
