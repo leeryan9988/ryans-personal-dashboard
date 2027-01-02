@@ -88,31 +88,92 @@ let articles=[],filter='unused',keyword='',openState={},previewState={},copiedPo
 const storeKey='shishi-status-v1';let saved={};
 try{saved=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch(e){saved={}}
 const cloud={};
-function statusOf(a){return saved[a.position]||(cloud[a.position]&&cloud[a.position].usage_status)||a.status||'unused'}
+function statusOf(a){const v=saved[a.position];return (typeof v==='string'?v:(v&&v.s))||(cloud[a.position]&&cloud[a.position].usage_status)||a.status||'unused'}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function sessionToken(){try{const raw=localStorage.getItem('sb-logkdsuqbachhueraqjm-auth-token');if(!raw)return null;const s=JSON.parse(raw);return s.access_token||(s.currentSession&&s.currentSession.access_token)||null}catch(e){return null}}
-async function loadCloudStatus(){
-  const token=sessionToken();if(!token)return;
+function savedStatus(v){return typeof v==='string'?v:(v&&v.s)||null}
+function savedTime(v){return v&&typeof v==='object'&&v.t?v.t:0}
+function persistSaved(){try{localStorage.setItem(storeKey,JSON.stringify(saved))}catch(e){}}
+function sessionInfo(){
   try{
-    const q=new URLSearchParams({select:'id,position,usage_status,used_on,usage_version',group_name:'like.时事新闻*'});
-    const r=await fetch(SB_URL+'/rest/v1/benchmark_article_collections?'+q,{headers:{apikey:SB_KEY,Authorization:'Bearer '+token}});
+    const raw=localStorage.getItem('sb-logkdsuqbachhueraqjm-auth-token');if(!raw)return null;
+    const s=JSON.parse(raw),sess=s.currentSession||s;
+    const token=sess.access_token||s.access_token||null;if(!token)return null;
+    let uid=(sess.user&&sess.user.id)||(s.user&&s.user.id)||null;
+    if(!uid){try{const b=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');uid=JSON.parse(decodeURIComponent(escape(atob(b)))).sub||null}catch(e){}}
+    return {token:token,userId:uid};
+  }catch(e){return null}
+}
+function sbHeaders(token,extra){return Object.assign({apikey:SB_KEY,Authorization:'Bearer '+token},extra||{})}
+function beijingToday(){return new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'})}
+async function fetchCloudRow(pos,token){
+  const q=new URLSearchParams({select:'id,position,usage_status,used_on,usage_version,usage_updated_at',group_name:'like.时事新闻*',position:'eq.'+pos});
+  const r=await fetch(SB_URL+'/rest/v1/benchmark_article_collections?'+q,{headers:sbHeaders(token)});
+  if(!r.ok)throw new Error('query '+r.status);
+  const rows=await r.json();return rows[0]||null;
+}
+async function patchCloudStatus(row,s,token){
+  const body={usage_status:s,used_on:s==='used'?(row.used_on||beijingToday()):null};
+  const r=await fetch(SB_URL+'/rest/v1/benchmark_article_collections?id=eq.'+row.id,{method:'PATCH',headers:sbHeaders(token,{'Content-Type':'application/json',Prefer:'return=representation'}),body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('patch '+r.status);
+  const d=await r.json();if(d[0])cloud[d[0].position]=d[0];else cloud[row.position]=Object.assign({},row,body);
+}
+async function insertCloudRow(a,s,info){
+  if(!info.userId)throw new Error('no user id');
+  const[y,m]=String(a.date||'').split('-');
+  const body={user_id:info.userId,group_name:'时事新闻·'+y+'年'+Number(m)+'月',position:a.position,title:a.title,original_title:a.original_title||a.title,markdown:a.markdown||'',html:a.html||''};
+  const r=await fetch(SB_URL+'/rest/v1/benchmark_article_collections',{method:'POST',headers:sbHeaders(info.token,{'Content-Type':'application/json',Prefer:'return=representation'}),body:JSON.stringify(body)});
+  if(!r.ok){
+    const row=await fetchCloudRow(a.position,info.token).catch(()=>null);
+    if(row){await patchCloudStatus(row,s,info.token);return}
+    throw new Error('insert '+r.status);
+  }
+  const d=await r.json(),row=d[0];
+  if(!row)throw new Error('insert empty');
+  cloud[row.position]=row;
+  if(s!=='unused')await patchCloudStatus(row,s,info.token);
+}
+async function syncStatus(pos,s){
+  const info=sessionInfo();if(!info)return false;
+  const a=articles.find(x=>+x.position===+pos);if(!a)throw new Error('no article');
+  const row=cloud[pos]||await fetchCloudRow(pos,info.token);
+  if(row)await patchCloudStatus(row,s,info.token);
+  else await insertCloudRow(a,s,info);
+  return true;
+}
+async function pushLocalStatus(){
+  let pushed=0,failed=0,changed=false;
+  for(const[posStr,v]of Object.entries(saved)){
+    const pos=+posStr,s=savedStatus(v),t=savedTime(v);
+    if(!STATUS[s]||!articles.some(a=>a.position===pos))continue;
+    const row=cloud[pos];
+    if(row&&row.usage_status===s)continue;
+    if(row&&t&&row.usage_updated_at&&t<=Date.parse(row.usage_updated_at)){delete saved[posStr];changed=true;continue}
+    if(row&&!t&&row.usage_status==='used'&&s!=='used')continue;
+    try{await syncStatus(pos,s);pushed++}catch(e){failed++}
+  }
+  if(changed)persistSaved();
+  if(pushed||changed)render();
+  if(failed)toast('本地状态同步失败，刷新后重试');
+  else if(pushed)toast('本地状态已同步 '+pushed+' 篇');
+}
+async function loadCloudStatus(){
+  const info=sessionInfo();if(!info)return;
+  try{
+    const q=new URLSearchParams({select:'id,position,usage_status,used_on,usage_version,usage_updated_at',group_name:'like.时事新闻*'});
+    const r=await fetch(SB_URL+'/rest/v1/benchmark_article_collections?'+q,{headers:sbHeaders(info.token)});
     if(!r.ok)return;const rows=await r.json();
     rows.forEach(row=>{cloud[row.position]=row});
     render();
+    await pushLocalStatus();
   }catch(e){}
 }
 async function setStatus(pos,s){
-  saved[pos]=s;try{localStorage.setItem(storeKey,JSON.stringify(saved))}catch(e){}
-  render();toast('已标记为'+STATUS[s]);
-  const token=sessionToken(),row=cloud[pos];
-  if(token&&row){
-    try{
-      const body={usage_status:s,used_on:s==='used'?(row.used_on||new Date().toISOString().slice(0,10)):null};
-      const r=await fetch(SB_URL+'/rest/v1/benchmark_article_collections?id=eq.'+row.id,{method:'PATCH',headers:{apikey:SB_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json',Prefer:'return=representation'},body:JSON.stringify(body)});
-      if(r.ok){const d=await r.json();if(d[0])cloud[pos]=d[0]}
-    }catch(e){}
-  }
+  saved[pos]={s:s,t:Date.now()};persistSaved();
+  render();
+  if(!sessionInfo()){toast('已标记为'+STATUS[s]+'，登录后才会同步');return}
+  try{await syncStatus(pos,s);toast('已标记为'+STATUS[s])}
+  catch(e){toast('已标记为'+STATUS[s]+'，同步失败，刷新后重试')}
 }
 async function copyArticle(pos){
   const a=articles.find(x=>+x.position===+pos);if(!a)return;
